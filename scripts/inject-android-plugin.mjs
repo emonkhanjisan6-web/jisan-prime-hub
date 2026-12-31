@@ -155,4 +155,27 @@ if (!existsSync(filePathsPath) || readFileSync(filePathsPath, "utf8") !== filePa
   console.log("res/xml/file_paths.xml already present");
 }
 
+/* 6) versionCode/versionName from package.json version.
+   versionCode = major*10000 + minor*100 + patch (1.0.3 -> 10003),
+   so it increases every release and Android accepts in-app updates. */
+const pkg = JSON.parse(read(join(root, "package.json")));
+const version = String(pkg.version || "");
+const parts = version.split(".").map((n) => parseInt(n, 10));
+if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) {
+  fail("package.json version is not x.y.z: " + version);
+}
+const versionCode = parts[0] * 10000 + parts[1] * 100 + parts[2];
+gradle = read(gradlePath);
+if (!/versionCode\s+\d+/.test(gradle)) fail("build.gradle versionCode anchor not found");
+if (!/versionName\s+"[^"]*"/.test(gradle)) fail("build.gradle versionName anchor not found");
+const gradleVersioned = gradle
+  .replace(/versionCode\s+\d+/, "versionCode " + versionCode)
+  .replace(/versionName\s+"[^"]*"/, 'versionName "' + version + '"');
+if (gradleVersioned !== gradle) {
+  writeFileSync(gradlePath, gradleVersioned);
+  console.log("build.gradle: versionCode " + versionCode + ", versionName " + version);
+} else {
+  console.log("build.gradle: versionCode/versionName already " + versionCode + "/" + version);
+}
+
 console.log("inject-android-plugin: done");
