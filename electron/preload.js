@@ -12,6 +12,10 @@ contextBridge.exposeInMainWorld("jisanPrime", {
   clearSession: (id) => ipcRenderer.invoke("ws:clear-session", id),
   clearAllSessions: (ids) => ipcRenderer.invoke("ws:clear-all-sessions", ids),
   openExternal: (url) => ipcRenderer.send("ws:open-external", url),
+  downloadUpdate: (payload) => ipcRenderer.invoke("update:download", payload),
+  onUpdateProgress: (cb) => {
+    ipcRenderer.on("update:progress", (_event, data) => cb(data));
+  },
   onWorkspaceEvent: (cb) => {
     ipcRenderer.on("ws:event", (_event, data) => cb(data));
   }

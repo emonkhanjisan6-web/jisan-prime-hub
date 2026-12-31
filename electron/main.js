@@ -10,6 +10,8 @@
 "use strict";
 const { app, BrowserWindow, WebContentsView, session, shell, ipcMain } = require("electron");
 const path = require("path");
+const fs = require("fs");
+const https = require("https");
 
 let mainWindow = null;
 const views = new Map(); // accountId -> { view, url, proxy, creds }
@@ -178,6 +180,37 @@ async function clearSessionFor(id) {
   }
 }
 
+
+/* In-app update: download the Setup EXE to Downloads, then open installer. */
+function downloadFile(url, dest, onProgress, redirects) {
+  return new Promise((resolve, reject) => {
+    https.get(url, { headers: { "User-Agent": "JisAnPrimeHub-Updater" } }, (res) => {
+      if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+        res.resume();
+        if ((redirects || 0) >= 5) return reject(new Error("Too many redirects"));
+        return resolve(downloadFile(res.headers.location, dest, onProgress, (redirects || 0) + 1));
+      }
+      if (res.statusCode < 200 || res.statusCode >= 300) {
+        res.resume();
+        return reject(new Error("Download failed: HTTP " + res.statusCode));
+      }
+      const total = parseInt(res.headers["content-length"] || "0", 10);
+      let done = 0;
+      const out = fs.createWriteStream(dest);
+      res.on("data", (chunk) => {
+        done += chunk.length;
+        if (onProgress && total > 0) {
+          onProgress({ percent: Math.round(done * 100 / total), received: done, total });
+        }
+      });
+      res.pipe(out);
+      out.on("finish", () => out.close(() => resolve(dest)));
+      out.on("error", reject);
+      res.on("error", reject);
+    }).on("error", reject);
+  });
+}
+
 function registerIpc() {
   ipcMain.handle("ws:open", async (_e, account) => {
     if (!account || !sanitizeId(account.id) || !isHttp(account.url)) {
@@ -221,6 +254,20 @@ function registerIpc() {
   });
   ipcMain.on("ws:open-external", (_e, url) => {
     if (isHttp(url)) shell.openExternal(url);
+  });
+  ipcMain.handle("update:download", async (event, payload) => {
+    const url = String((payload && payload.url) || "");
+    if (!/^https:\/\/github\.com\//i.test(url) && !/^https:\/\/objects\.githubusercontent\.com\//i.test(url)) {
+      throw new Error("Invalid update URL");
+    }
+    const name = path.basename(new URL(url).pathname) || "JisAn-Prime-Hub-Setup.exe";
+    const dest = path.join(app.getPath("downloads"), name);
+    await downloadFile(url, dest, (p) => {
+      if (!event.sender.isDestroyed()) event.sender.send("update:progress", p);
+    });
+    const err = await shell.openPath(dest);
+    if (err) throw new Error(err);
+    return { ok: true, path: dest };
   });
 }
 
