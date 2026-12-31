@@ -10,26 +10,26 @@
 - YouTube: Lyrics status @itzemon_khan
 - Repo: https://github.com/emonkhanjisan6-web/jisan-prime-hub
 - Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/
-- Downloads (PC EXE + Android APK): https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0
+- Downloads (PC EXE + Android APK): https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1
 
 > **Disclaimer / Shabdhan bani:** JisAn Prime Hub ekta **independent app**. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Login **official site-er page-ei** hoy — PC app-e shei page app-er bhitore khule, website-e notun tab-e khule, Android APK-te app-er bhitore alada isolated profile-e khule. Ei app **kokhono apnar account password chay na, dekheo na, store-o kore na** — account add-e password deowar kono box-e nai.
 
 ---
 
-## ⬇️ Download — Kon ta niben? (v1.0.0)
+## ⬇️ Download — Kon ta niben? (v1.0.1)
 
 | Version | Kar jonno | Kothay paben |
 |---|---|---|
-| 🖥️ **Windows Setup EXE** | PC-te install kore use (`JisAn-Prime-Hub-Setup-1.0.0.exe`) — **app-er bhitore alada alada login, per-account proxy** | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
-| 🖥️ **Windows Portable EXE** | Install chara PC-te double-click-e cholbe (`JisAn-Prime-Hub-Portable-1.0.0.exe`) — PC app-er shob feature | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
+| 🖥️ **Windows Setup EXE** | PC-te install kore use (`JisAn-Prime-Hub-Setup-1.0.1.exe`) — **app-er bhitore alada alada login, per-account proxy** | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1 |
+| 🖥️ **Windows Portable EXE** | Install chara PC-te double-click-e cholbe (`JisAn-Prime-Hub-Portable-1.0.1.exe`) — PC app-er shob feature | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1 |
 | 🌐 **Website** | Browser-e shoja use, install charai. Phone-e "Add to Home Screen" korle app-er moto cholbe, offline-o khulbe | https://emonkhanjisan6-web.github.io/jisan-prime-hub/ |
-| 📱 **Android APK** | Phone-e install kore use (`JisAn-Prime-Hub-v1.0.0.apk`) | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
+| 📱 **Android APK** | Phone-e install kore use (`JisAn-Prime-Hub-v1.0.1.apk`) | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1 |
 
 Data prottek device-e alada thake — ek device theke arek device-e nite **Privacy → Export/Import Backup** ba **WebDAV Backup** use korun. Login session device theke device-e jay na.
 
 ### 🖥️ PC-te install (Windows)
 
-1. Uporer Downloads link theke `JisAn-Prime-Hub-Setup-1.0.0.exe` download korun.
+1. Uporer Downloads link theke `JisAn-Prime-Hub-Setup-1.0.1.exe` download korun.
 2. File-e double-click korun.
 3. Windows SmartScreen blue screen ashle bhoy paben na — eta notun app bole ashe. **More info** chapu n, tarpor **Run anyway** chapu n.
 4. Install shesh hole Desktop/Start Menu theke **JisAn Prime Hub** khulun.
@@ -37,10 +37,10 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 
 ### 📱 Phone-e install (Android APK)
 
-1. Uporer Downloads link theke `JisAn-Prime-Hub-v1.0.0.apk` download korun.
+1. Uporer Downloads link theke `JisAn-Prime-Hub-v1.0.1.apk` download korun.
 2. File-e tap korun. Phone jodi bole "Install unknown apps" / "Unknown source" — **Settings**-e giye apnar browser/file manager-er jonno **Allow** kore din, tarpor abar install korun.
 3. Install shesh hole **JisAn Prime Hub** app khulun.
-4. Note: v1.0.0 APK-ta **debug-signed** (developer keystore chara banano), tai phone ekbar warning dite pare. Pore release keystore add korle signed APK asbe.
+4. Note: v1.0.1 APK-ta **debug-signed** (developer keystore chara banano), tai phone ekbar warning dite pare. Pore release keystore add korle signed APK asbe.
 
 ### 🌐 Website use
 
@@ -130,7 +130,7 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 - 🧩 **Prompt Templates** + 📓 **Notebook:** add/edit/delete/search/copy
 - 🛡️ **Privacy:** PIN lock (SHA-256), Lock Now, login session clear (ekta/shob, PC), JSON export/import, **WebDAV backup upload/download** (password save hoy na), reset
 - 📖 **Guide:** sohoj Bangla A-to-Z step-by-step, platform limits table, FAQ — app-er bhitorei
-- 🌐 **Website (PWA)** offline support, 🖥️ **Windows EXE** (Setup + Portable), 📱 **Android APK** — ek-i v1.0.0
+- 🌐 **Website (PWA)** offline support, 🖥️ **Windows EXE** (Setup + Portable), 📱 **Android APK** — ek-i v1.0.1
 
 ## 🛡️ Privacy — Shotti kotha
 
@@ -147,11 +147,11 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 Project-ta ek push-e upload-ready: `node_modules/`, `dist/`, `android/` repo-te nai (`.gitignore`-e ache) — egulo GitHub Actions-e toiri hoy. PNG icon `icon.svg` theke CI-te generate hoy (`scripts/generate-icons.mjs`).
 
 - **Website:** `main` branch-e push korlei `.github/workflows/pages.yml` GitHub Pages-e deploy kore → https://emonkhanjisan6-web.github.io/jisan-prime-hub/ (repo Settings → Pages → Source: **GitHub Actions** select thakte hobe)
-- **PC EXE + APK:** `v1.0.0` tag push korle (ba Actions theke **Build & Release** workflow manually run korle) `.github/workflows/build-release.yml` Windows-e Setup + Portable EXE ar Ubuntu-te Android APK baniye **GitHub Release**-e attach kore dey → https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0
+- **PC EXE + APK:** `v1.0.1` tag push korle (ba Actions theke **Build & Release** workflow manually run korle) `.github/workflows/build-release.yml` Windows-e Setup + Portable EXE ar Ubuntu-te Android APK baniye **GitHub Release**-e attach kore dey → https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1
 - Windows build-e electron-builder `--publish never` diye chole (release attach `gh` CLI step kore) — tai GitHub token publish error asbe na.
 - Android build-e **Java 21 (Temurin)** lage (Capacitor generated project-er jonno) — workflow-te set kora ache. Android native project (`android/`) CI-te `npx cap add android` diye toiri hoy — local-e Java/Android SDK lage na.
 - PC app-er code: `electron/main.js` (per-account `WebContentsView` + `persist:jisan-<accountId>` session partition + proxy) ar `electron/preload.js` (renderer bridge). Dutoi `package.json`-er `build.files`-e `electron/**/*` diye included.
-- APK v1.0.0 **debug-signed**; pore nijer release keystore add korle signed APK banano jabe.
+- APK v1.0.1 **debug-signed**; pore nijer release keystore add korle signed APK banano jabe.
 
 Local-e chalate chaile:
 
@@ -169,7 +169,7 @@ MIT License — Copyright © 2026 **Jisan Khan**. Details: [LICENSE](LICENSE) fi
 
 ---
 
-**JisAn Prime Hub v1.0.0 — Developed by Jisan Khan**
+**JisAn Prime Hub v1.0.1 — Developed by Jisan Khan**
 Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web · YouTube: Lyrics status @itzemon_khan
 
 
@@ -210,4 +210,4 @@ Notun version ashle app-er bhitore thekei update dite parba — GitHub-e giye do
 
 App khulle nije nijeo majhe majhe (12 ghontay ekbar) update check kore — update thakle **More** button-e lal dot ar "🆕 Update available" dekhabe.
 
-**Maintainer note (Jisan Khan):** prottek re-publish-er age `index.html`-er `BUILD_TIME` constant-ta ekhonkar UTC time diye bump korte hobe. Same version (v1.0.0) abar publish korleo app jeno bujhte pare notun build asche — ei BUILD_TIME diyei seta dhora pore. Bump na korle same-tag update user-der app-e dekhabe na.
+**Maintainer note (Jisan Khan):** prottek re-publish-er age `index.html`-er `BUILD_TIME` constant-ta ekhonkar UTC time diye bump korte hobe. Same version (v1.0.1) abar publish korleo app jeno bujhte pare notun build asche — ei BUILD_TIME diyei seta dhora pore. Bump na korle same-tag update user-der app-e dekhabe na.

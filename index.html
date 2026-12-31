@@ -341,6 +341,20 @@ body[data-theme="light"] .sheet .modal{background:#fff}
  .statrow .stat b{font-size:15px}
  .secthead h3{font-size:15.5px}
 }
+
+/* ===== Simple forms (video-like) ===== */
+.providerchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.provchip{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#0b1a30;border:1.5px solid var(--line);color:var(--text);border-radius:999px;padding:7px 12px 7px 8px;font-weight:800;font-size:13px}
+.provchip .avatar{width:28px;height:28px;border-radius:9px;font-size:13px}
+.provchip.sel{border-color:var(--teal);background:rgba(47,123,255,.22)}
+#accountModal .modal{max-width:520px}
+#accAdvanced{margin:12px 0;padding:12px 14px}
+#accAdvanced summary{font-size:14px}
+.linkrow{display:flex;gap:16px;align-items:center;margin:4px 0 8px}
+.boardhidden{display:none!important}
+.simplehead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.simplehead h3{margin:0}
+body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
 </style>
 </head>
 <body>
@@ -411,29 +425,24 @@ body[data-theme="light"] .sheet .modal{background:#fff}
  </section>
 
  <section class="view" id="view-broadcast">
-  <h2>📣 Broadcast &amp; Compare — Ek Prompt, Shob AI</h2>
-  <p class="sub">1) Prompt likhun. 2) Account tick din. 3) <b>Copy Prompt</b> chapu n. 4) Prottek account-er <b>Open</b> button chapu n, official site-e paste korun. 5) Answer gulo compare board-e paste kore winner mark korun.</p>
+  <h2>📣 Broadcast</h2>
   <div class="panel">
-   <label for="bcPrompt">Apnar prompt / proshno</label>
-   <textarea id="bcPrompt" rows="5" placeholder="Ekhane prompt likhun… jemon: Banglay ekta chhoto golpo lekho"></textarea>
-   <div class="actions"><button class="btn gold" id="bcCopyBtn">📋 Copy Prompt</button>
-   <button class="btn" id="bcOpenSelectedBtn" type="button">🚀 Open Selected Accounts</button>
-   <button class="btn ghost" id="bcSelectAllBtn">Shob tick din</button>
-   <button class="btn ghost" id="bcClearSelBtn">Tick shoriye din</button></div>
-   <h3 style="margin:20px 0 4px">Kon account-e pathaben? Tick din:</h3>
+   <div class="simplehead"><h3 id="bcTargetTitle">Target Accounts (0 selected)</h3>
+   <label class="checkrow" style="margin:0;cursor:pointer"><input type="checkbox" id="bcConnectedOnly"><span>Connected only</span></label></div>
    <div id="bcAccounts"></div>
-   <div class="warn" style="margin-top:14px"><b>PC app-e:</b> Open Selected chaple prompt copy hoye selected account gulo ekta ekta kore app-er bhitore khulbe — sidebar theke account bodle paste korun. <b>Android app-e:</b> account ekta ekta kore app-er bhitore khulbe. <b>Website-e:</b> browser ekshathe onek tab khulte dey na — prottek Open alada kore chapte hobe.</div>
-   <h3 style="margin:20px 0 4px">Selected account khulun:</h3>
-   <div id="bcOpenBtns" class="actions"></div>
+   <div class="linkrow"><button type="button" class="linkbtn" id="bcSelectAllBtn">Select all</button>
+   <button type="button" class="linkbtn" id="bcClearSelBtn">Clear</button></div>
+   <label for="bcPrompt">Prompt</label>
+   <div class="chiprow" id="bcShortcuts"></div>
+   <textarea id="bcPrompt" rows="4" placeholder="Prompt likhun…"></textarea>
+   <p class="note">Prompt copy hoye selected account khulbe — paste korun.</p>
+   <button class="btn gold" id="bcOpenSelectedBtn" type="button" style="width:100%">📣 Broadcast (0)</button>
   </div>
-  <div class="panel">
-   <h3>⚖️ Compare Board — Answer Pasapashi Dekhun</h3>
-   <div class="toolbar">
-    <div style="min-width:170px"><label for="cmpCount">Koyta column?</label>
-    <select id="cmpCount"><option value="2">2 column</option><option value="3">3 column</option><option value="4">4 column</option></select></div>
-    <button class="btn gold" id="cmpSaveBtn">💾 Notebook-e Save Korun</button>
-    <button class="btn ghost" id="cmpClearBtn">Board porishkar korun</button>
-   </div>
+  <div class="panel boardhidden" id="cmpBoardPanel">
+   <div class="simplehead"><h3>⚖️ Compare Board</h3>
+   <span><button class="btn ghost small" id="cmpSaveBtn">💾 Save to Notes</button>
+   <button class="btn ghost small" id="cmpClearBtn">Clear</button></span></div>
+   <select id="cmpCount" style="display:none"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
    <div id="cmpBoard" class="compare c2"></div>
   </div>
  </section>
@@ -534,9 +543,9 @@ body[data-theme="light"] .sheet .modal{background:#fff}
   <p class="sub">Prothom bar use korchen? Niche step gulo porlei shob bujhe jaben. PC app, Android APK ar website — tin jaygatei ek-i app, ek-i niyom.</p>
   <div class="panel"><h3>1️⃣ Account add kora (Add Account)</h3><ol class="steps">
    <li>Left sidebar-er (phone-e Hub page-er) <b>＋ Add Account</b> button chapu n.</li>
-   <li>Provider-er tile select korun: <b>Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Perplexity, Manus</b> ba <b>Custom</b>.</li>
-   <li>Naam din (jemon: Amar Muse 1), email/label likhun — shudhu mone rakhar jonno, <b>password kokhonoi na</b>.</li>
-   <li>Custom hole URL din. Chaile color, proxy, timezone note din. <b>Save</b> chapu n. Unlimited account hobe — ek-i provider-er onek account-o hobe.</li></ol></div>
+   <li>Provider chip select korun: <b>Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Perplexity, Manus</b> ba <b>Custom</b>.</li>
+   <li>Chaile account name / display name din — dutoi optional, <b>password kokhonoi na</b>.</li>
+   <li>Proxy/group/quota lagle <b>Advanced options (optional)</b> khulun. Na lagle <b>Create and open</b> chapu n — login khule jabe.</li></ol></div>
   <div class="panel"><h3>2️⃣ PC app-e app-er bhitore login (asol moja) 🖥️</h3><ol class="steps">
    <li>Left sidebar-e account-er naam-e click korun — <b>login workspace app-er bhitorei khulbe</b>.</li>
    <li>Official site-er login page asbe. Shekhanei login korun (Google login popup-o bhitorei khulbe).</li>
@@ -584,7 +593,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
   <details><summary>API key / WebDAV password ki nirapod?</summary><p>API key shudhu select kora provider-er kache jay; Remember tick na dile save hoy na. WebDAV password kokhonoi save hoy na, shudhu ekhonkar upload/download-e use hoy. Dutoi backup file-e jay na.</p></details>
   <details><summary>PIN vule gele ki hobe?</summary><p>PIN hash hoye thake, ferot paowa jay na. Browser/app data clear korle reset hobe — tai backup rekhe din.</p></details>
   <div class="panel" style="margin-top:20px"><h3>ℹ️ About / Porichiti</h3>
-   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.0<br>
+   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.1<br>
    One app. Every AI account. Zero tab chaos.<br>Ek app-e shob AI account — tab-er jhamela shesh!<br><br>
    <b style="color:var(--text)">Developed by Jisan Khan</b><br>
    Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a> — https://www.facebook.com/emonkhanjisan6<br>
@@ -593,37 +602,46 @@ body[data-theme="light"] .sheet .modal{background:#fff}
    <b style="color:var(--text)">Official links (public):</b><br>
    Website: <a href="https://emonkhanjisan6-web.github.io/jisan-prime-hub/" target="_blank" rel="noopener">https://emonkhanjisan6-web.github.io/jisan-prime-hub/</a><br>
    Repo: <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub</a><br>
-   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0</a></p>
+   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1</a></p>
    <div class="warn"><b>Disclaimer:</b> JisAn Prime Hub ekta independent app. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Account khulle official site khulbe, login shekhanei korben. Ei app kokhono apnar password chay na ba store kore na.</div></div>
  </section>
 
  <footer class="appfoot">
-  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.0 — One app. Every AI account. Zero tab chaos.<br>
-  Developed by <b style="color:var(--gold2)">Jisan Khan</b> ·
-  Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a> ·
-  GitHub: <a href="https://github.com/emonkhanjisan6-web" target="_blank" rel="noopener">emonkhanjisan6-web</a> ·
-  YouTube: Lyrics status @itzemon_khan<br>
-  Independent app — not affiliated with Meta, OpenAI, Google, Anthropic, DeepSeek, or xAI. No fake login: accounts open the official sites and you log in there. This app never asks for or stores passwords.
+  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.1 — Developed by <b style="color:var(--gold2)">Jisan Khan</b> · @emonkhanjisan6<br>
+  Independent app. Login official page-ei hobe — app password chay na.
  </footer>
 </main>
 </div>
 <nav class="bottomnav" id="bottomNav" aria-label="Mobile menu"></nav>
 
-<div class="modalbg" id="accountModal" role="dialog" aria-modal="true">
- <div class="modal"><h3 id="accModalTitle">＋ Add Account — Account Add Korun</h3>
-  <div class="field"><label>Provider select korun *</label><div class="providergrid" id="providerGrid"></div></div>
-  <div class="field"><label for="fAccName">Account naam *</label><input id="fAccName" placeholder="Jemon: Amar Muse 1"></div>
-  <div class="field"><label for="fAccLabel">Email / label (shudhu mone rakhar jonno, password na)</label><input id="fAccLabel" placeholder="Jemon: amarname@gmail.com"></div>
-  <div class="field"><label for="fAccProvider">Provider (upor-er tile thekeo select hobe)</label><select id="fAccProvider"></select></div>
-  <div class="field"><label for="fAccColor">Account color</label><input type="color" id="fAccColor" value="#14b8a6" style="height:46px;padding:5px"></div>
-  <div class="field" id="fAccUrlWrap"><label for="fAccUrl">Custom URL *</label><input id="fAccUrl" placeholder="https://example.com"></div>
-  <div class="two">
-   <div class="field"><label for="fAccProxy">Proxy (PC app-e shotti kaj korbe)</label><input id="fAccProxy" placeholder="socks5://host:port ba http://user:pass@host:port"></div>
-   <div class="field"><label for="fAccTz">Timezone note (shudhu note)</label><input id="fAccTz" placeholder="Jemon: Asia/Dhaka"></div></div>
-  <p class="note">🖥️ PC app-e proxy shotti kaj korbe (oi account-er workspace proxy diye cholbe). 📱 Android-e account khola thaka obosthay proxy apply hoy, bondho korle off. 🌐 Website-e proxy shudhu note. Proxy password dile ei device-ei save thakbe, backup-e jabe na. Timezone shudhu note. <b>Account-er password ekhane kokhonoi diben na — login official page-ei hobe.</b></p>
-  <div class="actions"><button class="btn gold" id="accSaveBtn">💾 Save Korun</button>
-  <button class="btn danger" id="accDeleteBtn" type="button" style="display:none">🗑 Delete Account</button>
-  <button class="btn ghost" data-close="accountModal">Cancel / Batil</button></div>
+<div class="modalbg sheet" id="accountModal" role="dialog" aria-modal="true">
+ <div class="modal"><h3 id="accModalTitle">Add Muse account</h3>
+  <div class="providerchips" id="providerGrid"></div>
+  <select id="fAccProvider" style="display:none" aria-hidden="true" tabindex="-1"></select>
+  <div class="field"><label for="fAccName">Account name (optional)</label><input id="fAccName" placeholder="Jemon: Amar Muse 1"></div>
+  <div class="field"><label for="fAccLabel">Display name (optional)</label><input id="fAccLabel" placeholder="Blank rakhle sign-in email dekhabe"></div>
+  <div class="field" id="fAccUrlWrap" style="display:none"><label for="fAccUrl">Custom URL *</label><input id="fAccUrl" placeholder="https://example.com"></div>
+  <p class="note">Password lagbe na — login official page-e hobe.</p>
+  <details id="accAdvanced"><summary>⚙️ Advanced options (optional)</summary>
+   <div class="two">
+    <div class="field"><label for="fAccGroup">Group</label><select id="fAccGroup"></select></div>
+    <div class="field"><label for="fAccPool">Proxy pool (optional)</label><select id="fAccPool"></select></div>
+   </div>
+   <div class="field"><label for="fAccProxy">Proxy (optional)</label><input id="fAccProxy" placeholder="socks5://host:port"></div>
+   <div class="field"><label for="fAccTz">Time zone (optional)</label><input id="fAccTz" placeholder="Jemon: Asia/Dhaka"></div>
+   <div class="two">
+    <div class="field"><label for="fAccQuotaUsed">Quota used %</label><input id="fAccQuotaUsed" type="number" min="0" max="100" placeholder="0"></div>
+    <div class="field"><label for="fAccQuotaReset">Quota reset date</label><input id="fAccQuotaReset" type="date"></div>
+   </div>
+   <div class="field"><label for="fAccColor">Account color</label><input type="color" id="fAccColor" value="#14b8a6" style="height:44px;padding:5px"></div>
+   <label class="checkrow" style="cursor:pointer"><input type="checkbox" id="fAccPinned"><span>📌 Pin this account</span></label>
+   <div id="fAccClearWrap" style="display:none;margin-top:10px"><button type="button" class="btn danger small" id="fAccClearSession">🍪 Cookie / session clear</button></div>
+  </details>
+  <div class="actions">
+   <button class="btn ghost" data-close="accountModal">Cancel</button>
+   <button class="btn danger small" id="accDeleteBtn" type="button" style="display:none">🗑 Delete</button>
+   <button class="btn gold" id="accSaveBtn" style="flex:1">Create and open</button>
+  </div>
  </div>
 </div>
 <div class="modalbg" id="tplModal" role="dialog" aria-modal="true">
@@ -652,7 +670,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
 <div id="toasts" aria-live="polite"></div>
 <script>
 "use strict";
-/* JisAn Prime Hub v1.0.0 — Developed by Jisan Khan. Original code, written from scratch. */
+/* JisAn Prime Hub v1.0.1 — Developed by Jisan Khan. Original code, written from scratch. */
 var PROVIDERS=[
  {id:"muse",name:"Muse",url:"https://muse.ai",color:"#7c3aed",initial:"M"},
  {id:"chatgpt",name:"ChatGPT",url:"https://chatgpt.com",color:"#059669",initial:"C"},
@@ -680,9 +698,9 @@ var NAV=[
  {id:"guide",label:"📖 Guide"}
 ];
 var LS_KEY="jisanPrimeHub.v1";
-const APP_VERSION="1.0.0";
+const APP_VERSION="1.0.1";
 /* BUILD_TIME: prottek re-publish-e ei time bump korte hobe (README dekho), na hole same-tag update dhora porbe na. */
-const BUILD_TIME="2026-12-31T13:10:00Z";
+const BUILD_TIME="2026-12-31T13:07:41Z";
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 function seedData(){return{
  accounts:[],pinHash:"",
@@ -958,6 +976,7 @@ function renderBroadcast(){
  renderBcOpenBtns();renderCompare();
 }
 function renderBcOpenBtns(){
+ if(!$("bcOpenBtns"))return;
  var sel=state.accounts.filter(function(a){return bcSelected[a.id];});
  $("bcOpenBtns").innerHTML=sel.length===0?
   '<span class="note">Upor theke account tick dile ekhane Open button asbe.</span>':
@@ -1009,7 +1028,7 @@ function renderCompare(){
 }
 function saveComparison(){
  var count=parseInt($("cmpCount").value,10)||2;
- var prompt=$("bcPrompt").value.trim();
+ var prompt=($("cmpQuestion")?$("cmpQuestion").value:$("bcPrompt").value).trim();
  var parts=["Prompt:\n"+(prompt||"(prompt lekha chilo na)")];
  var any=false;
  for(var i=0;i<count;i++){
@@ -1213,7 +1232,7 @@ function stripProxyCreds(proxy){
  return String(proxy||"").replace(/^(\w+:\/\/)[^/@\s]+@/,"$1");
 }
 function exportData(){
- return {app:"JisAn Prime Hub",version:"1.0.0",developer:"Jisan Khan",
+ return {app:"JisAn Prime Hub",version:"1.0.1",developer:"Jisan Khan",
   exportedAt:new Date().toISOString(),
   accounts:state.accounts.map(function(a){
    var c=Object.assign({},a);
@@ -1322,12 +1341,8 @@ function init(){
  $("accFilter").addEventListener("change",renderAccounts);
  $("addAccountBtn").addEventListener("click",function(){openAccountForm(null);});
  $("fAccProvider").addEventListener("change",toggleCustomUrl);
- $("accSaveBtn").addEventListener("click",saveAccount);
+ $("accSaveBtn").addEventListener("click",function(){saveAccount(!editingAccountId);});
 
- $("bcCopyBtn").addEventListener("click",function(){
-  var t=$("bcPrompt").value.trim();
-  if(!t){toast("Age prompt likhun.","err");return;}
-  copyText(t,"Prompt copy hoyeche — ekhon Open chapu n 📋");});
  $("bcSelectAllBtn").addEventListener("click",function(){
   state.accounts.forEach(function(a){bcSelected[a.id]=true;});renderBroadcast();});
  $("bcClearSelBtn").addEventListener("click",function(){bcSelected={};renderBroadcast();});
@@ -1701,7 +1716,6 @@ function injectShell(){
   var s=document.createElement("section");s.className="view";s.id="view-"+v;
   main.insertBefore(s,footer);});
  $("view-accounts").innerHTML=
-  '<h2>👥 Accounts</h2><p class="sub">Account-e tap korlei isolated session khulbe.</p>'+
   '<div class="toolbar"><div class="grow"><input id="accPageSearch" placeholder="🔍 Search conversations, accounts, groups…"></div>'+
   '<button type="button" class="btn ghost" id="accSortBtn">🕐 Recent</button>'+
   '<button type="button" class="btn gold" id="accPageAddBtn">＋</button></div>'+
@@ -1714,11 +1728,10 @@ function injectShell(){
  $("accPageAddBtn").addEventListener("click",function(){openAccountForm(null);});
 
  $("view-compare").innerHTML=
-  '<h2>⚖️ Compare AI Answers</h2><p class="sub">2–4 ta account select kore ek proshno shob jaygay pathan, answer pasapashi compare korun.</p>'+
+  '<h2>⚖️ Compare</h2>'+
   '<div class="panel"><h3>Select 2–4 accounts</h3><div id="cmpSelectList"></div>'+
-  '<div class="field"><label for="cmpQuestion">Question / Proshno</label>'+
+  '<div class="field"><label for="cmpQuestion">Question</label>'+
   '<textarea id="cmpQuestion" rows="4" placeholder="Proshno likhun…"></textarea></div>'+
-  '<p class="note">Answer gula niche board-e paste korun — winner shoho Notes-e save hobe. (Web capture: answer nije paste korte hobe, app onno site theke churi kore pore na.)</p>'+
   '<button type="button" class="btn gold" id="cmpGoBtn" style="width:100%">⚖️ Compare (0)</button></div>'+
   '<div id="cmpBoardHome"></div>';
  /* move existing compare panel into compare view */
@@ -1954,32 +1967,14 @@ function closePrimeModal(){
 
 /* --- Add Account sheet --- */
 function ensureAccountFormExtras(){
- if($("fAccGroup"))return;
  var modal=document.querySelector("#accountModal .modal");
- modal.parentElement.classList.add("sheet");
- var actions=modal.querySelector(".actions");
- var extra=document.createElement("div");
- extra.innerHTML=
-  '<div class="two"><div class="field"><label for="fAccGroup">Group</label><select id="fAccGroup"></select></div>'+
-  '<div class="field"><label for="fAccPool">Proxy pool (optional)</label><select id="fAccPool"></select></div></div>'+
-  '<div class="two"><div class="field"><label for="fAccQuotaUsed">Quota used % (0–100)</label>'+
-  '<input id="fAccQuotaUsed" type="number" min="0" max="100" placeholder="0"></div>'+
-  '<div class="field"><label for="fAccQuotaReset">Quota reset date</label>'+
-  '<input id="fAccQuotaReset" type="date"></div></div>'+
-  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="fAccPinned"><span>📌 Pin this account (upore thakbe)</span></label>'+
-  '<details><summary>⚙️ Advanced options (Proxy, Time zone, Cookie/session clear)</summary>'+
-  '<p class="note">Proxy ar timezone field upore ache. Session clear korle ei account abar login chaibe.</p>'+
-  '<button type="button" class="btn danger small" id="fAccClearSession">🍪 Cookie / session clear</button></details>';
- modal.insertBefore(extra,actions);
- var createBtn=document.createElement("button");
- createBtn.type="button";createBtn.className="btn gold";createBtn.id="accCreateOpenBtn";
- createBtn.textContent="🚀 Create and open";
- actions.insertBefore(createBtn,actions.firstChild);
- createBtn.addEventListener("click",function(){saveAccount(true);});
- $("fAccClearSession").addEventListener("click",function(){
-  var a=state.accounts.find(function(x){return x.id===editingAccountId;});
-  if(!a){toast("Age account create korun, tarpor session clear hobe.");return;}
-  clearAccountSession(a);});
+ if(modal&&modal.parentElement)modal.parentElement.classList.add("sheet");
+ var btn=$("fAccClearSession");
+ if(btn&&!btn.dataset.bound){btn.dataset.bound="1";
+  btn.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===editingAccountId;});
+   if(!a){toast("Age account create korun.");return;}
+   clearAccountSession(a);});}
 }
 function refreshAccountFormSelects(selectedGroup,selectedPool){
  ensureAccountFormExtras();
@@ -1998,12 +1993,14 @@ function refreshAccountFormSelects(selectedGroup,selectedPool){
 renderProviderGrid=function(){
  var sel=$("fAccProvider").value;
  $("providerGrid").innerHTML=allProviders().map(function(p){
-  return '<button type="button" class="provtile'+(p.id===sel?" sel":"")+'" data-prov="'+esc(p.id)+'">'+
+  return '<button type="button" class="provchip'+(p.id===sel?" sel":"")+'" data-prov="'+esc(p.id)+'">'+
    '<span class="avatar" style="background:'+esc(p.color)+'">'+esc(p.initial)+"</span>"+esc(p.name)+"</button>";}).join("");
  document.querySelectorAll("[data-prov]").forEach(function(b){
   b.addEventListener("click",function(){
    $("fAccProvider").value=b.getAttribute("data-prov");
    toggleCustomUrl();renderProviderGrid();updateAccModalTitle();});});
+ var selChip=document.querySelector(".provchip.sel");
+ if(selChip&&selChip.scrollIntoView)selChip.scrollIntoView({inline:"center",block:"nearest"});
 };
 function updateAccModalTitle(){
  var p=providerById($("fAccProvider").value);
@@ -2015,7 +2012,7 @@ openAccountForm=function(a,presetProvider){
  refreshAccountFormSelects(a?a.group:"Personal",a?a.proxyPoolId:"");
  $("fAccProvider").value=a?a.provider:(presetProvider||"muse");
  $("fAccName").value=a?a.name:"";
- $("fAccName").placeholder="Account name (optional) — jemon: Amar Muse 1";
+ $("fAccName").placeholder="Jemon: Amar Muse 1";
  $("fAccLabel").value=a?a.label:"";
  $("fAccLabel").placeholder="Display name — blank rakhle sign-in email dekhabe";
  $("fAccColor").value=a&&a.color?a.color:providerById($("fAccProvider").value).color;
@@ -2026,8 +2023,9 @@ openAccountForm=function(a,presetProvider){
  $("fAccQuotaReset").value=a?a.quotaResetDate||"":"";
  $("fAccPinned").checked=!!(a&&a.pinned);
  $("accDeleteBtn").style.display=a?"":"none";
- $("accSaveBtn").textContent=a?"💾 Save changes":"💾 Save";
- $("accCreateOpenBtn").textContent=a?"🚀 Save and open":"🚀 Create and open";
+ $("accSaveBtn").textContent=a?"Save":"Create and open";
+ var adv=$("accAdvanced");if(adv)adv.open=false;
+ var cw=$("fAccClearWrap");if(cw)cw.style.display=a?"":"none";
  toggleCustomUrl();renderProviderGrid();updateAccModalTitle();
  openModal("accountModal");
 };
@@ -2118,7 +2116,7 @@ function openCustomSites(){
   {name:"Notion",short:"N",url:"https://www.notion.so"},
   {name:"Reddit",short:"R",url:"https://www.reddit.com"}];
  openPrimeModal("🌐 Custom isolated sites",
-  '<p class="note">Nijer site add korun — platform chip hobe, prottek account-er alada isolated login thakbe (PC/Android app-e).</p>'+
+  '<p class="note">Nijer site add korun — chip hobe.</p>'+
   '<div class="chiprow" id="sitePresets">'+presets.map(function(p,i){
    return '<button type="button" class="chip" data-preset="'+i+'">'+esc(p.name)+"</button>";}).join("")+"</div>"+
   '<div class="field"><label for="siteName">Site name *</label><input id="siteName" placeholder="Jemon: YouTube Studio"></div>'+
@@ -2163,18 +2161,11 @@ function openCustomSites(){
 
 /* --- Broadcast / Compare --- */
 function ensureBroadcastExtras(){
- if($("bcConnectedOnly"))return;
- var panel=document.querySelector("#view-broadcast .panel");
- var extra=document.createElement("div");
- extra.innerHTML=
-  '<div class="secthead"><h3 id="bcTargetTitle">Target Accounts</h3>'+
-  '<label class="checkrow" style="margin:0;cursor:pointer"><input type="checkbox" id="bcConnectedOnly"'+
-  (bcConnectedOnly?" checked":"")+'><span>Connected only</span></label></div>'+
-  '<div class="chiprow" id="bcShortcuts"></div>'+
-  '<p class="note">Native app (PC/Android)-e account isolated session-e khulbe. Website-e notun tab-e khulbe — prompt copy hoye jabe, paste korun.</p>';
- panel.insertBefore(extra,panel.querySelector("h3"));
- $("bcConnectedOnly").addEventListener("change",function(){
-  bcConnectedOnly=$("bcConnectedOnly").checked;renderBroadcast();});
+ var co=$("bcConnectedOnly");
+ if(co&&!co.dataset.bound){co.dataset.bound="1";
+  co.checked=bcConnectedOnly;
+  co.addEventListener("change",function(){
+   bcConnectedOnly=co.checked;renderBroadcast();});}
  renderShortcutChips();
 }
 function renderShortcutChips(){
@@ -2257,7 +2248,7 @@ function renderComparePage(){
    }else delete cmpSelected[id];
    renderComparePage();});});
  $("cmpGoBtn").textContent="⚖️ Compare ("+sel.length+")";
- renderCompare();
+ if(!$("cmpBoardPanel")||!$("cmpBoardPanel").classList.contains("boardhidden"))renderCompare();
 }
 async function runCompare(){
  var sel=state.accounts.filter(function(a){return cmpSelected[a.id];});
@@ -2270,6 +2261,7 @@ async function runCompare(){
  cmpData=[{t:"",b:""},{t:"",b:""},{t:"",b:""},{t:"",b:""}];
  sel.forEach(function(a,i){cmpData[i].t=a.name+" ("+providerById(a.provider).name+")";});
  cmpWinner=-1;renderCompare();
+ var bp=$("cmpBoardPanel");if(bp)bp.classList.remove("boardhidden");
  for(var i=0;i<sel.length;i++){
   openAccount(sel[i]);
   toast("Compare khulche ("+(i+1)+"/"+sel.length+"): "+sel[i].name+" — paste kore answer nin.");
@@ -2338,7 +2330,7 @@ function openTrustCenter(){
 }
 function openReportBug(){
  openPrimeModal("🐞 Report Bug & Live Fix Status",
-  '<p class="note">Problem ta likhun — report copy hobe, GitHub issue page khulbe. Shekhane paste kore submit korlei live fix status dekhte parben.</p>'+
+  '<p class="note">Problem likhun — report copy hobe.</p>'+
   '<div class="field"><label for="bugTitle">Problem-er title *</label><input id="bugTitle" placeholder="Jemon: Muse account login khulche na"></div>'+
   '<div class="field"><label for="bugBody">Details</label><textarea id="bugBody" rows="5" placeholder="Ki korte giye problem holo, ki dekhacche…"></textarea></div>'+
   '<div class="field"><label for="bugPlatform">Platform</label><select id="bugPlatform">'+
@@ -2349,7 +2341,7 @@ function openReportBug(){
  $("bugSendBtn").addEventListener("click",function(){
   var title=$("bugTitle").value.trim();
   if(!title){toast("Problem-er title likhun.","err");return;}
-  var report="JisAn Prime Hub v1.0.0 bug report\nPlatform: "+$("bugPlatform").value+
+  var report="JisAn Prime Hub v1.0.1 bug report\nPlatform: "+$("bugPlatform").value+
    "\nTitle: "+title+"\n\n"+$("bugBody").value.trim()+
    "\n\nAccounts: "+state.accounts.length+" · Developer: Jisan Khan @emonkhanjisan6";
   copyText(report,"Report copy hoyeche — GitHub-e paste korun 📋");
@@ -2534,7 +2526,7 @@ async function encryptedExport(password){
  var key=await deriveKey(password,salt);
  var plain=new TextEncoder().encode(JSON.stringify(exportData()));
  var cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
- return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.0",
+ return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.1",
   kdf:"PBKDF2-SHA256-150000",salt:b64(salt),iv:b64(iv),data:b64(cipher)};
 }
 async function encryptedImport(obj,password){
@@ -2545,15 +2537,13 @@ async function encryptedImport(obj,password){
 }
 function openEncryptedSync(){
  openPrimeModal("🔐 Encrypted sync & backup",
-  '<p class="note">Password diye AES-GCM encrypted backup banan — file onno device-e import korun. '+
-  '<b>Password save hoy na</b>, vule gele backup khulbe na.</p>'+
+  '<p class="note">Password diye encrypted backup banan. Password save hoy na.</p>'+
   '<div class="field"><label for="encPass">Backup password *</label>'+
   '<input id="encPass" class="masked" autocomplete="off" placeholder="Strong password din"></div>'+
   '<div class="actions"><button type="button" class="btn gold" id="encExportBtn">⬇️ Encrypted backup download</button>'+
   '<button type="button" class="btn ghost" id="encImportBtn">⬆️ Encrypted backup import</button>'+
   '<input type="file" id="encImportFile" accept="application/json,.json" style="display:none"></div>'+
-  '<div class="panel"><h3>☁️ WebDAV / LAN sync</h3><p class="note">WebDAV backup Privacy page-e ache — nijer server-e upload/download, password session-only. '+
-  'LAN sync: ek-i Wi-Fi-te thakle encrypted file ta phone/PC-te share kore import korun — majhkhane kono cloud server nai.</p>'+
+  '<div class="panel"><h3>☁️ WebDAV / LAN sync</h3><p class="note">WebDAV backup Privacy page-e ache.</p>'+
   '<button type="button" class="btn ghost small" id="encDavBtn">WebDAV backup khulun</button></div>',true);
  $("encDavBtn").addEventListener("click",function(){openBackupModal();});
  $("encExportBtn").addEventListener("click",async function(){
@@ -2590,8 +2580,7 @@ function openEncryptedSync(){
 /* --- Local Built-in Brain (offline search, honest) --- */
 function openLocalBrain(){
  openPrimeModal("🧠 Local Built-in Brain",
-  '<p class="note">Offline local search — apnar note, template, account ar vault prompt theke khuje dey. '+
-  'Kono cloud AI na, internet lage na, data baire jay na.</p>'+
+  '<p class="note">Offline search — note, template, account theke khuje dey.</p>'+
   '<div class="field"><label for="brainQ">Ki khujchen?</label>'+
   '<input id="brainQ" placeholder="Jemon: cartoon / quota / Muse / golpo"></div>'+
   '<button type="button" class="btn gold" id="brainGoBtn" style="width:100%">🔍 Search local data</button>'+
@@ -2632,8 +2621,7 @@ function openLocalBrain(){
 function openGroupChat(){
  var chats=state.groupChats;
  openPrimeModal("💬 Multi-account group chat",
-  '<p class="note">Local thread — message copy hoye selected account-e khulbe, answer gula ekhane paste kore rakhen. '+
-  'Shob ei device-ei thake.</p>'+
+  '<p class="note">Message copy hoye account-e khulbe, answer ekhane paste rakhun.</p>'+
   '<div class="field"><label for="gcTitle">Group chat name</label><input id="gcTitle" placeholder="Jemon: Story team"></div>'+
   '<div id="gcAccounts">'+(state.accounts.length===0?'<p class="note">Age account add korun.</p>':
    state.accounts.map(function(a){
@@ -2688,7 +2676,7 @@ function openGroupChat(){
 /* --- Prompt shortcuts manager --- */
 function openShortcuts(){
  openPrimeModal("⚡ Prompt shortcuts",
-  '<p class="note">Broadcast page-e chip hishebe asbe — tap korlei prompt boshe jabe.</p>'+
+  '<p class="note">Broadcast-e chip hishebe asbe.</p>'+
   '<div id="scList"></div>'+
   '<div class="two"><div class="field"><label for="scCmd">Command</label><input id="scCmd" placeholder="/golpo"></div>'+
   '<div class="field"><label for="scTitle">Title</label><input id="scTitle" placeholder="Golpo lekha"></div></div>'+
@@ -2756,9 +2744,9 @@ async function checkUpdates(){
   if(!res.ok)throw new Error("HTTP "+res.status);
   var data=await res.json();
   var latest=String(data.tag_name||"").replace(/^v/,"");
-  var msg=latest&&latest!=="1.0.0"?
+  var msg=latest&&latest!=="1.0.1"?
    "🆕 Notun version ache: v"+latest+" — "+(data.html_url||""):
-   "✅ Apni latest version-e achen: v1.0.0";
+   "✅ Apni latest version-e achen: v1.0.1";
   if(el)el.innerHTML=esc(msg)+
    ' <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases" target="_blank" rel="noopener">Releases</a>';
   toast(msg);
@@ -2922,7 +2910,7 @@ function openGuideModal(){
 
 function bugReportText(){
  var title=($("bugTitle")?$("bugTitle").value:"").trim();
- return "JisAn Prime Hub v1.0.0 bug report\nPlatform: "+
+ return "JisAn Prime Hub v1.0.1 bug report\nPlatform: "+
   ($("bugPlatform")?$("bugPlatform").value:platformName())+
   "\nTitle: "+title+"\n\n"+($("bugBody")?$("bugBody").value.trim():"")+
   "\n\nAccounts: "+state.accounts.length+
@@ -3080,7 +3068,7 @@ openSettings=function(){
   '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setIpv6"'+
   (st.ipv6?" checked":"")+'><span>IPv6 prefer korun</span></label>'+
   '<div class="actions"><button type="button" class="btn gold" id="setSaveBtn">💾 Save settings</button></div>'+
-  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.0<br>'+
+  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.1<br>'+
   'Developed by <b>Jisan Khan</b> · Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web<br>'+
   'Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/</p></div>'+
   '<div class="panel"><h3>🗑️ Reset app data</h3><p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup nin.</p>'+
