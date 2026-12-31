@@ -1,4 +1,4 @@
-# JisAn Prime Hub v1.0.3 — Developed by Jisan Khan
+# JisAn Prime Hub v1.1.0 — Developed by Jisan Khan
 # Builds Windows EXE (Setup + Portable) and Android APK, attaches them to the GitHub Release.
 name: Build & Release (PC EXE + Android APK)
 
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 env:
-  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.3' }}
+  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.1.0' }}
 
 jobs:
   windows:
@@ -61,6 +61,7 @@ jobs:
   android:
     name: Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -70,7 +71,69 @@ jobs:
         with:
           node-version: 22
 
-      - name: Setup Java 21 (Temurin)
+      # Smart VPN tunnel core: sing-box libbox v1.13.13, built with
+      # SagerNet gomobile v0.1.12 + NDK 28. Cached by pinned versions;
+      # a cache hit skips the whole Go/NDK build. The AAR is cached
+      # OUTSIDE android/ because that project is generated later by
+      # Capacitor (a pre-existing android/ dir would break cap add).
+      - name: Cache libbox.aar (sing-box v1.13.13)
+        id: libbox-cache
+        uses: actions/cache@v4
+        with:
+          path: libbox-cache/libbox.aar
+          key: singbox-v1.13.13-gomobile-v0.1.12-ndk28
+
+      - name: Clone sing-box v1.13.13
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
+        run: git clone --branch v1.13.13 --depth 1 https://github.com/SagerNet/sing-box.git sing-box-src
+
+      - name: Setup Go (from sing-box go.mod)
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: sing-box-src/go.mod
+          cache: false
+
+      - name: Setup Java 17 for libbox build (gomobile)
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Android NDK 28
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "ndk;28.0.13004108"
+          ls -d "$ANDROID_HOME/ndk/28.0.13004108"
+
+      - name: Build libbox.aar
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.0.13004108
+        run: |
+          export PATH="$PATH:$(go env GOPATH)/bin"
+          go install github.com/sagernet/gomobile/cmd/gomobile@v0.1.12
+          go install github.com/sagernet/gomobile/cmd/gobind@v0.1.12
+          gomobile init
+          cd sing-box-src
+          go run ./cmd/internal/build_libbox -target android
+          ls -lh libbox.aar
+          mkdir -p ../libbox-cache
+          cp libbox.aar ../libbox-cache/libbox.aar
+
+      - name: Verify libbox.aar present
+        run: |
+          if [ ! -s libbox-cache/libbox.aar ]; then
+            echo "::error::libbox.aar missing or empty — sing-box build/cache failed"
+            exit 1
+          fi
+          ls -lh libbox-cache/libbox.aar
+
+      - name: Setup Java 21 (Temurin) for Gradle build
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -98,8 +161,14 @@ jobs:
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
-      # Native isolated-login plugin: per-account WebView profiles.
-      - name: Inject Android isolated-login plugin
+      - name: Place libbox.aar into Android project
+        run: |
+          mkdir -p android/app/libs
+          cp libbox-cache/libbox.aar android/app/libs/libbox.aar
+          ls -lh android/app/libs/libbox.aar
+
+      # Native plugins: isolated-login WebView + Smart VPN (libbox).
+      - name: Inject Android plugins (isolated login + Smart VPN)
         run: node scripts/inject-android-plugin.mjs
 
       # Fixed debug signing key (secret) so every APK has the SAME
@@ -122,13 +191,13 @@ jobs:
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk JisAn-Prime-Hub-v1.0.3.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk JisAn-Prime-Hub-v1.1.0.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: JisAn-Prime-Hub-Android
-          path: JisAn-Prime-Hub-v1.0.3.apk
+          path: JisAn-Prime-Hub-v1.1.0.apk
           if-no-files-found: error
 
       - name: Attach APK to GitHub Release
@@ -139,4 +208,4 @@ jobs:
             gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
               --title "JisAn Prime Hub $RELEASE_TAG" \
               --notes "JisAn Prime Hub $RELEASE_TAG by Jisan Khan. One app. Every AI account. Zero tab chaos. Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/"
-          gh release upload "$RELEASE_TAG" JisAn-Prime-Hub-v1.0.3.apk --clobber
+          gh release upload "$RELEASE_TAG" JisAn-Prime-Hub-v1.1.0.apk --clobber
