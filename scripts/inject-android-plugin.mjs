@@ -102,4 +102,57 @@ if (!manifest.includes("JisAnWebViewActivity")) {
   console.log("AndroidManifest: activity already declared");
 }
 
+/* 5) In-app update: install permission + FileProvider for the APK */
+manifest = read(manifestPath);
+let manifestChanged = false;
+if (!manifest.includes("REQUEST_INSTALL_PACKAGES")) {
+  if (!manifest.includes("<application")) {
+    fail("AndroidManifest <application anchor not found");
+  }
+  manifest = manifest.replace(
+    /<application/,
+    '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application'
+  );
+  manifestChanged = true;
+  console.log("AndroidManifest: REQUEST_INSTALL_PACKAGES added");
+} else {
+  console.log("AndroidManifest: install permission already present");
+}
+if (!manifest.includes(".fileprovider")) {
+  if (!manifest.includes("</application>")) {
+    fail("AndroidManifest </application> anchor not found");
+  }
+  const provider =
+    '        <provider\n' +
+    '            android:name="androidx.core.content.FileProvider"\n' +
+    '            android:authorities="${applicationId}.fileprovider"\n' +
+    '            android:exported="false"\n' +
+    '            android:grantUriPermissions="true">\n' +
+    '            <meta-data\n' +
+    '                android:name="android.support.FILE_PROVIDER_PATHS"\n' +
+    '                android:resource="@xml/file_paths" />\n' +
+    '        </provider>\n';
+  manifest = manifest.replace("</application>", provider + "    </application>");
+  manifestChanged = true;
+  console.log("AndroidManifest: FileProvider declared");
+} else {
+  console.log("AndroidManifest: FileProvider already declared");
+}
+if (manifestChanged) writeFileSync(manifestPath, manifest);
+
+const xmlDir = join(root, "android/app/src/main/res/xml");
+mkdirSync(xmlDir, { recursive: true });
+const filePathsPath = join(xmlDir, "file_paths.xml");
+const filePaths =
+  '<?xml version="1.0" encoding="utf-8"?>\n' +
+  "<paths>\n" +
+  '    <cache-path name="updates" path="updates/" />\n' +
+  "</paths>\n";
+if (!existsSync(filePathsPath) || readFileSync(filePathsPath, "utf8") !== filePaths) {
+  writeFileSync(filePathsPath, filePaths);
+  console.log("res/xml/file_paths.xml written");
+} else {
+  console.log("res/xml/file_paths.xml already present");
+}
+
 console.log("inject-android-plugin: done");
