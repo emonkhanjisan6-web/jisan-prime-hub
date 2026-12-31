@@ -178,4 +178,225 @@ if (gradleVersioned !== gradle) {
   console.log("build.gradle: versionCode/versionName already " + versionCode + "/" + version);
 }
 
+/* 7) Smart VPN (sing-box libbox): copy vpn sources, register plugin,
+   gradle deps (libbox.aar built in CI + WorkManager), manifest
+   service/receiver/permissions. Fails loudly if libbox.aar missing
+   so an APK without a tunnel core is never shipped silently. */
+const vpnSrcDir = join(srcDir, "vpn");
+const vpnPkgDir = join(pkgDir, "vpn");
+const vpnFiles = [
+  "ConfigStore.java",
+  "Parsers.java",
+  "SingBoxConfig.java",
+  "HealthChecker.java",
+  "VpnManager.java",
+  "JisAnVpnService.java",
+  "JisAnVpnPlugin.java",
+  "BootReceiver.java",
+  "VpnRetryWorker.java",
+];
+mkdirSync(vpnPkgDir, { recursive: true });
+for (const file of vpnFiles) {
+  const from = join(vpnSrcDir, file);
+  if (!existsSync(from)) fail("missing VPN source: " + from);
+  copyFileSync(from, join(vpnPkgDir, file));
+  console.log("copied vpn/" + file);
+}
+
+main = read(mainActivityPath);
+if (!main.includes("JisAnVpnPlugin")) {
+  if (!main.includes("import com.jisankhan.jisanprimehub.vpn.JisAnVpnPlugin;")) {
+    main = main.replace(
+      /(package\s+[\w.]+;)/,
+      "$1\n\nimport com.jisankhan.jisanprimehub.vpn.JisAnVpnPlugin;"
+    );
+  }
+  if (!main.includes("super.onCreate")) {
+    fail("MainActivity super.onCreate anchor not found for JisAnVpnPlugin");
+  }
+  main = main.replace(
+    /super\.onCreate/,
+    "registerPlugin(JisAnVpnPlugin.class);\n        super.onCreate"
+  );
+  writeFileSync(mainActivityPath, main);
+  console.log("MainActivity: JisAnVpnPlugin registered");
+} else {
+  console.log("MainActivity: JisAnVpnPlugin already registered");
+}
+
+const libboxAar = join(root, "android/app/libs/libbox.aar");
+if (!existsSync(libboxAar)) {
+  fail("android/app/libs/libbox.aar missing — build sing-box libbox in CI first");
+}
+gradle = read(gradlePath);
+let gradleChanged = false;
+if (!gradle.includes("libbox.aar")) {
+  if (!/dependencies\s*\{/.test(gradle)) fail("build.gradle dependencies anchor not found");
+  gradle = gradle.replace(
+    /dependencies\s*\{/,
+    "dependencies {\n    implementation files('libs/libbox.aar')"
+  );
+  gradleChanged = true;
+  console.log("build.gradle: libbox.aar dependency added");
+}
+if (!gradle.includes("androidx.work:work-runtime")) {
+  gradle = gradle.replace(
+    /dependencies\s*\{/,
+    'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"'
+  );
+  gradleChanged = true;
+  console.log("build.gradle: work-runtime dependency added");
+}
+if (!gradle.includes("abiFilters")) {
+  if (!/defaultConfig\s*\{/.test(gradle)) fail("build.gradle defaultConfig anchor not found");
+  gradle = gradle.replace(
+    /defaultConfig\s*\{/,
+    'defaultConfig {\n        ndk {\n            abiFilters "arm64-v8a", "armeabi-v7a", "x86_64"\n        }'
+  );
+  gradleChanged = true;
+  console.log("build.gradle: abiFilters added (arm64-v8a, armeabi-v7a, x86_64)");
+}
+if (gradleChanged) writeFileSync(gradlePath, gradle);
+
+manifest = read(manifestPath);
+manifestChanged = false;
+const vpnPermissions = [
+  "android.permission.INTERNET",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.CHANGE_NETWORK_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.WAKE_LOCK",
+];
+for (const permission of vpnPermissions) {
+  if (!manifest.includes(permission)) {
+    if (!manifest.includes("<application")) {
+      fail("AndroidManifest <application anchor not found");
+    }
+    manifest = manifest.replace(
+      /<application/,
+      '<uses-permission android:name="' + permission + '" />\n    <application'
+    );
+    manifestChanged = true;
+    console.log("AndroidManifest: " + permission + " added");
+  }
+}
+if (!manifest.includes("JisAnVpnService")) {
+  if (!manifest.includes("</application>")) {
+    fail("AndroidManifest </application> anchor not found");
+  }
+  const vpnService =
+    '        <service\n' +
+    '            android:name=".vpn.JisAnVpnService"\n' +
+    '            android:exported="true"\n' +
+    '            android:permission="android.permission.BIND_VPN_SERVICE"\n' +
+    '            android:foregroundServiceType="specialUse">\n' +
+    '            <intent-filter>\n' +
+    '                <action android:name="android.net.VpnService" />\n' +
+    '            </intent-filter>\n' +
+    '            <property\n' +
+    '                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"\n' +
+    '                android:value="vpn" />\n' +
+    '        </service>\n' +
+    '        <receiver\n' +
+    '            android:name=".vpn.BootReceiver"\n' +
+    '            android:exported="true">\n' +
+    '            <intent-filter>\n' +
+    '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n' +
+    '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n' +
+    '            </intent-filter>\n' +
+    '        </receiver>\n';
+  manifest = manifest.replace("</application>", vpnService + "    </application>");
+  manifestChanged = true;
+  console.log("AndroidManifest: JisAnVpnService + BootReceiver declared");
+} else {
+  console.log("AndroidManifest: VPN service already declared");
+}
+if (manifestChanged) writeFileSync(manifestPath, manifest);
+
+/* 8) Status-bar / edge-to-edge fix (Android 15, targetSdk 35).
+   Root cause: Capacitor 7 defaults adjustMarginsForEdgeToEdge to
+   "disable", so the WebView drew under the status bar. The config now
+   sets "force" (WebView sits inside system bars/cutout; CSS env()
+   reports 0 on Android, so web safe-area padding never doubles).
+   Here we only paint the bars/window in the app background colour
+   (#050914) with light icons, so no white strip shows behind them.
+   No manual inset padding in MainActivity — that would double-apply
+   on top of Capacitor's margin adjustment. */
+main = read(mainActivityPath);
+if (!main.includes("jisanApplySystemBars")) {
+  const imports =
+    "import android.graphics.Color;\n" +
+    "import android.graphics.drawable.ColorDrawable;\n" +
+    "import android.view.Window;\n" +
+    "import androidx.core.view.WindowCompat;\n" +
+    "import androidx.core.view.WindowInsetsControllerCompat;\n";
+  if (!/(package\s+[\w.]+;)/.test(main)) {
+    fail("MainActivity package anchor not found for system bars");
+  }
+  main = main.replace(/(package\s+[\w.]+;)/, "$1\n\n" + imports);
+  if (!main.includes("super.onCreate(savedInstanceState);")) {
+    fail("MainActivity super.onCreate(savedInstanceState); anchor not found");
+  }
+  main = main.replace(
+    "super.onCreate(savedInstanceState);",
+    "super.onCreate(savedInstanceState);\n        jisanApplySystemBars();"
+  );
+  const method =
+    "\n    // JisAn Prime Hub: status/navigation bars match the app\n" +
+    "    // background with light icons. Insets themselves are handled\n" +
+    "    // by Capacitor adjustMarginsForEdgeToEdge=\"force\" (config),\n" +
+    "    // so the header never sits under the status bar.\n" +
+    "    private void jisanApplySystemBars() {\n" +
+    "        Window window = getWindow();\n" +
+    "        int bg = Color.parseColor(\"#050914\");\n" +
+    "        window.setBackgroundDrawable(new ColorDrawable(bg));\n" +
+    "        window.setStatusBarColor(bg);\n" +
+    "        window.setNavigationBarColor(bg);\n" +
+    "        WindowInsetsControllerCompat bars =\n" +
+    "                WindowCompat.getInsetsController(window, window.getDecorView());\n" +
+    "        bars.setAppearanceLightStatusBars(false);\n" +
+    "        bars.setAppearanceLightNavigationBars(false);\n" +
+    "    }\n";
+  const lastBrace = main.lastIndexOf("}");
+  if (lastBrace < 0) fail("MainActivity closing brace not found");
+  main = main.slice(0, lastBrace) + method + main.slice(lastBrace);
+  writeFileSync(mainActivityPath, main);
+  console.log("MainActivity: system bars painted #050914, light icons");
+} else {
+  console.log("MainActivity: system bars already applied");
+}
+
+/* Window background in the theme too, so the area behind the bars is
+   app-coloured from the first frame (before MainActivity runs). */
+const stylesPath = join(root, "android/app/src/main/res/values/styles.xml");
+if (existsSync(stylesPath)) {
+  let styles = readFileSync(stylesPath, "utf8");
+  if (!styles.includes("jisanWindowBackground")) {
+    const appTheme = styles.match(
+      /(<style\s+name="AppTheme"(?:\s+parent="[^"]*")?\s*>)([\s\S]*?)(<\/style>)/
+    );
+    if (!appTheme) fail("styles.xml AppTheme anchor not found");
+    const items =
+      "\n        <!-- jisanWindowBackground: edge-to-edge bar area -->" +
+      '\n        <item name="android:windowBackground">#050914</item>' +
+      '\n        <item name="android:statusBarColor">#050914</item>' +
+      '\n        <item name="android:navigationBarColor">#050914</item>' +
+      '\n        <item name="android:windowLightStatusBar">false</item>' +
+      '\n        <item name="android:windowLightNavigationBar">false</item>';
+    styles = styles.replace(
+      appTheme[0],
+      appTheme[1] + appTheme[2] + items + "\n    " + appTheme[3]
+    );
+    writeFileSync(stylesPath, styles);
+    console.log("styles.xml: AppTheme window/status/nav background #050914");
+  } else {
+    console.log("styles.xml: window background already set");
+  }
+} else {
+  console.log("styles.xml: not present, skipped (MainActivity paints bars)");
+}
+
 console.log("inject-android-plugin: done");
