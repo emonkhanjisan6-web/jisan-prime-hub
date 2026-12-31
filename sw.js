@@ -1,6 +1,6 @@
-/* JisAn Prime Hub v1.0.2 — Developed by Jisan Khan. Offline cache for the website (PWA). */
+/* JisAn Prime Hub v1.0.3 — Developed by Jisan Khan. Offline cache for the website (PWA). */
 "use strict";
-var CACHE = "jisan-prime-hub-v1.0.2";
+var CACHE = "jisan-prime-hub-v1.0.3";
 var ASSETS = ["./", "./index.html", "./icon.svg", "./icon-192.png", "./icon-512.png", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (event) {

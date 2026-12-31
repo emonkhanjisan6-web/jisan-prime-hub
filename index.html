@@ -699,7 +699,7 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
   <details><summary>API key / WebDAV password ki nirapod?</summary><p>API key shudhu select kora provider-er kache jay; Remember tick na dile save hoy na. WebDAV password kokhonoi save hoy na, shudhu ekhonkar upload/download-e use hoy. Dutoi backup file-e jay na.</p></details>
   <details><summary>PIN vule gele ki hobe?</summary><p>PIN hash hoye thake, ferot paowa jay na. Browser/app data clear korle reset hobe — tai backup rekhe din.</p></details>
   <div class="panel" style="margin-top:20px"><h3>ℹ️ About / Porichiti</h3>
-   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.2<br>
+   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.3<br>
    One app. Every AI account. Zero tab chaos.<br>Ek app-e shob AI account — tab-er jhamela shesh!<br><br>
    <b style="color:var(--text)">Developed by Jisan Khan</b><br>
    Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a> — https://www.facebook.com/emonkhanjisan6<br>
@@ -708,12 +708,12 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
    <b style="color:var(--text)">Official links (public):</b><br>
    Website: <a href="https://emonkhanjisan6-web.github.io/jisan-prime-hub/" target="_blank" rel="noopener">https://emonkhanjisan6-web.github.io/jisan-prime-hub/</a><br>
    Repo: <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub</a><br>
-   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.2" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.2</a></p>
+   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.3" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.3</a></p>
    <div class="warn"><b>Disclaimer:</b> JisAn Prime Hub ekta independent app. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Account khulle official site khulbe, login shekhanei korben. Ei app kokhono apnar password chay na ba store kore na.</div></div>
  </section>
 
  <footer class="appfoot">
-  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.2 — Developed by <b style="color:var(--gold2)">Jisan Khan</b> · @emonkhanjisan6<br>
+  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.3 — Developed by <b style="color:var(--gold2)">Jisan Khan</b> · @emonkhanjisan6<br>
   Independent app. Login official page-ei hobe — app password chay na.
  </footer>
 </main>
@@ -776,7 +776,7 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
 <div id="toasts" aria-live="polite"></div>
 <script>
 "use strict";
-/* JisAn Prime Hub v1.0.2 — Developed by Jisan Khan. Original code, written from scratch. */
+/* JisAn Prime Hub v1.0.3 — Developed by Jisan Khan. Original code, written from scratch. */
 var PROVIDERS=[
  {id:"muse",name:"Muse",url:"https://muse.ai",color:"#7c3aed",initial:"M"},
  {id:"chatgpt",name:"ChatGPT",url:"https://chatgpt.com",color:"#059669",initial:"C"},
@@ -804,9 +804,9 @@ var NAV=[
  {id:"guide",label:"📖 Guide"}
 ];
 var LS_KEY="jisanPrimeHub.v1";
-const APP_VERSION="1.0.2";
+const APP_VERSION="1.0.3";
 /* BUILD_TIME: prottek re-publish-e ei time bump korte hobe (README dekho), na hole same-tag update dhora porbe na. */
-const BUILD_TIME="2026-12-31T13:41:15Z";
+const BUILD_TIME="2026-12-31T13:53:00Z";
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 function seedData(){return{
  accounts:[],pinHash:"",
@@ -1338,7 +1338,7 @@ function stripProxyCreds(proxy){
  return String(proxy||"").replace(/^(\w+:\/\/)[^/@\s]+@/,"$1");
 }
 function exportData(){
- return {app:"JisAn Prime Hub",version:"1.0.2",developer:"Jisan Khan",
+ return {app:"JisAn Prime Hub",version:"1.0.3",developer:"Jisan Khan",
   exportedAt:new Date().toISOString(),
   accounts:state.accounts.map(function(a){
    var c=Object.assign({},a);
@@ -2447,7 +2447,7 @@ function openReportBug(){
  $("bugSendBtn").addEventListener("click",function(){
   var title=$("bugTitle").value.trim();
   if(!title){toast("Problem-er title likhun.","err");return;}
-  var report="JisAn Prime Hub v1.0.2 bug report\nPlatform: "+$("bugPlatform").value+
+  var report="JisAn Prime Hub v1.0.3 bug report\nPlatform: "+$("bugPlatform").value+
    "\nTitle: "+title+"\n\n"+$("bugBody").value.trim()+
    "\n\nAccounts: "+state.accounts.length+" · Developer: Jisan Khan @emonkhanjisan6";
   copyText(report,"Report copy hoyeche — GitHub-e paste korun 📋");
@@ -2725,7 +2725,7 @@ async function encryptedExport(password){
  var key=await deriveKey(password,salt);
  var plain=new TextEncoder().encode(JSON.stringify(exportData()));
  var cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
- return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.2",
+ return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.3",
   kdf:"PBKDF2-SHA256-150000",salt:b64(salt),iv:b64(iv),data:b64(cipher)};
 }
 async function encryptedImport(obj,password){
@@ -2943,9 +2943,9 @@ async function checkUpdates(){
   if(!res.ok)throw new Error("HTTP "+res.status);
   var data=await res.json();
   var latest=String(data.tag_name||"").replace(/^v/,"");
-  var msg=latest&&latest!=="1.0.2"?
+  var msg=latest&&latest!=="1.0.3"?
    "🆕 Notun version ache: v"+latest+" — "+(data.html_url||""):
-   "✅ Apni latest version-e achen: v1.0.2";
+   "✅ Apni latest version-e achen: v1.0.3";
   if(el)el.innerHTML=esc(msg)+
    ' <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases" target="_blank" rel="noopener">Releases</a>';
   toast(msg);
@@ -3109,7 +3109,7 @@ function openGuideModal(){
 
 function bugReportText(){
  var title=($("bugTitle")?$("bugTitle").value:"").trim();
- return "JisAn Prime Hub v1.0.2 bug report\nPlatform: "+
+ return "JisAn Prime Hub v1.0.3 bug report\nPlatform: "+
   ($("bugPlatform")?$("bugPlatform").value:platformName())+
   "\nTitle: "+title+"\n\n"+($("bugBody")?$("bugBody").value.trim():"")+
   "\n\nAccounts: "+state.accounts.length+
@@ -3267,7 +3267,7 @@ openSettings=function(){
   '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setIpv6"'+
   (st.ipv6?" checked":"")+'><span>IPv6 prefer korun</span></label>'+
   '<div class="actions"><button type="button" class="btn gold" id="setSaveBtn">💾 Save settings</button></div>'+
-  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.2<br>'+
+  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.3<br>'+
   'Developed by <b>Jisan Khan</b> · Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web<br>'+
   'Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/</p></div>'+
   '<div class="panel"><h3>🗑️ Reset app data</h3><p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup nin.</p>'+

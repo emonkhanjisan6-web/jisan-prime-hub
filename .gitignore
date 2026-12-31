@@ -11,3 +11,5 @@ Thumbs.db
 .env
 *.keystore
 *.jks
+
+signing/
