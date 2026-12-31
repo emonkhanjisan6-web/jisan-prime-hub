@@ -21,18 +21,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install dependencies
         run: npm install
+
       - name: Generate PNG icons from icon.svg
         run: |
           npm install --no-save sharp
           node scripts/generate-icons.mjs
+
       - name: Build Windows EXE
         run: npm run dist:win
+
       - name: Upload EXE artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -41,6 +46,7 @@ jobs:
             dist/JisAn-Prime-Hub-Setup-*.exe
             dist/JisAn-Prime-Hub-Portable-*.exe
           if-no-files-found: error
+
       - name: Attach EXEs to GitHub Release
         shell: bash
         env:
@@ -58,40 +64,53 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Setup Java 17 (Temurin)
+
+      - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+
       - name: Install dependencies
         run: npm install
+
       - name: Generate PNG icons from icon.svg
         run: |
           npm install --no-save sharp
           node scripts/generate-icons.mjs
+
+      # capacitor.config.json webDir is "." (repo root). For a clean, reliable
+      # APK bundle, stage only the web files into www/ in CI and point
+      # Capacitor there, so node_modules/.github never enter the APK.
       - name: Stage clean web bundle for Capacitor
         run: |
           mkdir -p www
           cp index.html icon.svg icon-192.png icon-512.png manifest.webmanifest sw.js www/
           node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));c.webDir='www';fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
+
       - name: Add Android project (generated in CI)
         run: |
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
+
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk JisAn-Prime-Hub-v1.0.0.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: JisAn-Prime-Hub-Android
           path: JisAn-Prime-Hub-v1.0.0.apk
           if-no-files-found: error
+
       - name: Attach APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
