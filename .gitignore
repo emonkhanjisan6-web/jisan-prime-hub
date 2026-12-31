@@ -2,8 +2,8 @@ node_modules/
 dist/
 out/
 www/
-android/
-ios/
+/android/
+/ios/
 .gradle/
 *.log
 .DS_Store

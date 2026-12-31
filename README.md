@@ -12,7 +12,7 @@
 - Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/
 - Downloads (PC EXE + Android APK): https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0
 
-> **Disclaimer / Shabdhan bani:** JisAn Prime Hub ekta **independent app**. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Login **official site-er page-ei** hoy — PC app-e shei page app-er bhitore khule, website/APK-te notun tab/browser-e khule. Ei app **kokhono apnar account password chay na, dekheo na, store-o kore na** — account add-e password deowar kono box-e nai.
+> **Disclaimer / Shabdhan bani:** JisAn Prime Hub ekta **independent app**. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Login **official site-er page-ei** hoy — PC app-e shei page app-er bhitore khule, website-e notun tab-e khule, Android APK-te app-er bhitore alada isolated profile-e khule. Ei app **kokhono apnar account password chay na, dekheo na, store-o kore na** — account add-e password deowar kono box-e nai.
 
 ---
 
@@ -67,22 +67,23 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 5. **🌐 Browser-e khulun** dile baire browser-e khulbe. **✏️ Edit** diye account bodlano jabe.
 6. Logout korte **🚪 Logout / Session clear** chapu n — shudhu oi account-tai logout hobe. **Privacy** page theke ekta ba shob session-o clear kora jabe.
 
-### 3) Website / Android APK-te login 🌐📱
+### 3) Android APK-te app-er bhitore login 📱 + Website-te login 🌐
 1. Account-e click korun — workspace panel khulbe.
-2. **🚀 Open & Login** chapu n — official site notun tab-e (APK-te phone-er browser-e) khulbe, shekhane login korun.
-3. **Keno bhitore khule na?** Website ar phone app diye onno site app-er bhitore dhukiye alada alada login rakha jay na — site gulo nijei block kore dey. Tai app fake/broken page dekhay na, shoja shotti bole dey.
+2. **Android APK-te:** account-e tap korlei **app-er bhitore fullscreen login page** khulbe — prottek account-er alada WebView profile, tai ek-i provider-er onek account alada alada login thakbe. Upor-e back/reload/close button ache.
+   **Website-e:** **🚀 Open & Login** chapu n — official site notun tab-e khulbe, shekhane login korun.
+3. **Website-e keno bhitore khule na?** Browser diye onno site page-er bhitore dhukiye alada login rakha jay na — site gulo block kore. Tai website fake/broken page dekhay na. **PC EXE ar Android APK-te bhitorei login hobe.**
 4. Ekadhik account-er jonno alada browser profile use korle subidha hobe. **PC app-e ei problem nai.**
 
 ### 4) Proxy — PC app-e shotti kaj kore
 1. Account add/edit-e proxy likhun: `socks5://host:port` ba `http://host:port` ba `https://host:port`
 2. Username/password thakle: `socks5://username:password@host:port`
 3. PC app-e oi account-er workspace **shotti oi proxy diye cholbe** — onno account-e effect porbe na.
-4. Website/APK-te proxy shudhu note, traffic route hobe na. Proxy password dile ei device-ei save thake, **backup-e jay na**. Timezone shob jaygay shudhu note.
+4. Website-e proxy shudhu note. Android APK-te per-profile proxy apply hoy (WebView support thakle; proxy password Android-e support kore na, tai credential chara proxy use korun). Proxy password dile ei device-ei save thake, **backup-e jay na**. Timezone shob jaygay shudhu note.
 
 ### 5) Broadcast & Compare — ek prompt shob AI-te
 1. **Broadcast** page-e prompt likhun, account gulo tick din.
 2. **🚀 Open Selected Accounts** chapu n — prompt copy hobe, PC app-e selected account gulo ekta ekta kore bhitore khulbe. Sidebar theke bodle bodle paste korun.
-3. Website/APK-te prottek **Open** alada kore chapte hobe (browser popup blocker).
+3. Website-e prottek **Open** alada kore chapte hobe (browser popup blocker). Android APK-te account ekta ekta kore app-er bhitore khulbe.
 4. Answer gulo **Compare Board**-e (2–4 column) paste korun, shera-tay **🏆 Winner** mark korun, **Notebook-e Save** korun.
 
 ### 6) API Studio — nijer API key diye chat (BYOK)
@@ -109,8 +110,8 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 
 | Feature | 🖥️ PC App (EXE) | 🌐 Website | 📱 Android APK |
 |---|---|---|---|
-| App-er bhitore login | ✅ Ha — prottek account alada login save thake | ❌ Na — notun tab-e official site | ❌ Na — phone-er browser-e official site |
-| Ek-i provider-er onek account ekshathe login | ✅ Ha — unlimited, alada session | ⚠️ Alada browser profile lagbe | ⚠️ Ekta kore login thakbe |
+| App-er bhitore login | ✅ Ha — prottek account alada login save thake | ❌ Na — notun tab-e official site | ✅ Ha — prottek account alada WebView profile, login save thake |
+| Ek-i provider-er onek account ekshathe login | ✅ Ha — unlimited, alada session | ⚠️ Alada browser profile lagbe | ✅ Ha — unlimited, alada profile (purano WebView hole shared hote pare, app bole dibe) |
 | Per-account proxy | ✅ Ha — shotti proxy diye chole | ❌ Shudhu note | ❌ Shudhu note |
 | Session clear / logout ek click-e | ✅ Ha — ekta ba shob | ❌ Official site theke | ❌ Official site theke |
 | Broadcast, API Studio, Templates, Notebook, PIN, Backup, WebDAV | ✅ Shob | ✅ Shob | ✅ Shob |
@@ -121,7 +122,8 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 
 - 🖥️ **Prime interior:** dark premium sidebar (logo, nav, ACCOUNTS list avatar + status dot shoho, ＋ Add Account, Jisan Khan profile footer), top bar (account search, Broadcast, Lock), phone-e bottom nav + account strip
 - 🔐 **In-app login workspace (PC):** prottek account-er alada embedded view + alada persistent session, back/forward/reload/home toolbar, URL/title, loading spinner, Google OAuth popup bhitorei, per-account logout/session clear, browser-e khola
-- 🌐 **Website/APK workspace:** honest panel — keno bhitore login hobe na shoja bola, boro **Open & Login** button, step-by-step nirdeshona. Fake iframe nai
+- 📱 **Android in-app login:** native Capacitor plugin (`native/android/`) — prottek account-er alada AndroidX WebKit profile (cookie/storage alada), fullscreen workspace, back/reload/close, Google OAuth popup bhitorei, file upload, per-profile proxy, session clear
+- 🌐 **Website workspace:** honest panel — keno bhitore login hobe na shoja bola, boro **Open & Login** button. Fake iframe nai
 - 🏠 **Hub:** unlimited account, 9 provider tile (Muse https://muse.ai shoho), stats, search + filter, account card (avatar, proxy badge, session badge), Login/Open, Copy link, Edit, Delete
 - 📣 **Broadcast & Compare:** ek prompt, tick kora account, Open Selected (PC-te bhitore khule), 2–4 column compare board, winner mark, Notebook-e save
 - 🔑 **BYOK API Studio:** 7 provider preset, editable base URL + model, show/hide key, remember-off default, multi-thread chat, clear error message
@@ -136,7 +138,7 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 - App **account password chay na, dekheo na, rakheo na**. Login official page-ei hoy. PC app-e login cookie prottek account-er alada session-e ei PC-tei save thake.
 - API key shudhu select kora provider-er kache jay; remember tick na dile save-e hoy na. WebDAV password kokhonoi save hoy na. Dutoi backup-e jay na.
 - Proxy password (jodi den) ei device-ei save thake jate PC app proxy-te login korte pare; backup export-e proxy password bad diye deowa hoy.
-- **Proxy PC app-e shotti kaj kore; website/APK-te shudhu note.** Timezone shudhu note. App eta fake kore bole na.
+- **Proxy PC app-e shotti kaj kore; Android APK-te per-profile proxy apply hoy (credential chara); website-e shudhu note.** Timezone shudhu note. App eta fake kore bole na.
 
 ---
 
@@ -169,3 +171,29 @@ MIT License — Copyright © 2026 **Jisan Khan**. Details: [LICENSE](LICENSE) fi
 
 **JisAn Prime Hub v1.0.0 — Developed by Jisan Khan**
 Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web · YouTube: Lyrics status @itzemon_khan
+
+
+## 📱 Phone interior A-to-Z (video style)
+
+- **Header:** logo, JisAn Prime Hub, "All AI accounts, one workspace", ∞ Unlimited badge, help / shield / lock button
+- **Home:** Your AI Workspace card, **＋ Add AI**, stats (Accounts x/∞, Connected, Platforms, PIN Lock), Quick Actions (Prompt Vault, API Studio, Backup, Security, Guide, Report & Fix), AI Platforms chips (Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Manus, Perplexity, Kimi, WhatsApp Web, Telegram Web, + Custom Site), group filter (All / Work / Personal / Research / Creator + nijer group), account card-e quota remaining % bar, Connected · Session saved, reload/delete
+- **Bottom nav:** Home · Accounts · Broadcast · Compare · More (PC-te sidebar)
+- **Accounts page:** search, Recent sort, group chips, pin, Used % bar, "Weekly limit resets on" date
+- **Add Account:** bottom-sheet, "Add <Provider> account", account name optional, display name blank = sign-in email, group, quota, Advanced options (proxy / timezone / cookie-session clear), **Create and open** — create korei login khulbe
+- **Custom isolated sites:** preset chips, site name, short name, entry URL, additional sign-in domains — platform chip hoye jabe
+- **Broadcast:** Select All/Clear, Target Accounts count, Connected only, Copy & Open, /sum /tr /code shortcut chips, Broadcast (n)
+- **Compare:** 2–4 account select, question, Compare (n), board + winner + Notes save
+- **More:** profile card (∞ Free & Open Source, local-first), PIN Lock, Report Bug & Live Fix Status, Live Prompt & Skill Vault (10 Bangla prompt pack), 1-Tap Backup, Quota dashboard, Custom sites, Notebook, Prompt shortcuts, Encrypted sync (AES-GCM + WebDAV/LAN), Local Built-in Brain (offline search), API/CLI agents, multi-account group chat, Proxy pools, Trust Center, Settings, Appearance (Dark/Light/System), Check for updates
+
+## 📱 Android isolated login kivabe kaj kore
+
+APK-r bhitore ekta native plugin ache (`native/android/JisAnWebViewPlugin.java` + `JisAnWebViewActivity.java`). CI-te `scripts/inject-android-plugin.mjs` plugin ta generated Android project-e bosiye dey (MainActivity register, AndroidX WebKit dependency, manifest activity) — anchor na mille build fail kore, chupchap broken APK ber hoy na.
+
+- Prottek account = alada profile `jisan-<accountId>` — cookie, local storage, login shob alada
+- Account-e tap → fullscreen workspace, upor-e back / reload / close, account naam
+- Google OAuth popup, file upload, download — bhitorei handle hoy
+- Per-account / proxy-pool proxy profile-e apply hoy (WebView `PROXY_OVERRIDE` support thakle; proxy username/password Android-e support kore na)
+- Session clear: More → Quota dashboard, ba account Edit → Advanced → Cookie/session clear
+- Phone-er WebView purano hole multi-profile support na thakte pare — tokhon app toast diye bole dibe shared session hobe. WebView update korlei thik hobe.
+
+**Honest limits:** Website-e in-app isolated login hobe na (browser block kore) — tab-e login. APK debug-signed (Install unknown apps allow lagbe). Quota % apni nije bosan (provider-er real quota app porte pare na) — dashboard-e edit kora jay.

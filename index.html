@@ -131,6 +131,84 @@ table.limits th{background:#081722;color:var(--gold2)}
 .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,18,28,.97);border-top:1px solid var(--teal);padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:4px;overflow-x:auto}
 .bottomnav button{flex:1 0 auto;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:11px;padding:8px 9px;font-size:12px;font-weight:750;white-space:nowrap}
 .bottomnav button.active{background:rgba(20,184,166,.24);color:#fff;border-color:var(--teal)}#toasts{bottom:86px}#mobileAccounts{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px}.macc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:11px 10px;max-width:104px;font-size:12px;font-weight:750}.macc span{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.providergrid{grid-template-columns:repeat(3,1fr)}#wsStage{height:calc(100vh - 265px);min-height:380px}.topbar .platformbadge{display:none}}
+
+/* ===== Phone Prime interior (video style) ===== */
+:root{--bg:#050914;--bg2:#08101f;--card:#0b1626;--card2:#0e1c33;--line:#1d3355;--text:#f4f8ff;--muted:#9db4d0;--teal:#2f7bff;--teal2:#7db4ff;--gold:#f5b83d;--gold2:#ffd97a;--radius:20px}
+body{background:radial-gradient(800px 420px at 90% -10%,rgba(47,123,255,.30),transparent 60%),linear-gradient(165deg,#04070f,#081426)}
+.sidebar{background:rgba(5,10,22,.94)}
+.hero,.card,.panel{background:linear-gradient(180deg,#0e1c33,#0a1526)}
+.btn{background:linear-gradient(90deg,#2f7bff,#1d5fe0);border-color:#7db4ff}
+.btn.gold{background:linear-gradient(90deg,#2f7bff,#6d4dff);border-color:#9db9ff;color:#fff}
+input,select,textarea{background:#071222}
+.appheader{display:flex;align-items:center;gap:12px;padding:14px 2px 8px}
+.appheader .logo{width:50px;height:50px;border-radius:15px}
+.appheader h1{font-size:21px;margin:0}.appheader p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.unlimited{border:1px solid #7c5cff;color:#c4b5fd;border-radius:999px;padding:5px 12px;font-weight:850;font-size:12.5px;white-space:nowrap}
+.iconbtn2{width:44px;height:44px;border-radius:50%;background:#0b1a30;border:1px solid var(--line);color:var(--text);font-size:18px;flex:0 0 auto}
+.ws-card{border:1px solid #2b4a7d;border-radius:24px;padding:22px;background:linear-gradient(135deg,rgba(47,123,255,.28),rgba(109,77,255,.16) 55%,#0a1526);margin:14px 0}
+.ws-card h2{margin:0 0 6px;font-size:25px}.ws-card p{color:#c7d9f5;line-height:1.65;margin:0 0 14px}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.statrow .stat{padding:15px 10px;text-align:center}.statrow .stat b{font-size:23px;color:#fff}
+.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:12px 0}
+.quick{background:#0b1a30;border:1px solid var(--line);color:var(--text);border-radius:19px;padding:17px 10px;font-weight:800;font-size:14px}
+.quick .qi{display:block;font-size:25px;margin-bottom:8px}
+.secthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.secthead h3{margin:0;font-size:19px}.linkbtn{background:none;border:none;color:#7db4ff;font-weight:850}
+.chiprow{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:#0b1a30;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px}
+.chip.sel{border-color:#2f7bff;background:rgba(47,123,255,.22)}
+.chip .avatar{width:30px;height:30px;border-radius:10px;font-size:14px}
+.chip .cnt{background:#1d3355;border-radius:999px;padding:1px 8px;font-size:12px}
+.qbar{height:8px;background:#16283f;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);border-radius:99px}
+.qbar i.low{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.conn{color:#4ade80;font-weight:800;font-size:13px}.notconn{color:#94a3b8;font-weight:750;font-size:13px}
+.acccard{cursor:pointer}.acccard .chev{margin-left:auto;color:var(--muted);font-size:24px}
+.morerow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#0b1a30;border:1px solid var(--line);color:var(--text);border-radius:18px;padding:16px;margin:9px 0}
+.morerow .mi{width:46px;height:46px;border-radius:14px;background:rgba(47,123,255,.18);display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.morerow b{display:block;font-size:16px}.morerow small{color:var(--muted);line-height:1.5}
+.morerow .mv{margin-left:auto;color:#7db4ff;font-weight:850;white-space:nowrap}
+.profilecard{border:1px solid #2b4a7d;border-radius:24px;padding:22px;text-align:center;background:linear-gradient(160deg,rgba(47,123,255,.25),#0a1526);margin:14px 0}
+.profilecard .logo{margin:0 auto 10px}
+.sheet{align-items:flex-end!important;padding:0!important}
+.sheet .modal{border-radius:26px 26px 0 0;max-width:720px;max-height:94vh}
+@media(min-width:901px){.sheet{align-items:center!important;padding:16px!important}.sheet .modal{border-radius:22px}}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;padding:11px;border-radius:12px;background:#071222;border:1px solid var(--line);color:var(--text);font-weight:800}
+.tabs button.sel{border-color:#2f7bff;background:rgba(47,123,255,.2)}
+.vaultcard .meta{white-space:normal}
+body[data-theme="light"]{--bg:#eef4ff;--bg2:#ffffff;--card:#ffffff;--card2:#f4f8ff;--line:#c9d9f2;--text:#0b1a30;--muted:#4b6484;background:linear-gradient(165deg,#eef4ff,#ffffff);color:#0b1a30}
+body[data-theme="light"] .card,body[data-theme="light"] .panel,body[data-theme="light"] .hero,body[data-theme="light"] .quick,body[data-theme="light"] .morerow,body[data-theme="light"] .chip{background:#fff;color:#0b1a30}
+body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea{background:#fff;color:#0b1a30}
+body[data-theme="light"] .sidebar{background:#f7faff}
+@media(max-width:900px){
+ .main{padding:8px 14px 108px}.topbar{display:none}
+ .bottomnav{padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(4,8,18,.98);border-top:1px solid #1d3355}
+ .bottomnav button{font-size:11.5px;padding:7px 4px}.bottomnav button .bi{display:block;font-size:20px;margin-bottom:2px}
+ .bottomnav button.active{background:rgba(47,123,255,.25);border-color:#2f7bff}
+ .stats{display:none}.quickgrid{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:1fr}.hero{display:none}
+ #mobileAccounts{display:none}
+}
+
+/* ===== Bottom-sheet modals (second video) ===== */
+.sheet .modal{position:relative;padding-top:30px}
+.sheet .modal::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:52px;height:5px;border-radius:99px;background:var(--line)}
+.btn{background:linear-gradient(90deg,var(--teal),var(--teal));border-color:var(--teal2)}
+.btn.gold{background:linear-gradient(90deg,var(--teal),#6d4dff);border-color:var(--teal2);color:#fff}
+.chip.sel{border-color:var(--teal);background:rgba(127,127,127,.14)}
+.bottomnav button.active{border-color:var(--teal)}
+.morerow .mv,.linkbtn{color:var(--teal2)}
+.guidecat{margin:10px 0}.guidecat summary{font-size:16px}
+.helpbox{border:1px solid var(--teal);border-radius:16px;padding:15px 17px;margin:14px 0;background:rgba(127,127,127,.08);line-height:1.7}
+.themecards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:10px 0}
+.themecard{border:2px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;font-weight:850;cursor:pointer;background:var(--card);color:var(--text)}
+.themecard.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal2)}
+.themecard .tc{display:block;font-size:28px;margin-bottom:8px}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.swatch{width:54px;height:54px;border-radius:50%;border:3px solid transparent;cursor:pointer;color:#fff;font-weight:900}
+.swatch.sel{border-color:#fff;box-shadow:0 0 0 3px var(--teal2)}
+.issuelist .checkrow{align-items:center}
+body[data-theme="light"] .sheet .modal{background:#fff}
 </style>
 </head>
 <body>
@@ -175,7 +253,7 @@ table.limits th{background:#081722;color:var(--gold2)}
   <div id="mobileAccounts" aria-label="Amar account"></div>
   <div class="stats" id="stats"></div>
   <h2>🏠 Hub / Dashboard — Amar Account Shob</h2>
-  <p class="sub">Unlimited account add korun. Account-e click korlei <b>login workspace</b> khulbe — PC app-e app-er bhitorei alada alada login thakbe, website/APK-te official site notun tab-e khulbe. Ei app kokhono apnar password chay na, rakheo na.</p>
+  <p class="sub">Unlimited account add korun. Account-e click korlei <b>login workspace</b> khulbe — PC ar Android app-e app-er bhitorei alada alada login thakbe, website-e official site notun tab-e khulbe. Ei app kokhono apnar password chay na, rakheo na.</p>
   <div class="toolbar">
    <div class="grow"><label for="accSearch">Search / Khujun</label><input id="accSearch" placeholder="Naam, email label, provider likhe khujun…"></div>
    <div style="min-width:190px"><label for="accFilter">Provider filter</label><select id="accFilter"></select></div>
@@ -212,7 +290,7 @@ table.limits th{background:#081722;color:var(--gold2)}
    <button class="btn ghost" id="bcClearSelBtn">Tick shoriye din</button></div>
    <h3 style="margin:20px 0 4px">Kon account-e pathaben? Tick din:</h3>
    <div id="bcAccounts"></div>
-   <div class="warn" style="margin-top:14px"><b>PC app-e:</b> Open Selected chaple prompt copy hoye selected account gulo ekta ekta kore app-er bhitore khulbe — sidebar theke account bodle paste korun. <b>Website/APK-te:</b> browser ekshathe onek tab khulte dey na (popup blocker) — prottek Open alada kore chapte hobe.</div>
+   <div class="warn" style="margin-top:14px"><b>PC app-e:</b> Open Selected chaple prompt copy hoye selected account gulo ekta ekta kore app-er bhitore khulbe — sidebar theke account bodle paste korun. <b>Android app-e:</b> account ekta ekta kore app-er bhitore khulbe. <b>Website-e:</b> browser ekshathe onek tab khulte dey na — prottek Open alada kore chapte hobe.</div>
    <h3 style="margin:20px 0 4px">Selected account khulun:</h3>
    <div id="bcOpenBtns" class="actions"></div>
   </div>
@@ -312,8 +390,8 @@ table.limits th{background:#081722;color:var(--gold2)}
    <button class="btn ghost" id="davDownloadBtn" type="button">⬇️ WebDAV theke Download / Import</button>
    <span class="note" id="davStatus" aria-live="polite"></span></div>
    <div class="warn"><b>CORS note:</b> Kichu WebDAV server browser/website theke shoja access dey na (CORS block). Tokhon error dekhabe — PC app theke try korun, ba server-e CORS allow korun. App eta lukay na.</div></div>
-  <div class="panel"><h3>🌐 Proxy niye shotti kotha — PC vs Website/APK</h3>
-   <div class="warn"><b>PC app-e:</b> account-e proxy dile (http/https/socks5) oi account-er login workspace shotti oi proxy diye cholbe. <b>Website/APK-te:</b> browser/app diye per-account proxy chalano jay na — shekhane proxy field shudhu note. Timezone field shob jaygay shudhu note. App eta fake kore bole na.</div></div>
+  <div class="panel"><h3>🌐 Proxy niye shotti kotha — PC / Android / Website</h3>
+   <div class="warn"><b>PC app-e:</b> account-e proxy dile (http/https/socks5) oi account-er login workspace shotti oi proxy diye cholbe. <b>Android app-e:</b> per-profile proxy apply hoy (proxy password support kore na). <b>Website-e:</b> proxy field shudhu note. Timezone field shob jaygay shudhu note. App eta fake kore bole na.</div></div>
   <div class="panel"><h3>🗑️ Reset — Shob Data Muche Felun</h3>
    <p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup export kore nin.</p>
    <button class="btn danger" id="resetBtn">Reset All Data</button></div>
@@ -333,20 +411,20 @@ table.limits th{background:#081722;color:var(--gold2)}
    <li>Prottek account-er login <b>alada alada save</b> thake — ek-i Muse-er 5 ta account thakleo 5 tai login thakbe, ekta arekta-ke logout korbe na.</li>
    <li>Upor-er toolbar-e <b>← Back, → Forward, ↻ Reload, ⌂ Home</b> ache. <b>🌐 Browser-e khulun</b> dile baire browser-e khulbe.</li>
    <li>Logout korte <b>🚪 Logout / Session clear</b> chapu n — shudhu oi account-tai logout hobe.</li></ol></div>
-  <div class="panel"><h3>3️⃣ Website / Android APK-te login 🌐📱</h3><ol class="steps">
+  <div class="panel"><h3>3️⃣ Android APK-te bhitore login 📱 + Website-te login 🌐</h3><ol class="steps">
    <li>Account-e click korun — workspace panel khulbe.</li>
-   <li><b>🚀 Open &amp; Login</b> button chapu n — official site notun tab-e (APK-te phone-er browser-e) khulbe, shekhane login korun.</li>
+   <li><b>Android APK-te:</b> account-e tap korlei app-er bhitore fullscreen login khulbe — prottek account-er alada profile, login save thakbe.</li><li><b>Website-e:</b> <b>🚀 Open &amp; Login</b> chapu n — official site notun tab-e khulbe.</li>
    <li><b>Keno bhitore khule na?</b> Website ar phone app diye onno site app-er bhitore dhukiye alada login rakha jay na — site gulo nijei block kore dey. Tai app broken/fake page dekhay na, shoja shotti bole dey.</li>
    <li>Ekadhik account-er jonno alada browser profile use korle subidha hobe. <b>PC app-e ei problem nai.</b></li></ol></div>
   <div class="panel"><h3>4️⃣ Proxy — PC app-e shotti kaj kore</h3><ol class="steps">
    <li>Account add/edit-e proxy likhun ei format-e: <b>socks5://host:port</b> ba <b>http://host:port</b> ba <b>https://host:port</b>.</li>
    <li>Proxy-te username/password thakle: <b>socks5://username:password@host:port</b></li>
    <li>PC app-e oi account-er workspace oi proxy diyei cholbe. Onno account-e effect porbe na.</li>
-   <li>Website/APK-te proxy shudhu note — traffic route hobe na. Proxy password dile seta ei device-ei save thake, backup-e jay na.</li></ol></div>
+   <li>Website-e proxy shudhu note. Android-e per-profile proxy apply hoy (credential chara). Proxy password dile seta ei device-ei save thake, backup-e jay na.</li></ol></div>
   <div class="panel"><h3>5️⃣ Broadcast — ek prompt shob AI-te</h3><ol class="steps">
    <li><b>Broadcast</b> page-e prompt likhun, account tick din.</li>
    <li><b>🚀 Open Selected Accounts</b> chapu n — prompt copy hobe, PC app-e account gulo ekta ekta kore bhitore khulbe. Sidebar theke account bodle paste korun.</li>
-   <li>Website/APK-te prottek <b>Open</b> alada kore chapte hobe (browser popup blocker).</li>
+   <li>Website-e prottek <b>Open</b> alada kore chapte hobe (browser popup blocker). Android-e account bhitore khulbe.</li>
    <li>Answer gulo Compare Board-e paste korun, <b>🏆 Winner</b> mark kore <b>Notebook-e Save</b> korun.</li></ol></div>
   <div class="panel"><h3>6️⃣ API key diye chat (BYOK)</h3><ol class="steps">
    <li><b>API Studio</b>-te provider preset select korun (OpenRouter, Groq, DeepSeek, OpenAI, Gemini, Ollama local, Custom).</li>
@@ -360,16 +438,16 @@ table.limits th{background:#081722;color:var(--gold2)}
    <li>Login session muche felte <b>Privacy → Login Session</b> theke ekta ba shob clear korun (PC app).</li></ol></div>
   <div class="panel"><h3>📊 Platform onujayi ki ki shotti kaj kore</h3>
    <table class="limits"><tr><th>Feature</th><th>🖥️ PC App (EXE)</th><th>🌐 Website</th><th>📱 Android APK</th></tr>
-   <tr><td>App-er bhitore login</td><td>✅ Ha — prottek account alada login save thake</td><td>❌ Na — notun tab-e official site</td><td>❌ Na — phone-er browser-e official site</td></tr>
+   <tr><td>App-er bhitore login</td><td>✅ Ha — prottek account alada login save thake</td><td>❌ Na — notun tab-e official site</td><td>✅ Ha — alada WebView profile, login save thake</td></tr>
    <tr><td>Ek-i provider-er onek account ekshathe login</td><td>✅ Ha — unlimited, alada alada session</td><td>⚠️ Alada browser profile lagbe</td><td>⚠️ Ekta kore login thakbe</td></tr>
    <tr><td>Per-account proxy</td><td>✅ Ha — shotti proxy diye chole</td><td>❌ Shudhu note</td><td>❌ Shudhu note</td></tr>
    <tr><td>Broadcast, API Studio, Templates, Notebook, PIN, Backup, WebDAV</td><td>✅ Shob</td><td>✅ Shob</td><td>✅ Shob</td></tr></table></div>
   <h3 style="margin:22px 0 6px">❓ FAQ — Shadharon Proshno</h3>
   <details><summary>Ei app ki amar password rakhe?</summary><p>Na, kokhonoi na. Account add-e password deowar kono box-e nai. Login official site-er page-ei hoy — PC app-e shei page app-er bhitore khule, kintu password app dekheo na, rakheo na. Login cookie PC app-e prottek account-er alada jaygay save thake, jate abar login na lage.</p></details>
   <details><summary>PC app-e ek-i Muse-er onek account login thakbe?</summary><p>Ha. Prottek account-er alada session — 5 ta Muse account add korle 5 tai alada login thakbe. Sidebar theke click kore bodle bodle use korun.</p></details>
-  <details><summary>Website/APK-te bhitore login khule na keno?</summary><p>Browser ar phone app diye onno site bhitore dhukiye alada login rakha jay na, site gulo block kore. Tai website/APK-te official site tab/browser-e khule. Bhitore login chaile PC app use korun.</p></details>
-  <details><summary>Proxy dile ki shotti IP bodle jabe?</summary><p>PC app-e ha — oi account-er workspace proxy diye cholbe. Website/APK-te na, shekhane proxy shudhu note. Timezone shob jaygay shudhu note.</p></details>
-  <details><summary>Logout kivabe korbo?</summary><p>Workspace-er upor-e 🚪 Logout / Session clear chapu n, ba Privacy page theke ekta/shob session clear korun (PC app). Website/APK-te official site thekei logout korte hobe.</p></details>
+  <details><summary>Website-e bhitore login khule na keno?</summary><p>Browser diye onno site page-er bhitore dhukiye alada login rakha jay na, site gulo block kore. Tai website-e tab-e khule. PC EXE ar Android APK-te app-er bhitorei alada login thakbe.</p></details>
+  <details><summary>Proxy dile ki shotti IP bodle jabe?</summary><p>PC app-e ha. Android-e per-profile proxy apply hoy (password chara). Website-e proxy shudhu note. Timezone shob jaygay shudhu note.</p></details>
+  <details><summary>Logout kivabe korbo?</summary><p>Workspace-er upor-e 🚪 Logout / Session clear chapu n, ba Privacy page theke ekta/shob session clear korun (PC app). Android-e More → Quota dashboard theke session clear hobe. Website-e official site thekei logout korte hobe.</p></details>
   <details><summary>Data kothay thake? Internet lage?</summary><p>Account/template/note/chat ei device-ei (localStorage) thake. Login session PC app-e ei PC-tei thake. AI site khulte ar API chat-e internet lagbe.</p></details>
   <details><summary>API key / WebDAV password ki nirapod?</summary><p>API key shudhu select kora provider-er kache jay; Remember tick na dile save hoy na. WebDAV password kokhonoi save hoy na, shudhu ekhonkar upload/download-e use hoy. Dutoi backup file-e jay na.</p></details>
   <details><summary>PIN vule gele ki hobe?</summary><p>PIN hash hoye thake, ferot paowa jay na. Browser/app data clear korle reset hobe — tai backup rekhe din.</p></details>
@@ -410,7 +488,7 @@ table.limits th{background:#081722;color:var(--gold2)}
   <div class="two">
    <div class="field"><label for="fAccProxy">Proxy (PC app-e shotti kaj korbe)</label><input id="fAccProxy" placeholder="socks5://host:port ba http://user:pass@host:port"></div>
    <div class="field"><label for="fAccTz">Timezone note (shudhu note)</label><input id="fAccTz" placeholder="Jemon: Asia/Dhaka"></div></div>
-  <p class="note">🖥️ PC app-e proxy shotti kaj korbe (oi account-er workspace proxy diye cholbe). 🌐📱 Website/APK-te proxy shudhu note. Proxy password dile ei device-ei save thakbe, backup-e jabe na. Timezone shudhu note. <b>Account-er password ekhane kokhonoi diben na — login official page-ei hobe.</b></p>
+  <p class="note">🖥️ PC app-e proxy shotti kaj korbe (oi account-er workspace proxy diye cholbe). 📱 Android-e per-profile proxy apply hoy. 🌐 Website-e proxy shudhu note. Proxy password dile ei device-ei save thakbe, backup-e jabe na. Timezone shudhu note. <b>Account-er password ekhane kokhonoi diben na — login official page-ei hobe.</b></p>
   <div class="actions"><button class="btn gold" id="accSaveBtn">💾 Save Korun</button>
   <button class="btn danger" id="accDeleteBtn" type="button" style="display:none">🗑 Delete Account</button>
   <button class="btn ghost" data-close="accountModal">Cancel / Batil</button></div>
@@ -662,7 +740,7 @@ function openAccount(a){
   $("wsFallback").innerHTML=avatarHtml(a,true)+
    "<h3 style='font-size:23px;margin:0 0 6px'>"+esc(a.name)+"</h3>"+
    '<p class="note"><b>'+esc(p.name)+"</b>"+(a.label?" · "+esc(a.label):"")+"<br>"+esc(url)+"</p>"+
-   '<div class="warn" style="text-align:left"><b>Website/APK-te login tab/browser-e hobe.</b><br>'+
+   '<div class="warn" style="text-align:left"><b>Website-e login tab-e hobe.</b><br>'+
    "Browser ar phone app diye onno site app-er bhitore dhukiye alada alada login rakha jay na — site gulo block kore dey. "+
    "Tai ekhane fake/broken page dekhano hocche na.<br><br>"+
    "🖥️ <b>PC app-e</b> ei account app-er bhitorei khulbe, login alada save thakbe — ek-i provider-er onek account ekshathe login thakbe.</div>"+
@@ -1313,6 +1391,1676 @@ function init(){
  }
 }
 document.addEventListener("DOMContentLoaded",init);
+</script>
+<script>
+"use strict";
+/* JisAn Prime Hub — phone Prime interior + Android isolated login (original code). */
+(function(){
+/* --- providers add (before Custom) --- */
+var EXTRA=[
+ {id:"kimi",name:"Kimi",url:"https://www.kimi.com",color:"#334155",initial:"K"},
+ {id:"whatsapp",name:"WhatsApp Web",url:"https://web.whatsapp.com",color:"#16a34a",initial:"W"},
+ {id:"telegram",name:"Telegram Web",url:"https://web.telegram.org",color:"#0284c7",initial:"T"}
+];
+EXTRA.forEach(function(p){if(!PROVIDERS.some(function(x){return x.id===p.id;}))PROVIDERS.splice(PROVIDERS.length-1,0,p);});
+
+/* --- state defaults / migration --- */
+state.groups=Array.isArray(state.groups)&&state.groups.length?state.groups:["Work","Personal","Research","Creator"];
+state.customSites=Array.isArray(state.customSites)?state.customSites:[];
+state.proxyPools=Array.isArray(state.proxyPools)?state.proxyPools:[];
+state.appearance=state.appearance||"dark";
+state.shortcuts=Array.isArray(state.shortcuts)&&state.shortcuts.length?state.shortcuts:[
+ {id:uid(),cmd:"/sum",title:"Summarize",body:"Ei lekha ta sohoj Banglay short summary kore daw, main point gula bullet e:"},
+ {id:uid(),cmd:"/tr",title:"Translate Bangla",body:"Ei lekha ta sohoj Banglay translate kore daw:"},
+ {id:uid(),cmd:"/code",title:"Code help",body:"Ei code ta bujhiye daw ar bug thakle fix kore daw:"},
+ {id:uid(),cmd:"/post",title:"Facebook post",body:"Ei topic e ekta viral Facebook post caption Banglay likhe daw, emoji shoho:"}
+];
+state.groupChats=Array.isArray(state.groupChats)?state.groupChats:[];
+state.settings=Object.assign({timezone:"System",ipv6:false,startupPage:"hub",
+ confirmBeforeDelete:true,autoLockMinutes:0,connectedOnlyDefault:false},state.settings||{});
+state.accent=state.accent||"blue";
+function normAccount(a){
+ a.group=a.group||"Personal";
+ a.quotaUsedPercent=Math.max(0,Math.min(100,+a.quotaUsedPercent||0));
+ a.quotaResetDate=a.quotaResetDate||"";
+ a.pinned=!!a.pinned;a.connected=!!a.connected;
+ a.lastOpenedAt=a.lastOpenedAt||0;a.proxyPoolId=a.proxyPoolId||"";
+ return a;
+}
+state.accounts.forEach(normAccount);
+
+var homeGroup="All",accGroup="All",bcConnectedOnly=!!state.settings.connectedOnlyDefault,cmpSelected={},accSortRecent=true;
+window.__jph={get homeGroup(){return homeGroup;}};
+
+function allProviders(){
+ var sites=state.customSites.map(function(s){
+  return {id:"site:"+s.id,name:s.name,url:s.url,color:"#6d4dff",initial:(s.short||s.name||"S").slice(0,1).toUpperCase(),customSite:true};});
+ return PROVIDERS.concat(sites);
+}
+providerById=function(id){
+ var all=allProviders();
+ for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];
+ return PROVIDERS[PROVIDERS.length-1];
+};
+accountUrl=function(a){
+ if(a.provider==="custom")return a.customUrl||"";
+ return providerById(a.provider).url||a.customUrl||"";
+};
+function poolById(id){return state.proxyPools.find(function(p){return p.id===id;});}
+accountProxy=function(a){
+ var pool=a.proxyPoolId?poolById(a.proxyPoolId):null;
+ if(pool&&pool.nodes&&pool.nodes.length)return pool.nodes[0];
+ return (a.proxy||a.proxyNote||"").trim();
+};
+function androidPlugin(){
+ try{
+  if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.JisAnWebView)
+   return window.Capacitor.Plugins.JisAnWebView;
+ }catch(e){}
+ return null;
+}
+function platformName(){
+ if(IS_ELECTRON)return "PC App";
+ if(androidPlugin())return "Android App";
+ if(window.Capacitor)return "Android App";
+ return "Website";
+}
+function quotaRemaining(a){return Math.max(0,100-(+a.quotaUsedPercent||0));}
+function groupCounts(){
+ var m={All:state.accounts.length};
+ state.groups.forEach(function(g){m[g]=0;});
+ state.accounts.forEach(function(a){m[a.group]=(m[a.group]||0)+1;});
+ return m;
+}
+function sortedAccounts(list){
+ return list.slice().sort(function(x,y){
+  if(x.pinned!==y.pinned)return x.pinned?-1:1;
+  return (y.lastOpenedAt||0)-(x.lastOpenedAt||0);});
+}
+
+/* --- views / nav --- */
+var ALL_VIEWS=["hub","accounts","broadcast","compare","more","vault","workspace","api","templates","notebook","privacy","guide"];
+var MAIN_NAV=[
+ {id:"hub",label:"Home",icon:"⌂"},{id:"accounts",label:"Accounts",icon:"👥"},
+ {id:"broadcast",label:"Broadcast",icon:"📣"},{id:"compare",label:"Compare",icon:"⚖️"},
+ {id:"more",label:"More",icon:"☰"}];
+var SIDE_EXTRA=[
+ {id:"api",label:"🔑 API Studio"},{id:"templates",label:"🧩 Templates"},
+ {id:"notebook",label:"📓 Notebook"},{id:"privacy",label:"🛡️ Privacy"},
+ {id:"guide",label:"📖 Guide"}];
+buildNav=function(){
+ $("sideNav").innerHTML=MAIN_NAV.map(function(n){
+  return '<button type="button" data-nav="'+n.id+'">'+n.icon+" "+n.label+"</button>";}).join("")+
+  SIDE_EXTRA.map(function(n){
+  return '<button type="button" data-nav="'+n.id+'">'+n.label+"</button>";}).join("");
+ $("bottomNav").innerHTML=MAIN_NAV.map(function(n){
+  return '<button type="button" data-nav="'+n.id+'"><span class="bi">'+n.icon+"</span>"+n.label+"</button>";}).join("");
+ document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var nav=b.getAttribute("data-nav");
+   if(nav==="api")openApiModal();
+   else if(nav==="templates")openTemplatesModal();
+   else if(nav==="notebook")openNotebookModal();
+   else if(nav==="privacy")openTrustCenter();
+   else if(nav==="guide")openGuideModal();
+   else showView(nav);});});
+};
+showView=function(id){
+ currentView=id;
+ ALL_VIEWS.forEach(function(v){var el=$("view-"+v);if(el)el.classList.toggle("active",v===id);});
+ document.querySelectorAll("[data-nav]").forEach(function(b){
+  var nav=b.getAttribute("data-nav");
+  var active=nav===id||(["api","templates","notebook","privacy","guide","vault"].indexOf(id)>-1&&nav==="more");
+  b.classList.toggle("active",active);});
+ if(IS_ELECTRON&&id!=="workspace"&&window.jisanPrime.hideWorkspace)window.jisanPrime.hideWorkspace();
+ if(id!=="workspace")window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="broadcast")renderBroadcast();
+ if(id==="compare")renderComparePage();
+ if(id==="accounts")renderAccountsPage();
+ if(id==="more")renderMore();
+ if(id==="vault")renderVault();
+ if(id==="privacy"){renderPinState();renderSessionPanel();}
+ renderSideAccounts();
+};
+
+/* --- injected home / header / views --- */
+function injectShell(){
+ var main=document.querySelector(".main");
+ var header=document.createElement("div");
+ header.className="appheader";header.id="appHeader";
+ header.innerHTML='<div class="logo">J</div><div style="flex:1;min-width:0"><h1>JisAn Prime Hub</h1>'+
+  '<p>All AI accounts, one workspace</p></div>'+
+  '<span class="unlimited">∞ Unlimited</span>'+
+  '<button type="button" class="iconbtn2" id="hdrGuideBtn" title="Guide">?</button>'+
+  '<button type="button" class="iconbtn2" id="hdrTrustBtn" title="Privacy & Security">🛡️</button>'+
+  '<button type="button" class="iconbtn2" id="hdrLockBtn" title="PIN Lock">🔒</button>';
+ main.insertBefore(header,main.firstChild);
+ $("hdrGuideBtn").addEventListener("click",function(){openGuideModal();});
+ $("hdrTrustBtn").addEventListener("click",openTrustCenter);
+ $("hdrLockBtn").addEventListener("click",function(){
+  if(state.pinHash)lockNow();else{openPinModal();toast("Age 4-digit PIN set korun 🔒");}});
+
+ var hub=$("view-hub");
+ var home=document.createElement("div");home.id="homePrime";
+ home.innerHTML=
+  '<div class="ws-card"><h2>Your AI Workspace</h2>'+
+  '<p>Tap an account to jump into its isolated session — prottek account-er login alada save thake. '+
+  'PC ar Android app-e login app-er bhitorei khulbe.</p>'+
+  '<button type="button" class="btn gold" id="homeAddAiBtn">＋ Add AI</button></div>'+
+  '<div class="statrow" id="homeStats"></div>'+
+  '<div class="secthead"><h3>Quick Actions</h3>'+
+  '<button type="button" class="linkbtn" id="manageAllBtn">Manage all ›</button></div>'+
+  '<div class="quickgrid" id="quickGrid"></div>'+
+  '<div class="secthead"><h3>AI Platforms</h3></div>'+
+  '<div class="chiprow" id="platformChips"></div>'+
+  '<div class="secthead"><h3 id="yourAccountsTitle">Your Accounts</h3>'+
+  '<button type="button" class="btn gold small" id="homeAddAccountBtn">＋ Add Account</button></div>'+
+  '<div class="chiprow" id="homeGroupChips"></div>';
+ hub.insertBefore(home,hub.querySelector(".toolbar"));
+ $("homeAddAiBtn").addEventListener("click",function(){openAccountForm(null);});
+ $("homeAddAccountBtn").addEventListener("click",function(){openAccountForm(null);});
+ $("manageAllBtn").addEventListener("click",function(){showView("more");});
+
+ var footer=document.querySelector("footer.appfoot");
+ ["accounts","compare","more","vault"].forEach(function(v){
+  var s=document.createElement("section");s.className="view";s.id="view-"+v;
+  main.insertBefore(s,footer);});
+ $("view-accounts").innerHTML=
+  '<h2>👥 Accounts</h2><p class="sub">Account-e tap korlei isolated session khulbe.</p>'+
+  '<div class="toolbar"><div class="grow"><input id="accPageSearch" placeholder="🔍 Search conversations, accounts, groups…"></div>'+
+  '<button type="button" class="btn ghost" id="accSortBtn">🕐 Recent</button>'+
+  '<button type="button" class="btn gold" id="accPageAddBtn">＋</button></div>'+
+  '<div class="chiprow" id="accGroupChips"></div><div id="accPageList"></div>';
+ $("accPageSearch").addEventListener("input",renderAccountsPage);
+ $("accSortBtn").addEventListener("click",function(){
+  accSortRecent=!accSortRecent;
+  $("accSortBtn").textContent=accSortRecent?"🕐 Recent":"🔤 Name";
+  renderAccountsPage();});
+ $("accPageAddBtn").addEventListener("click",function(){openAccountForm(null);});
+
+ $("view-compare").innerHTML=
+  '<h2>⚖️ Compare AI Answers</h2><p class="sub">2–4 ta account select kore ek proshno shob jaygay pathan, answer pasapashi compare korun.</p>'+
+  '<div class="panel"><h3>Select 2–4 accounts</h3><div id="cmpSelectList"></div>'+
+  '<div class="field"><label for="cmpQuestion">Question / Proshno</label>'+
+  '<textarea id="cmpQuestion" rows="4" placeholder="Proshno likhun…"></textarea></div>'+
+  '<p class="note">Answer gula niche board-e paste korun — winner shoho Notes-e save hobe. (Web capture: answer nije paste korte hobe, app onno site theke churi kore pore na.)</p>'+
+  '<button type="button" class="btn gold" id="cmpGoBtn" style="width:100%">⚖️ Compare (0)</button></div>'+
+  '<div id="cmpBoardHome"></div>';
+ /* move existing compare panel into compare view */
+ var board=$("cmpBoard");
+ if(board){var panel=board.closest(".panel");if(panel)$("cmpBoardHome").appendChild(panel);}
+ $("cmpGoBtn").addEventListener("click",runCompare);
+
+ $("view-more").innerHTML='<h2>☰ More</h2><div id="moreBody"></div>';
+ $("view-vault").innerHTML=
+  '<h2>✨ Live Prompt & Skill Vault</h2>'+
+  '<p class="sub">Ready Bangla prompt pack — Copy, Broadcast ba Template-e save korun.</p>'+
+  '<p class="note" id="vaultUpdated"></p>'+
+  '<div class="chiprow" id="vaultCats"></div><div id="vaultGrid" class="grid"></div>';
+
+ var modalHost=document.createElement("div");modalHost.id="primeModals";
+ document.body.appendChild(modalHost);
+}
+
+/* --- home rendering --- */
+function renderStats(){
+ var connected=state.accounts.filter(function(a){return a.connected;}).length;
+ var platforms={};state.accounts.forEach(function(a){platforms[a.provider]=1;});
+ var items=[
+  {n:state.accounts.length+"/∞",l:"Accounts"},
+  {n:connected,l:"Connected"},
+  {n:Object.keys(platforms).length,l:"Platforms"},
+  {n:state.pinHash?"On":"Off",l:"PIN Lock"}];
+ var hs=$("homeStats");
+ if(hs)hs.innerHTML=items.map(function(i){
+  return '<div class="stat"><b>'+i.n+"</b><span>"+i.l+"</span></div>";}).join("");
+ var st=$("stats");if(st)st.innerHTML="";
+ renderQuick();renderPlatforms();renderHomeGroups();
+ var t=$("yourAccountsTitle");
+ if(t)t.textContent="Your Accounts ("+state.accounts.length+")";
+}
+var QUICK=[
+ {icon:"✨",label:"Prompt Vault",fn:function(){openVaultModal();}},
+ {icon:"🔑",label:"API Studio",fn:function(){openApiModal();}},
+ {icon:"💾",label:"Backup",fn:function(){openBackupModal();}},
+ {icon:"🛡️",label:"Security",fn:function(){openTrustCenter();}},
+ {icon:"📖",label:"Guide",fn:function(){openGuideModal();}},
+ {icon:"🐞",label:"Report & Fix",fn:function(){openReportBug();}}
+];
+function renderQuick(){
+ var q=$("quickGrid");if(!q)return;
+ q.innerHTML=QUICK.map(function(x,i){
+  return '<button type="button" class="quick" data-quick="'+i+'"><span class="qi">'+x.icon+"</span>"+x.label+"</button>";}).join("");
+ q.querySelectorAll("[data-quick]").forEach(function(b){
+  b.addEventListener("click",function(){QUICK[+b.getAttribute("data-quick")].fn();});});
+}
+function renderPlatforms(){
+ var box=$("platformChips");if(!box)return;
+ var counts={};state.accounts.forEach(function(a){counts[a.provider]=(counts[a.provider]||0)+1;});
+ box.innerHTML=allProviders().map(function(p){
+  return '<button type="button" class="chip" data-platform="'+esc(p.id)+'">'+
+   '<span class="avatar" style="background:'+esc(p.color)+'">'+esc(p.initial)+"</span>"+
+   esc(p.name)+' <span class="cnt">'+(counts[p.id]||0)+'</span><span>＋</span></button>';}).join("")+
+  '<button type="button" class="chip" id="customSiteChip">＋ Custom Site</button>';
+ box.querySelectorAll("[data-platform]").forEach(function(b){
+  b.addEventListener("click",function(){openAccountForm(null,b.getAttribute("data-platform"));});});
+ $("customSiteChip").addEventListener("click",openCustomSites);
+}
+function groupChipsHtml(current){
+ var counts=groupCounts();
+ var names=["All"].concat(state.groups);
+ state.accounts.forEach(function(a){if(names.indexOf(a.group)<0)names.push(a.group);});
+ return names.map(function(g){
+  return '<button type="button" class="chip'+(g===current?" sel":"")+'" data-group="'+esc(g)+'">'+
+   esc(g)+' <span class="cnt">'+(counts[g]||0)+"</span></button>";}).join("")+
+  '<button type="button" class="chip" data-newgroup="1">＋ Group</button>';
+}
+function bindGroupChips(box,setter){
+ if(!box)return;
+ box.querySelectorAll("[data-group]").forEach(function(b){
+  b.addEventListener("click",function(){setter(b.getAttribute("data-group"));});});
+ var ng=box.querySelector("[data-newgroup]");
+ if(ng)ng.addEventListener("click",openNewGroup);
+}
+function renderHomeGroups(){
+ var box=$("homeGroupChips");if(!box)return;
+ box.innerHTML=groupChipsHtml(homeGroup);
+ bindGroupChips(box,function(g){homeGroup=g;renderAccounts();});
+}
+function openNewGroup(){
+ openPrimeModal("＋ New Group",
+  '<div class="field"><label for="newGroupName">Group name</label>'+
+  '<input id="newGroupName" placeholder="Jemon: Clients / Study / Family"></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="newGroupSave">Save group</button></div>');
+ $("newGroupSave").addEventListener("click",function(){
+  var n=$("newGroupName").value.trim();
+  if(!n){toast("Group name din.","err");return;}
+  if(state.groups.indexOf(n)<0)state.groups.push(n);
+  homeGroup=n;save();closePrimeModal();renderAll();
+  toast("Group add hoyeche: "+n);});
+}
+function accountCardHtml(a){
+ var p=providerById(a.provider),rem=quotaRemaining(a);
+ return '<article class="card acccard" data-cardacc="'+a.id+'"><div class="cardhead">'+avatarHtml(a,true)+
+  '<div style="flex:1;min-width:0"><h3>'+esc(a.name)+(a.pinned?" 📌":"")+'</h3>'+
+  '<span class="pill">'+esc(p.name)+'</span><span class="badge teal">'+esc(a.group)+'</span>'+
+  '<span class="badge">Isolated</span>'+
+  (accountProxy(a)?'<span class="badge">🌐 Proxy</span>':"")+"</div>"+
+  '<button type="button" class="iconbtn2" data-cardact="reload" data-id="'+a.id+'" title="Open / reload">↻</button>'+
+  '<button type="button" class="iconbtn2" data-cardact="del" data-id="'+a.id+'" title="Delete">🗑</button>'+
+  '<span class="chev">›</span></div>'+
+  (a.connected?'<div class="conn">● Connected · Session saved</div>':
+   '<div class="notconn">○ Not connected — tap kore login korun</div>')+
+  '<div class="meta" style="margin-top:6px">Quota remaining <b style="color:var(--text)">'+rem+'%</b>'+
+  (a.quotaResetDate?" · resets "+esc(a.quotaResetDate):"")+
+  (a.label?"<br>✉️ "+esc(a.label):"")+"</div>"+
+  '<div class="qbar"><i class="'+(rem<=20?"low":"")+'" style="width:'+rem+'%"></i></div>'+
+  '<div class="actions">'+
+  '<button type="button" class="btn gold small" data-cardact="open" data-id="'+a.id+'">🔐 Open / Login</button>'+
+  '<button type="button" class="btn ghost small" data-cardact="edit" data-id="'+a.id+'">✏️ Edit</button>'+
+  '<button type="button" class="btn ghost small" data-cardact="copy" data-id="'+a.id+'">📋 Copy link</button>'+
+  "</div></article>";
+}
+function bindAccountCards(root){
+ root.querySelectorAll("[data-cardacc]").forEach(function(card){
+  card.addEventListener("click",function(e){
+   if(e.target.closest("[data-cardact]"))return;
+   var a=state.accounts.find(function(x){return x.id===card.getAttribute("data-cardacc");});
+   if(a)openAccount(a);});});
+ root.querySelectorAll("[data-cardact]").forEach(function(b){
+  b.addEventListener("click",function(e){
+   e.stopPropagation();
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-id");});
+   if(!a)return;var act=b.getAttribute("data-cardact");
+   if(act==="open"||act==="reload")openAccount(a);
+   else if(act==="copy")copyText(accountUrl(a),"Link copy hoyeche 📋");
+   else if(act==="edit")openAccountForm(a);
+   else if(act==="del")deleteAccount(a);
+  });});
+}
+function deleteAccount(a){
+ askConfirm("Account delete korben?",'"'+a.name+'" muche jabe. Official site-er account muche jabe na, shudhu ei app theke shorbe.',function(){
+  state.accounts=state.accounts.filter(function(x){return x.id!==a.id;});
+  delete bcSelected[a.id];delete cmpSelected[a.id];delete wsOpened[a.id];
+  clearAccountSession(a,true);
+  if(currentWsId===a.id){currentWsId="";showView("hub");}
+  save();renderAll();toast("Account delete hoyeche.");});
+}
+renderAccounts=function(){
+ renderStats();renderSideAccounts();
+ var qEl=$("accSearch"),fEl=$("accFilter");
+ var q=(qEl?qEl.value:"").toLowerCase(),f=fEl?fEl.value:"all";
+ var list=sortedAccounts(state.accounts.filter(function(a){
+  if(homeGroup!=="All"&&a.group!==homeGroup)return false;
+  if(f!=="all"&&a.provider!==f)return false;
+  var hay=(a.name+" "+a.label+" "+a.group+" "+providerById(a.provider).name).toLowerCase();
+  return hay.indexOf(q)>-1;}));
+ $("accountGrid").innerHTML=list.map(accountCardHtml).join("");
+ bindAccountCards($("accountGrid"));
+ $("accountEmpty").innerHTML=state.accounts.length===0?
+  '<div class="empty"><b>Ekhono kono account nai 🌱</b><br><b>＋ Add AI</b> chapu n, provider select korun, Create and open chapu n — login page khule jabe.</div>':
+  (list.length===0?'<div class="empty"><b>Kichu paowa gelo na 🔍</b><br>Search ba group bodle dekhun.</div>':"");
+};
+renderSideAccounts=function(){
+ var box=$("sideAccounts");
+ if(box){
+  box.innerHTML=state.accounts.length===0?
+   '<div class="sideempty">Ekhono account nai 🌱<br><b>＋ Add Account</b> chapu n.</div>':
+   sortedAccounts(state.accounts).map(function(a){
+    var p=providerById(a.provider);
+    return '<button type="button" class="sideacc'+(currentView==="workspace"&&currentWsId===a.id?" active":"")+
+     '" data-sideacc="'+a.id+'">'+avatarHtml(a)+
+     '<span><span class="nm">'+esc(a.name)+'</span><br><span class="pv">'+esc(p.name)+" · "+esc(a.group)+
+     (a.connected?" · 🟢 Connected":"")+"</span></span></button>";}).join("");
+  box.querySelectorAll("[data-sideacc]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-sideacc");});
+    if(a)openAccount(a);});});
+ }
+ var mob=$("mobileAccounts");if(mob)mob.innerHTML="";
+};
+
+/* --- Accounts page --- */
+function renderAccountsPage(){
+ var chips=$("accGroupChips");if(!chips)return;
+ chips.innerHTML=groupChipsHtml(accGroup);
+ bindGroupChips(chips,function(g){accGroup=g;renderAccountsPage();});
+ var q=($("accPageSearch").value||"").toLowerCase();
+ var list=state.accounts.filter(function(a){
+  if(accGroup!=="All"&&a.group!==accGroup)return false;
+  var hay=(a.name+" "+a.label+" "+a.group+" "+providerById(a.provider).name).toLowerCase();
+  return hay.indexOf(q)>-1;});
+ list=accSortRecent?sortedAccounts(list):
+  list.slice().sort(function(x,y){return x.name.localeCompare(y.name);});
+ $("accPageList").innerHTML=list.length===0?
+  '<div class="empty"><b>Account nai 🌱</b><br>＋ button chapu n.</div>':
+  list.map(function(a){
+   var p=providerById(a.provider),used=+a.quotaUsedPercent||0;
+   return '<div class="card" style="margin:10px 0"><div class="cardhead">'+avatarHtml(a,true)+
+    '<div style="flex:1;min-width:0"><h3>'+esc(a.name)+'</h3>'+
+    '<div class="meta">Open conversation · '+esc(p.name)+' · Web · '+esc(a.group)+'</div>'+
+    (a.connected?'<div class="conn">● Connected · Session saved</div>':'<div class="notconn">○ Not connected</div>')+
+    "</div>"+
+    '<button type="button" class="iconbtn2" data-pinacc="'+a.id+'" title="Pin">'+(a.pinned?"📌":"📍")+"</button></div>"+
+    '<div class="meta">Used <b style="color:var(--text)">'+used+'%</b>'+
+    (a.quotaResetDate?" · Weekly limit resets on "+esc(a.quotaResetDate):"")+"</div>"+
+    '<div class="qbar"><i style="width:'+used+'%"></i></div>'+
+    '<div class="actions"><button type="button" class="btn gold small" data-openacc="'+a.id+'">🔐 Open conversation</button>'+
+    '<button type="button" class="btn ghost small" data-editacc="'+a.id+'">✏️ Edit</button></div></div>';}).join("");
+ $("accPageList").querySelectorAll("[data-openacc]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-openacc");});
+   if(a)openAccount(a);});});
+ $("accPageList").querySelectorAll("[data-editacc]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-editacc");});
+   if(a)openAccountForm(a);});});
+ $("accPageList").querySelectorAll("[data-pinacc]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-pinacc");});
+   if(a){a.pinned=!a.pinned;save();renderAccountsPage();renderAccounts();
+    toast(a.pinned?"📌 Pin hoyeche: "+a.name:"Pin shorano hoyeche: "+a.name);}});});
+}
+
+/* --- prime modal helper --- */
+function openPrimeModal(title,bodyHtml,sheet){
+ var host=$("primeModals");
+ host.innerHTML='<div class="modalbg open'+(sheet===false?"":" sheet")+'" id="primeModalBg" role="dialog" aria-modal="true">'+
+  '<div class="modal"><h3>'+esc(title)+"</h3>"+bodyHtml+
+  '<div class="actions"><button type="button" class="btn ghost" id="primeModalClose">Close / Bondho</button></div></div></div>';
+ $("primeModalClose").addEventListener("click",closePrimeModal);
+ $("primeModalBg").addEventListener("click",function(e){if(e.target.id==="primeModalBg")closePrimeModal();});
+ if(IS_ELECTRON&&currentView==="workspace")window.jisanPrime.hideWorkspace();
+}
+function closePrimeModal(){
+ var host=$("primeModals");if(host)host.innerHTML="";
+ if(currentView==="workspace"&&!anyModalOpen())sendWsBounds();
+}
+
+/* --- Add Account sheet --- */
+function ensureAccountFormExtras(){
+ if($("fAccGroup"))return;
+ var modal=document.querySelector("#accountModal .modal");
+ modal.parentElement.classList.add("sheet");
+ var actions=modal.querySelector(".actions");
+ var extra=document.createElement("div");
+ extra.innerHTML=
+  '<div class="two"><div class="field"><label for="fAccGroup">Group</label><select id="fAccGroup"></select></div>'+
+  '<div class="field"><label for="fAccPool">Proxy pool (optional)</label><select id="fAccPool"></select></div></div>'+
+  '<div class="two"><div class="field"><label for="fAccQuotaUsed">Quota used % (0–100)</label>'+
+  '<input id="fAccQuotaUsed" type="number" min="0" max="100" placeholder="0"></div>'+
+  '<div class="field"><label for="fAccQuotaReset">Quota reset date</label>'+
+  '<input id="fAccQuotaReset" type="date"></div></div>'+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="fAccPinned"><span>📌 Pin this account (upore thakbe)</span></label>'+
+  '<details><summary>⚙️ Advanced options (Proxy, Time zone, Cookie/session clear)</summary>'+
+  '<p class="note">Proxy ar timezone field upore ache. Session clear korle ei account abar login chaibe.</p>'+
+  '<button type="button" class="btn danger small" id="fAccClearSession">🍪 Cookie / session clear</button></details>';
+ modal.insertBefore(extra,actions);
+ var createBtn=document.createElement("button");
+ createBtn.type="button";createBtn.className="btn gold";createBtn.id="accCreateOpenBtn";
+ createBtn.textContent="🚀 Create and open";
+ actions.insertBefore(createBtn,actions.firstChild);
+ createBtn.addEventListener("click",function(){saveAccount(true);});
+ $("fAccClearSession").addEventListener("click",function(){
+  var a=state.accounts.find(function(x){return x.id===editingAccountId;});
+  if(!a){toast("Age account create korun, tarpor session clear hobe.");return;}
+  clearAccountSession(a);});
+}
+function refreshAccountFormSelects(selectedGroup,selectedPool){
+ ensureAccountFormExtras();
+ $("fAccProvider").innerHTML=allProviders().map(function(p){
+  return '<option value="'+esc(p.id)+'">'+esc(p.name)+(p.url?" — "+esc(p.url):"")+"</option>";}).join("");
+ var groups=state.groups.slice();
+ if(selectedGroup&&groups.indexOf(selectedGroup)<0)groups.push(selectedGroup);
+ $("fAccGroup").innerHTML=groups.map(function(g){
+  return '<option value="'+esc(g)+'">'+esc(g)+"</option>";}).join("");
+ $("fAccGroup").value=selectedGroup||"Personal";
+ $("fAccPool").innerHTML='<option value="">No pool — nijer proxy field</option>'+
+  state.proxyPools.map(function(p){
+   return '<option value="'+p.id+'">'+esc(p.name)+" ("+((p.nodes||[]).length)+" nodes)</option>";}).join("");
+ $("fAccPool").value=selectedPool||"";
+}
+renderProviderGrid=function(){
+ var sel=$("fAccProvider").value;
+ $("providerGrid").innerHTML=allProviders().map(function(p){
+  return '<button type="button" class="provtile'+(p.id===sel?" sel":"")+'" data-prov="'+esc(p.id)+'">'+
+   '<span class="avatar" style="background:'+esc(p.color)+'">'+esc(p.initial)+"</span>"+esc(p.name)+"</button>";}).join("");
+ document.querySelectorAll("[data-prov]").forEach(function(b){
+  b.addEventListener("click",function(){
+   $("fAccProvider").value=b.getAttribute("data-prov");
+   toggleCustomUrl();renderProviderGrid();updateAccModalTitle();});});
+};
+function updateAccModalTitle(){
+ var p=providerById($("fAccProvider").value);
+ $("accModalTitle").textContent=(editingAccountId?"Edit ":"Add ")+p.name+" account";
+}
+openAccountForm=function(a,presetProvider){
+ ensureAccountFormExtras();
+ editingAccountId=a?a.id:"";
+ refreshAccountFormSelects(a?a.group:"Personal",a?a.proxyPoolId:"");
+ $("fAccProvider").value=a?a.provider:(presetProvider||"muse");
+ $("fAccName").value=a?a.name:"";
+ $("fAccName").placeholder="Account name (optional) — jemon: Amar Muse 1";
+ $("fAccLabel").value=a?a.label:"";
+ $("fAccLabel").placeholder="Display name — blank rakhle sign-in email dekhabe";
+ $("fAccColor").value=a&&a.color?a.color:providerById($("fAccProvider").value).color;
+ $("fAccUrl").value=a?a.customUrl||"":"";
+ $("fAccProxy").value=a?(a.proxy||a.proxyNote||""):"";
+ $("fAccTz").value=a?a.tzNote||"":"";
+ $("fAccQuotaUsed").value=a?(+a.quotaUsedPercent||0):0;
+ $("fAccQuotaReset").value=a?a.quotaResetDate||"":"";
+ $("fAccPinned").checked=!!(a&&a.pinned);
+ $("accDeleteBtn").style.display=a?"":"none";
+ $("accSaveBtn").textContent=a?"💾 Save changes":"💾 Save";
+ $("accCreateOpenBtn").textContent=a?"🚀 Save and open":"🚀 Create and open";
+ toggleCustomUrl();renderProviderGrid();updateAccModalTitle();
+ openModal("accountModal");
+};
+saveAccount=function(createAndOpen){
+ ensureAccountFormExtras();
+ var provider=$("fAccProvider").value;
+ var p=providerById(provider);
+ var label=$("fAccLabel").value.trim();
+ var name=$("fAccName").value.trim()||label||
+  (p.name+" "+(state.accounts.filter(function(x){return x.provider===provider;}).length+1));
+ var customUrl=$("fAccUrl").value.trim();
+ if(provider==="custom"&&!/^https?:\/\//i.test(customUrl)){
+  toast("Custom URL https:// diye shuru hote hobe.","err");return;}
+ var proxyVal=$("fAccProxy").value.trim();
+ if(proxyVal&&!/^(https?|socks5):\/\//i.test(proxyVal)&&!/^[^\s:@]+:\d+$/.test(proxyVal)){
+  toast("Proxy format thik nai. Jemon: socks5://host:port","err");return;}
+ var data={name:name,label:label,provider:provider,color:$("fAccColor").value,
+  customUrl:customUrl,proxy:proxyVal,proxyNote:proxyVal,tzNote:$("fAccTz").value.trim(),
+  group:$("fAccGroup").value||"Personal",proxyPoolId:$("fAccPool").value||"",
+  quotaUsedPercent:Math.max(0,Math.min(100,+$("fAccQuotaUsed").value||0)),
+  quotaResetDate:$("fAccQuotaReset").value||"",pinned:$("fAccPinned").checked};
+ var acc;
+ if(editingAccountId){
+  acc=state.accounts.find(function(x){return x.id===editingAccountId;});
+  if(acc)Object.assign(acc,data);
+  toast("Account update hoyeche ✅");
+ }else{
+  data.id=uid();data.connected=false;data.lastOpenedAt=0;
+  state.accounts.push(data);acc=data;
+  toast("Account create hoyeche ✅");
+ }
+ normAccount(acc);save();closeModal("accountModal");renderAll();
+ if(createAndOpen&&acc)openAccount(acc);
+ else if(IS_ELECTRON&&editingAccountId&&currentWsId===editingAccountId&&acc)openAccount(acc);
+};
+
+/* --- open account: Android plugin > Electron > web --- */
+function markOpened(a){
+ a.connected=true;a.lastOpenedAt=Date.now();wsOpened[a.id]=true;
+ save();renderSideAccounts();
+}
+function clearAccountSession(a,silent){
+ var plugin=androidPlugin();
+ if(plugin&&plugin.clearSession){
+  plugin.clearSession({id:a.id}).then(function(){
+   a.connected=false;delete wsOpened[a.id];save();renderAll();
+   if(!silent)toast("Session clear hoyeche: "+a.name+" 🚪");
+  }).catch(function(e){if(!silent)toast("Session clear holo na: "+(e.message||e),"err");});
+  return;
+ }
+ if(IS_ELECTRON){
+  window.jisanPrime.clearSession(a.id).then(function(){
+   a.connected=false;delete wsOpened[a.id];save();renderAll();
+   if(!silent)toast("Session clear hoyeche: "+a.name+" 🚪");
+  });
+  return;
+ }
+ a.connected=false;delete wsOpened[a.id];save();
+ if(!silent)toast("Website-e login browser-e thake — official site theke logout korun. App-e Connected mark shorano hoyeche.");
+}
+var origOpenAccount=openAccount;
+openAccount=function(a){
+ var url=accountUrl(a);
+ if(!url){toast("Ei account-er URL nai — Edit kore URL din.","err");return;}
+ var plugin=androidPlugin();
+ if(plugin&&plugin.openAccount){
+  currentWsId=a.id;
+  plugin.openAccount({id:a.id,url:url,name:a.name,proxy:accountProxy(a)}).then(function(){
+   markOpened(a);renderAccounts();
+   toast("🔐 "+a.name+" — isolated session-e khulche. Login ei app-ei save thakbe.");
+  }).catch(function(e){
+   toast("Android isolated view khola gelo na: "+(e.message||e)+" — browser-e khulchi.","err");
+   markOpened(a);openExternal(url,a.name);});
+  return;
+ }
+ markOpened(a);
+ origOpenAccount(a);
+ if(!IS_ELECTRON)renderAccounts();
+};
+
+/* --- Custom isolated sites --- */
+function openCustomSites(){
+ var presets=[
+  {name:"YouTube Studio",short:"Y",url:"https://studio.youtube.com"},
+  {name:"Facebook",short:"F",url:"https://www.facebook.com"},
+  {name:"GitHub",short:"G",url:"https://github.com"},
+  {name:"Gmail",short:"M",url:"https://mail.google.com"},
+  {name:"Notion",short:"N",url:"https://www.notion.so"},
+  {name:"Reddit",short:"R",url:"https://www.reddit.com"}];
+ openPrimeModal("🌐 Custom isolated sites",
+  '<p class="note">Nijer site add korun — platform chip hobe, prottek account-er alada isolated login thakbe (PC/Android app-e).</p>'+
+  '<div class="chiprow" id="sitePresets">'+presets.map(function(p,i){
+   return '<button type="button" class="chip" data-preset="'+i+'">'+esc(p.name)+"</button>";}).join("")+"</div>"+
+  '<div class="field"><label for="siteName">Site name *</label><input id="siteName" placeholder="Jemon: YouTube Studio"></div>'+
+  '<div class="two"><div class="field"><label for="siteShort">Short name</label><input id="siteShort" maxlength="2" placeholder="Y"></div>'+
+  '<div class="field"><label for="siteUrl">Entry URL *</label><input id="siteUrl" placeholder="https://…"></div></div>'+
+  '<div class="field"><label for="siteDomains">Additional sign-in domains (comma diye)</label>'+
+  '<input id="siteDomains" placeholder="accounts.google.com, login.example.com"></div>'+
+  '<button type="button" class="btn gold" id="siteAddBtn" style="width:100%">＋ Add custom site</button>'+
+  '<h3 style="margin:20px 0 6px">Saved sites ('+state.customSites.length+')</h3><div id="siteList"></div>'+
+  '<div class="actions"><button type="button" class="btn ghost" id="siteDoneBtn">Done</button></div>',true);
+ function renderList(){
+  $("siteList").innerHTML=state.customSites.length===0?
+   '<p class="note">Ekhono custom site nai.</p>':
+   state.customSites.map(function(s){
+    return '<div class="checkrow"><span style="flex:1"><b>'+esc(s.name)+"</b><br>"+
+     esc(s.url)+(s.domains?"<br>Sign-in domains: "+esc(s.domains):"")+'</span>'+
+     '<button type="button" class="btn gold small" data-siteaddacc="'+s.id+'">＋ Account</button>'+
+     '<button type="button" class="btn danger small" data-sitedel="'+s.id+'">Delete</button></div>';}).join("");
+  $("siteList").querySelectorAll("[data-sitedel]").forEach(function(b){
+   b.addEventListener("click",function(){
+    state.customSites=state.customSites.filter(function(s){return s.id!==b.getAttribute("data-sitedel");});
+    save();renderAll();openCustomSites();});});
+  $("siteList").querySelectorAll("[data-siteaddacc]").forEach(function(b){
+   b.addEventListener("click",function(){
+    closePrimeModal();openAccountForm(null,"site:"+b.getAttribute("data-siteaddacc"));});});
+ }
+ renderList();
+ document.querySelectorAll("[data-preset]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var p=presets[+b.getAttribute("data-preset")];
+   $("siteName").value=p.name;$("siteShort").value=p.short;$("siteUrl").value=p.url;});});
+ $("siteAddBtn").addEventListener("click",function(){
+  var name=$("siteName").value.trim(),url=$("siteUrl").value.trim();
+  if(!name||!/^https?:\/\//i.test(url)){toast("Site name ar https:// URL din.","err");return;}
+  state.customSites.push({id:uid(),name:name,
+   short:($("siteShort").value.trim()||name.slice(0,1)).toUpperCase(),
+   url:url,domains:$("siteDomains").value.trim()});
+  save();renderAll();openCustomSites();
+  toast("Custom site add hoyeche 🌐");});
+ $("siteDoneBtn").addEventListener("click",closePrimeModal);
+}
+
+/* --- Broadcast / Compare --- */
+function ensureBroadcastExtras(){
+ if($("bcConnectedOnly"))return;
+ var panel=document.querySelector("#view-broadcast .panel");
+ var extra=document.createElement("div");
+ extra.innerHTML=
+  '<div class="secthead"><h3 id="bcTargetTitle">Target Accounts</h3>'+
+  '<label class="checkrow" style="margin:0;cursor:pointer"><input type="checkbox" id="bcConnectedOnly"'+
+  (bcConnectedOnly?" checked":"")+'><span>Connected only</span></label></div>'+
+  '<div class="chiprow" id="bcShortcuts"></div>'+
+  '<p class="note">Native app (PC/Android)-e account isolated session-e khulbe. Website-e notun tab-e khulbe — prompt copy hoye jabe, paste korun.</p>';
+ panel.insertBefore(extra,panel.querySelector("h3"));
+ $("bcConnectedOnly").addEventListener("change",function(){
+  bcConnectedOnly=$("bcConnectedOnly").checked;renderBroadcast();});
+ renderShortcutChips();
+}
+function renderShortcutChips(){
+ var box=$("bcShortcuts");if(!box)return;
+ box.innerHTML=state.shortcuts.map(function(s){
+  return '<button type="button" class="chip" data-shortcut="'+s.id+'" title="'+esc(s.title)+'">'+esc(s.cmd)+"</button>";}).join("");
+ box.querySelectorAll("[data-shortcut]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var s=state.shortcuts.find(function(x){return x.id===b.getAttribute("data-shortcut");});
+   if(!s)return;
+   var ta=$("bcPrompt");
+   ta.value=(s.body+" "+ta.value).trim();ta.focus();
+   toast(s.cmd+" prompt bosano hoyeche ✨");});});
+}
+renderBroadcast=function(){
+ ensureBroadcastExtras();renderShortcutChips();
+ var co=$("bcConnectedOnly");if(co)co.checked=bcConnectedOnly;
+ var selCount=state.accounts.filter(function(a){return bcSelected[a.id];}).length;
+ var t=$("bcTargetTitle");
+ if(t)t.textContent="Target Accounts ("+selCount+" selected)";
+ var go=$("bcOpenSelectedBtn");
+ if(go)go.textContent="📣 Broadcast ("+selCount+")";
+ var list=state.accounts.filter(function(a){return !bcConnectedOnly||a.connected;});
+ var box=$("bcAccounts");
+ box.innerHTML=list.length===0?
+  '<div class="empty"><b>Account nai 🌱</b><br>Age account add korun'+(bcConnectedOnly?" ba Connected only off korun":"")+'.</div>':
+  sortedAccounts(list).map(function(a){
+   var p=providerById(a.provider);
+   return '<div class="checkrow"><input type="checkbox" data-bc="'+a.id+'"'+(bcSelected[a.id]?" checked":"")+
+    '>'+avatarHtml(a)+'<span style="flex:1"><b>'+esc(a.name)+"</b> — "+esc(p.name)+" · "+esc(a.group)+
+    (a.connected?' <span class="conn">● Connected</span>':' <span class="notconn">○ Not connected</span>')+"</span>"+
+    '<button type="button" class="btn ghost small" data-bccopyopen="'+a.id+'">Copy & Open</button></div>';}).join("");
+ box.querySelectorAll("[data-bc]").forEach(function(c){
+  c.addEventListener("change",function(){
+   if(c.checked)bcSelected[c.getAttribute("data-bc")]=true;
+   else delete bcSelected[c.getAttribute("data-bc")];
+   renderBroadcast();});});
+ box.querySelectorAll("[data-bccopyopen]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-bccopyopen");});
+   var prompt=$("bcPrompt").value.trim();
+   if(prompt)copyText(prompt,"Prompt copy hoyeche 📋");
+   if(a)openAccount(a);});});
+ renderBcOpenBtns();
+};
+openSelectedAccounts=async function(){
+ var sel=state.accounts.filter(function(a){return bcSelected[a.id];});
+ if(sel.length===0){toast("Age account tick din.","err");return;}
+ var prompt=$("bcPrompt").value.trim();
+ if(prompt)copyText(prompt,"Prompt copy hoyeche — prottek account-e paste korun 📋");
+ if(IS_ELECTRON||androidPlugin()){
+  for(var i=0;i<sel.length;i++){
+   openAccount(sel[i]);
+   toast("Khulche ("+(i+1)+"/"+sel.length+"): "+sel[i].name);
+   await new Promise(function(r){setTimeout(r,950);});
+  }
+  toast("Shob selected account khola hoyeche ✅");
+ }else{
+  toast("Website-e browser ekshathe onek tab khulte dey na — niche prottek Open alada kore chapu n.","err");
+  renderBcOpenBtns();
+ }
+};
+function renderComparePage(){
+ var box=$("cmpSelectList");if(!box)return;
+ var sel=state.accounts.filter(function(a){return cmpSelected[a.id];});
+ box.innerHTML=state.accounts.length===0?
+  '<div class="empty"><b>Account nai 🌱</b></div>':
+  sortedAccounts(state.accounts).map(function(a){
+   var p=providerById(a.provider);
+   return '<label class="checkrow"><input type="checkbox" data-cmpacc="'+a.id+'"'+(cmpSelected[a.id]?" checked":"")+
+    '>'+avatarHtml(a)+'<span style="flex:1"><b>'+esc(a.name)+"</b> — "+esc(p.name)+
+    ' <span class="pill">Web capture</span></span></label>';}).join("");
+ box.querySelectorAll("[data-cmpacc]").forEach(function(c){
+  c.addEventListener("change",function(){
+   var id=c.getAttribute("data-cmpacc");
+   if(c.checked){
+    if(Object.keys(cmpSelected).length>=4){
+     c.checked=false;toast("Shorboccho 4 ta account select hobe.","err");return;}
+    cmpSelected[id]=true;
+   }else delete cmpSelected[id];
+   renderComparePage();});});
+ $("cmpGoBtn").textContent="⚖️ Compare ("+sel.length+")";
+ renderCompare();
+}
+async function runCompare(){
+ var sel=state.accounts.filter(function(a){return cmpSelected[a.id];});
+ if(sel.length<2){toast("Kom pokkhe 2 ta account select korun.","err");return;}
+ var q=$("cmpQuestion").value.trim();
+ if(!q){toast("Question likhun.","err");return;}
+ $("bcPrompt").value=q;
+ copyText(q,"Question copy hoyeche 📋");
+ $("cmpCount").value=String(Math.min(4,sel.length));
+ cmpData=[{t:"",b:""},{t:"",b:""},{t:"",b:""},{t:"",b:""}];
+ sel.forEach(function(a,i){cmpData[i].t=a.name+" ("+providerById(a.provider).name+")";});
+ cmpWinner=-1;renderCompare();
+ for(var i=0;i<sel.length;i++){
+  openAccount(sel[i]);
+  toast("Compare khulche ("+(i+1)+"/"+sel.length+"): "+sel[i].name+" — paste kore answer nin.");
+  await new Promise(function(r){setTimeout(r,950);});
+ }
+ showView("compare");
+ toast("Answer gula board-e paste kore winner mark korun 🏆");
+}
+
+/* --- Vault --- */
+var VAULT_CATS=["All","Cartoon & Image","Reels & Video","AI Skills","Bangla & Social","Study & Dev"];
+var VAULT=[
+ {cat:"Cartoon & Image",title:"3D cartoon story scene",body:"Ekta 3D Pixar-style cartoon scene banao: chhoto Bangali meye gram-er pukurer pare boshe ache, pashe ekta cute biral, bikel-er golden alo, gachhe pakhi, background-e tin-er chal-er ghor. Cinematic lighting, ultra detailed, 16:9. Character-er mukh prottek scene-e ek-i thakbe."},
+ {cat:"Reels & Video",title:"Viral reels script (30 sec)",body:"30 second-er ekta viral Bangla reels script likho. Prothom 2 second-e hook, majhe twist, sheshe comment chaowa line. Prottek line-er pashe camera shot ar text overlay likhe daw. Topic: [TOPIC]"},
+ {cat:"Cartoon & Image",title:"Bangla funny cartoon dialogue",body:"Banglay ekta funny cartoon dialogue likho — dada ar nati-r moddhe. 10 line, gram-er bhasha, prottek line-e hashi-r punch. Sheshe ekta moral line. Boyosh: shobai dekhte parbe."},
+ {cat:"Cartoon & Image",title:"Cinematic image prompt",body:"Cinematic photo prompt banao: brishti-bheja Dhaka-r rasta, rickshaw-wala bhai chhata dhore dariye, neon light-er reflection panite, moody blue-orange color, shallow depth of field, 85mm lens look, ultra realistic."},
+ {cat:"Bangla & Social",title:"Facebook viral post caption Bangla",body:"Ei topic-e ekta viral Facebook post caption Banglay likho: [TOPIC]. Prothom line-e hook, majhe emotion, sheshe proshno jate manush comment kore. 5 ta hashtag daw. Emoji kom, kintu thik jaygay."},
+ {cat:"AI Skills",title:"System prompt architect",body:"Tumi ekjon system prompt architect. Amar kaj: [KAJ]. Ei kajer jonno ekta perfect system prompt likhe daw — role, rules, output format, example shoho. Prompt ta jeno onno AI-te bosalei kaj kore."},
+ {cat:"Study & Dev",title:"Code debugger",body:"Ei code-e bug khuje daw. Prothome bolbe bug kothay ar keno, tarpor fixed code, tarpor ki change korle bujhiye daw sohoj Banglay. Code: [CODE]"},
+ {cat:"Bangla & Social",title:"Lyrics status SEO pack",body:"Amar lyrics status video-r gaan: [GAAN ER NAAM]. YouTube-er jonno 5 ta title (Bangla + English mix), ekta description, 20 ta tag ar 10 ta hashtag daw. Title-e emotional hook thakbe."},
+ {cat:"Reels & Video",title:"Thumbnail prompt (CTR)",body:"YouTube thumbnail-er jonno image prompt banao: boro expressive mukh, obak expression, background-e golper main jinish, bold 3 word-er Bangla text-er jayga khali rakho, high contrast, mobile-e chhoto size-eo bujha jabe. Topic: [TOPIC]"},
+ {cat:"Reels & Video",title:"Story video scene prompt pack",body:"Ei golpo ta ke 8 ta scene-e vag koro. Prottek scene-e: 1) image prompt (character ek-i thakbe), 2) Bangla dialogue/voiceover line, 3) camera movement. Golpo: [GOLPO]"}
+];
+var vaultCat="All";
+function renderVault(){
+ $("vaultUpdated").textContent="Updated: 31 Dec 2026 · "+VAULT.length+" ta ready prompt · Developed by Jisan Khan";
+ $("vaultCats").innerHTML=VAULT_CATS.map(function(c){
+  return '<button type="button" class="chip'+(c===vaultCat?" sel":"")+'" data-vcat="'+esc(c)+'">'+esc(c)+"</button>";}).join("");
+ $("vaultCats").querySelectorAll("[data-vcat]").forEach(function(b){
+  b.addEventListener("click",function(){vaultCat=b.getAttribute("data-vcat");renderVault();});});
+ var list=VAULT.filter(function(v){return vaultCat==="All"||v.cat===vaultCat;});
+ $("vaultGrid").innerHTML=list.map(function(v){
+  var i=VAULT.indexOf(v);
+  return '<article class="card vaultcard"><span class="pill">'+esc(v.cat)+'</span>'+
+   '<h3 style="margin-top:9px">✨ '+esc(v.title)+'</h3><div class="meta">'+esc(v.body)+"</div>"+
+   '<div class="actions">'+
+   '<button type="button" class="btn gold small" data-vact="copy" data-i="'+i+'">📋 Copy</button>'+
+   '<button type="button" class="btn small" data-vact="broadcast" data-i="'+i+'">📣 Broadcast</button>'+
+   '<button type="button" class="btn ghost small" data-vact="save" data-i="'+i+'">💾 Save to templates</button>'+
+   "</div></article>";}).join("");
+ $("vaultGrid").querySelectorAll("[data-vact]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var v=VAULT[+b.getAttribute("data-i")],act=b.getAttribute("data-vact");
+   if(act==="copy")copyText(v.body,"Prompt copy hoyeche 📋");
+   else if(act==="broadcast"){closePrimeModal();$("bcPrompt").value=v.body;showView("broadcast");
+    toast("Prompt Broadcast-e bosano hoyeche 📣");}
+   else if(act==="save"){
+    state.templates.unshift({id:uid(),title:v.title,body:v.body});
+    save();renderTemplates();toast("Template-e save hoyeche 💾");}});});
+}
+
+/* --- Trust Center / Report --- */
+function openTrustCenter(){
+ var containers=state.accounts.length;
+ openPrimeModal("🛡️ Privacy & Security Trust Center",
+  '<div class="panel" style="margin-top:0"><h3>🔒 Local-First</h3><p class="note">Account, template, note, chat — shob ei device-ei thake. Kono login server nai, app apnar password chay na, dekheo na.</p></div>'+
+  '<div class="panel"><h3>🧱 Isolated containers: '+containers+'</h3><p class="note">Prottek account-er alada session container — PC app-e alada Electron session, Android app-e alada WebView profile. Ek account-er cookie onno account-e jay na.</p></div>'+
+  '<div class="panel"><h3>🔑 BYOK keys local</h3><p class="note">API key shudhu select kora provider-er kache jay. Remember tick na dile save hoy na.</p></div>'+
+  '<div class="panel"><h3>👀 Inspect source & build logs</h3><p class="note">'+
+  'Repo: <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub</a><br>'+
+  'Build logs: <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/actions" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/actions</a></p></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="trustPinBtn">🔒 Enable PIN Lock</button>'+
+  '<button type="button" class="btn ghost" id="trustGotBtn">Got it ✓</button></div>',true);
+ $("trustPinBtn").addEventListener("click",function(){openPinModal();});
+ $("trustGotBtn").addEventListener("click",closePrimeModal);
+}
+function openReportBug(){
+ openPrimeModal("🐞 Report Bug & Live Fix Status",
+  '<p class="note">Problem ta likhun — report copy hobe, GitHub issue page khulbe. Shekhane paste kore submit korlei live fix status dekhte parben.</p>'+
+  '<div class="field"><label for="bugTitle">Problem-er title *</label><input id="bugTitle" placeholder="Jemon: Muse account login khulche na"></div>'+
+  '<div class="field"><label for="bugBody">Details</label><textarea id="bugBody" rows="5" placeholder="Ki korte giye problem holo, ki dekhacche…"></textarea></div>'+
+  '<div class="field"><label for="bugPlatform">Platform</label><select id="bugPlatform">'+
+  '<option>Android APK</option><option>PC EXE</option><option>Website</option></select></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="bugSendBtn">📋 Copy report + GitHub issue khulun</button>'+
+  '<a class="btn ghost" style="text-decoration:none" href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/issues" target="_blank" rel="noopener">Live Fix Status dekhun</a></div>',true);
+ $("bugPlatform").value=platformName()==="PC App"?"PC EXE":(platformName()==="Android App"?"Android APK":"Website");
+ $("bugSendBtn").addEventListener("click",function(){
+  var title=$("bugTitle").value.trim();
+  if(!title){toast("Problem-er title likhun.","err");return;}
+  var report="JisAn Prime Hub v1.0.0 bug report\nPlatform: "+$("bugPlatform").value+
+   "\nTitle: "+title+"\n\n"+$("bugBody").value.trim()+
+   "\n\nAccounts: "+state.accounts.length+" · Developer: Jisan Khan @emonkhanjisan6";
+  copyText(report,"Report copy hoyeche — GitHub-e paste korun 📋");
+  openExternal("https://github.com/emonkhanjisan6-web/jisan-prime-hub/issues/new?title="+
+   encodeURIComponent(title)+"&body="+encodeURIComponent(report),"GitHub issue");
+ });
+}
+
+/* --- Quota dashboard --- */
+function openQuotaDashboard(){
+ var rows=state.accounts.length===0?'<p class="note">Account nai.</p>':
+  sortedAccounts(state.accounts).map(function(a){
+   var p=providerById(a.provider);
+   return '<div class="card" style="margin:10px 0"><div class="cardhead">'+avatarHtml(a)+
+    '<div style="flex:1"><b>'+esc(a.name)+'</b><div class="meta">'+esc(p.name)+" · "+
+    (a.connected?"● Connected":"○ Not connected")+"</div></div></div>"+
+    '<div class="two"><div class="field"><label>Used %</label>'+
+    '<input type="number" min="0" max="100" data-quotaused="'+a.id+'" value="'+(+a.quotaUsedPercent||0)+'"></div>'+
+    '<div class="field"><label>Reset date</label>'+
+    '<input type="date" data-quotareset="'+a.id+'" value="'+esc(a.quotaResetDate||"")+'"></div></div>'+
+    '<div class="qbar"><i style="width:'+quotaRemaining(a)+'%"></i></div>'+
+    '<div class="meta">Remaining '+quotaRemaining(a)+'%</div>'+
+    '<div class="actions"><button type="button" class="btn ghost small" data-quotaclear="'+a.id+'">🍪 Session clear</button></div></div>';}).join("");
+ openPrimeModal("📊 Quota and sign-in dashboard",rows+
+  '<div class="actions"><button type="button" class="btn gold" id="quotaSaveBtn">💾 Save quota</button></div>',true);
+ $("quotaSaveBtn").addEventListener("click",function(){
+  document.querySelectorAll("[data-quotaused]").forEach(function(el){
+   var a=state.accounts.find(function(x){return x.id===el.getAttribute("data-quotaused");});
+   if(a)a.quotaUsedPercent=Math.max(0,Math.min(100,+el.value||0));});
+  document.querySelectorAll("[data-quotareset]").forEach(function(el){
+   var a=state.accounts.find(function(x){return x.id===el.getAttribute("data-quotareset");});
+   if(a)a.quotaResetDate=el.value;});
+  save();closePrimeModal();renderAll();toast("Quota save hoyeche 📊");});
+ document.querySelectorAll("[data-quotaclear]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-quotaclear");});
+   if(a)clearAccountSession(a);});});
+}
+
+/* --- Proxy pools --- */
+function parseNodes(text){
+ var nodes=[];
+ String(text||"").split(/\r?\n/).forEach(function(line){
+  line=line.trim();if(!line)return;
+  if(/^(vmess|vless|trojan|ss|socks5|https?):\/\//i.test(line))nodes.push(line);
+  else if(/^[^\s:@]+:\d+$/.test(line))nodes.push("socks5://"+line);});
+ return nodes;
+}
+function openProxyPools(editPool){
+ var pool=editPool||null;
+ var tzOptions=["System","America/New_York","Europe/London","Asia/Tokyo","Asia/Singapore","Asia/Shanghai","UTC"];
+ openPrimeModal("🌐 Proxy pools",
+  '<div id="poolList"></div>'+
+  '<h3 style="margin:18px 0 6px">'+(pool?"Edit pool":"New pool")+'</h3>'+
+  '<div class="field"><label for="poolName">Pool name *</label><input id="poolName" placeholder="Jemon: Singapore pool" value="'+esc(pool?pool.name:"")+'"></div>'+
+  '<div class="tabs"><button type="button" id="poolTabSub" class="sel">Subscription</button>'+
+  '<button type="button" id="poolTabManual">Manual nodes</button></div>'+
+  '<div id="poolSubWrap"><div class="field"><label for="poolSubUrl">Subscription URL</label>'+
+  '<input id="poolSubUrl" placeholder="https://… (vmess/vless/trojan/ss list)" value="'+esc(pool?pool.subscriptionUrl||"":"")+'"></div>'+
+  '<button type="button" class="btn ghost small" id="poolFetchBtn">⬇️ Fetch nodes</button> '+
+  '<span class="note" id="poolFetchStatus"></span></div>'+
+  '<div id="poolManualWrap" style="display:none"><div class="field"><label for="poolNodes">Nodes (proti line-e ekta)</label>'+
+  '<textarea id="poolNodes" rows="6" placeholder="socks5://host:port&#10;http://user:pass@host:port">'+
+  esc(pool?(pool.nodes||[]).join("\n"):"")+"</textarea></div></div>"+
+  '<div class="two"><div class="field"><label for="poolTz">Default timezone</label><select id="poolTz">'+
+  tzOptions.map(function(t){return '<option'+(pool&&pool.timezone===t?" selected":"")+">"+t+"</option>";}).join("")+"</select></div>"+
+  '<div class="field"><label>Options</label>'+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="poolIpv6"'+(pool&&pool.ipv6?" checked":"")+'><span>IPv6</span></label>'+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="poolRotate"'+(pool&&pool.rotating?" checked":"")+'><span>Dynamic rotating</span></label></div></div>'+
+  '<button type="button" class="btn ghost small" id="poolTestBtn">⚡ Test speed</button> '+
+  '<span class="note" id="poolTestStatus"></span>'+
+  '<h3 style="margin:18px 0 6px">Link accounts</h3><div id="poolAccounts"></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="poolSaveBtn">💾 Save and apply</button>'+
+  '<button type="button" class="btn ghost" id="poolCancelBtn">Cancel</button></div>',true);
+ function renderPoolList(){
+  $("poolList").innerHTML=state.proxyPools.length===0?
+   '<p class="note">Ekhono proxy pool nai. Niche banan.</p>':
+   state.proxyPools.map(function(p){
+    return '<div class="checkrow"><span style="flex:1"><b>'+esc(p.name)+"</b><br>"+
+     ((p.nodes||[]).length)+" nodes · "+esc(p.timezone||"System")+
+     (p.rotating?" · rotating":"")+(p.ipv6?" · IPv6":"")+'</span>'+
+     '<button type="button" class="btn ghost small" data-pooledit="'+p.id+'">Edit</button>'+
+     '<button type="button" class="btn danger small" data-pooldel="'+p.id+'">Delete</button></div>';}).join("");
+  $("poolList").querySelectorAll("[data-pooledit]").forEach(function(b){
+   b.addEventListener("click",function(){
+    openProxyPools(state.proxyPools.find(function(p){return p.id===b.getAttribute("data-pooledit");}));});});
+  $("poolList").querySelectorAll("[data-pooldel]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var id=b.getAttribute("data-pooldel");
+    state.proxyPools=state.proxyPools.filter(function(p){return p.id!==id;});
+    state.accounts.forEach(function(a){if(a.proxyPoolId===id)a.proxyPoolId="";});
+    save();renderAll();openProxyPools(null);});});
+ }
+ renderPoolList();
+ $("poolAccounts").innerHTML=state.accounts.length===0?
+  '<p class="note">Account nai.</p>':
+  state.accounts.map(function(a){
+   return '<label class="checkrow" style="cursor:pointer"><input type="checkbox" data-poolacc="'+a.id+'"'+
+    (pool&&a.proxyPoolId===pool.id?" checked":"")+'><span><b>'+esc(a.name)+"</b> — "+
+    esc(providerById(a.provider).name)+"</span></label>";}).join("");
+ function setTab(sub){
+  $("poolTabSub").classList.toggle("sel",sub);
+  $("poolTabManual").classList.toggle("sel",!sub);
+  $("poolSubWrap").style.display=sub?"":"none";
+  $("poolManualWrap").style.display=sub?"none":"";
+ }
+ $("poolTabSub").addEventListener("click",function(){setTab(true);});
+ $("poolTabManual").addEventListener("click",function(){setTab(false);});
+ if(pool&&pool.nodes&&pool.nodes.length&&!pool.subscriptionUrl)setTab(false);
+ var fetchedNodes=pool?(pool.nodes||[]).slice():[];
+ $("poolFetchBtn").addEventListener("click",async function(){
+  var url=$("poolSubUrl").value.trim();
+  if(!/^https?:\/\//i.test(url)){toast("Subscription URL https:// diye likhun.","err");return;}
+  $("poolFetchStatus").textContent="⏳ Fetch hocche…";
+  try{
+   var res=await fetch(url);
+   if(!res.ok)throw new Error("HTTP "+res.status);
+   var text=await res.text();
+   var decoded=text;
+   try{var d=atob(text.replace(/\s/g,""));if(/:\/\//.test(d))decoded=d;}catch(e){}
+   fetchedNodes=parseNodes(decoded);
+   $("poolNodes").value=fetchedNodes.join("\n");
+   $("poolFetchStatus").textContent="✅ "+fetchedNodes.length+" ta node paowa geche (connect kora hoy nai).";
+  }catch(e){
+   $("poolFetchStatus").textContent="❌ Fetch holo na: "+e.message+" — CORS block hote pare, manual nodes bosan.";
+  }});
+ $("poolTestBtn").addEventListener("click",async function(){
+  var url=$("poolSubUrl").value.trim();
+  var nodes=parseNodes($("poolNodes").value);
+  if(url&&/^https?:\/\//i.test(url)){
+   var t0=Date.now();
+   $("poolTestStatus").textContent="⏳ Test hocche…";
+   try{
+    await fetch(url,{method:"GET"});
+    $("poolTestStatus").textContent="✅ Subscription server response: "+(Date.now()-t0)+"ms. Node speed PC/Android app-e account khulle bujha jabe.";
+   }catch(e){
+    $("poolTestStatus").textContent="⚠️ Ekhane test holo na (CORS/network). PC/Android app-e account khule test korun.";
+   }
+  }else{
+   $("poolTestStatus").textContent=nodes.length?
+    "ℹ️ "+nodes.length+" ta node ache. Asol speed test PC/Android app-e account khulle hobe — website theke proxy connect kora jay na.":
+    "Age node bosan ba subscription fetch korun.";
+  }});
+ $("poolCancelBtn").addEventListener("click",closePrimeModal);
+ $("poolSaveBtn").addEventListener("click",function(){
+  var name=$("poolName").value.trim();
+  if(!name){toast("Pool name din.","err");return;}
+  var manual=parseNodes($("poolNodes").value);
+  var nodes=manual.length?manual:fetchedNodes;
+  var data={name:name,subscriptionUrl:$("poolSubUrl").value.trim(),nodes:nodes,
+   timezone:$("poolTz").value,ipv6:$("poolIpv6").checked,rotating:$("poolRotate").checked};
+  var saved;
+  if(pool){Object.assign(pool,data);saved=pool;}
+  else{saved=Object.assign({id:uid()},data);state.proxyPools.push(saved);}
+  document.querySelectorAll("[data-poolacc]").forEach(function(c){
+   var a=state.accounts.find(function(x){return x.id===c.getAttribute("data-poolacc");});
+   if(!a)return;
+   if(c.checked)a.proxyPoolId=saved.id;
+   else if(a.proxyPoolId===saved.id)a.proxyPoolId="";});
+  save();closePrimeModal();renderAll();
+  toast("Proxy pool save hoyeche 🌐 "+saved.name+" ("+nodes.length+" nodes)");
+ });
+}
+
+/* --- Encrypted backup (AES-GCM, password never stored) --- */
+async function deriveKey(password,salt){
+ var enc=new TextEncoder();
+ var base=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey(
+  {name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},
+  base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)));}
+function unb64(s){
+ var bin=atob(s),arr=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ return arr;
+}
+async function encryptedExport(password){
+ var salt=crypto.getRandomValues(new Uint8Array(16));
+ var iv=crypto.getRandomValues(new Uint8Array(12));
+ var key=await deriveKey(password,salt);
+ var plain=new TextEncoder().encode(JSON.stringify(exportData()));
+ var cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
+ return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.0",
+  kdf:"PBKDF2-SHA256-150000",salt:b64(salt),iv:b64(iv),data:b64(cipher)};
+}
+async function encryptedImport(obj,password){
+ var key=await deriveKey(password,unb64(obj.salt));
+ var plain=await crypto.subtle.decrypt(
+  {name:"AES-GCM",iv:unb64(obj.iv)},key,unb64(obj.data));
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+function openEncryptedSync(){
+ openPrimeModal("🔐 Encrypted sync & backup",
+  '<p class="note">Password diye AES-GCM encrypted backup banan — file onno device-e import korun. '+
+  '<b>Password save hoy na</b>, vule gele backup khulbe na.</p>'+
+  '<div class="field"><label for="encPass">Backup password *</label>'+
+  '<input id="encPass" class="masked" autocomplete="off" placeholder="Strong password din"></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="encExportBtn">⬇️ Encrypted backup download</button>'+
+  '<button type="button" class="btn ghost" id="encImportBtn">⬆️ Encrypted backup import</button>'+
+  '<input type="file" id="encImportFile" accept="application/json,.json" style="display:none"></div>'+
+  '<div class="panel"><h3>☁️ WebDAV / LAN sync</h3><p class="note">WebDAV backup Privacy page-e ache — nijer server-e upload/download, password session-only. '+
+  'LAN sync: ek-i Wi-Fi-te thakle encrypted file ta phone/PC-te share kore import korun — majhkhane kono cloud server nai.</p>'+
+  '<button type="button" class="btn ghost small" id="encDavBtn">WebDAV backup khulun</button></div>',true);
+ $("encDavBtn").addEventListener("click",function(){openBackupModal();});
+ $("encExportBtn").addEventListener("click",async function(){
+  var pass=$("encPass").value;
+  if(pass.length<6){toast("Password kompokkhe 6 character din.","err");return;}
+  if(!(window.crypto&&crypto.subtle)){toast("Ei browser-e encryption support nai.","err");return;}
+  var obj=await encryptedExport(pass);
+  $("encPass").value="";
+  var blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="jisan-prime-hub-encrypted-backup.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("Encrypted backup download hoyeche 🔐");});
+ $("encImportBtn").addEventListener("click",function(){$("encImportFile").click();});
+ $("encImportFile").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];e.target.value="";
+  if(!file)return;
+  var pass=$("encPass").value;
+  if(!pass){toast("Age upore backup password din, tarpor import korun.","err");return;}
+  var reader=new FileReader();
+  reader.onload=async function(){
+   try{
+    var obj=JSON.parse(reader.result);
+    if(!obj.encrypted)throw new Error("not-encrypted");
+    var data=await encryptedImport(obj,pass);
+    $("encPass").value="";closePrimeModal();
+    applyImportedData(data);
+   }catch(err){
+    toast("Import holo na — password vul ba file thik na.","err");}
+  };
+  reader.readAsText(file);});
+}
+
+/* --- Local Built-in Brain (offline search, honest) --- */
+function openLocalBrain(){
+ openPrimeModal("🧠 Local Built-in Brain",
+  '<p class="note">Offline local search — apnar note, template, account ar vault prompt theke khuje dey. '+
+  'Kono cloud AI na, internet lage na, data baire jay na.</p>'+
+  '<div class="field"><label for="brainQ">Ki khujchen?</label>'+
+  '<input id="brainQ" placeholder="Jemon: cartoon / quota / Muse / golpo"></div>'+
+  '<button type="button" class="btn gold" id="brainGoBtn" style="width:100%">🔍 Search local data</button>'+
+  '<div id="brainResults" style="margin-top:14px"></div>',true);
+ function search(){
+  var q=$("brainQ").value.trim().toLowerCase();
+  var out=[];
+  if(q){
+   state.accounts.forEach(function(a){
+    if((a.name+" "+a.label+" "+a.group+" "+providerById(a.provider).name).toLowerCase().indexOf(q)>-1)
+     out.push({t:"👥 Account: "+a.name,b:providerById(a.provider).name+" · "+a.group+" · quota remaining "+quotaRemaining(a)+"%"});});
+   state.notes.forEach(function(n){
+    if((n.title+" "+n.body).toLowerCase().indexOf(q)>-1)
+     out.push({t:"📓 Note: "+n.title,b:n.body.slice(0,220)});});
+   state.templates.forEach(function(t){
+    if((t.title+" "+t.body).toLowerCase().indexOf(q)>-1)
+     out.push({t:"🧩 Template: "+t.title,b:t.body.slice(0,220)});});
+   VAULT.forEach(function(v){
+    if((v.title+" "+v.body+" "+v.cat).toLowerCase().indexOf(q)>-1)
+     out.push({t:"✨ Vault: "+v.title,b:v.body.slice(0,220)});});
+  }
+  var connected=state.accounts.filter(function(a){return a.connected;}).length;
+  $("brainResults").innerHTML=
+   '<div class="panel" style="margin-top:0"><b>Quick answer (saved data theke):</b><p class="note">'+
+   state.accounts.length+" account, "+connected+" connected, "+
+   state.notes.length+" note, "+state.templates.length+" template, "+
+   state.proxyPools.length+" proxy pool, PIN "+(state.pinHash?"On":"Off")+".</p></div>"+
+   (q?(out.length?out.map(function(r){
+     return '<div class="card" style="margin:9px 0"><h3>'+esc(r.t)+'</h3><div class="meta">'+esc(r.b)+"</div></div>";}).join(""):
+     '<div class="empty">Kichu paowa gelo na. Onno word try korun.</div>'):"");
+ }
+ $("brainGoBtn").addEventListener("click",search);
+ $("brainQ").addEventListener("keydown",function(e){if(e.key==="Enter")search();});
+ search();
+}
+
+/* --- Multi-account group chat (local) --- */
+function openGroupChat(){
+ var chats=state.groupChats;
+ openPrimeModal("💬 Multi-account group chat",
+  '<p class="note">Local thread — message copy hoye selected account-e khulbe, answer gula ekhane paste kore rakhen. '+
+  'Shob ei device-ei thake.</p>'+
+  '<div class="field"><label for="gcTitle">Group chat name</label><input id="gcTitle" placeholder="Jemon: Story team"></div>'+
+  '<div id="gcAccounts">'+(state.accounts.length===0?'<p class="note">Age account add korun.</p>':
+   state.accounts.map(function(a){
+    return '<label class="checkrow" style="cursor:pointer"><input type="checkbox" data-gcacc="'+a.id+'">'+
+     '<span><b>'+esc(a.name)+"</b> — "+esc(providerById(a.provider).name)+"</span></label>";}).join(""))+"</div>"+
+  '<div class="field"><label for="gcMsg">Message</label><textarea id="gcMsg" rows="3" placeholder="Group-e ki bolben?"></textarea></div>'+
+  '<button type="button" class="btn gold" id="gcSendBtn" style="width:100%">📣 Send to selected accounts</button>'+
+  '<div class="field"><label for="gcReply">Reply paste korun (kon account bollo likhe)</label>'+
+  '<textarea id="gcReply" rows="3" placeholder="Muse: …"></textarea></div>'+
+  '<button type="button" class="btn ghost" id="gcReplyBtn">＋ Reply save korun</button>'+
+  '<h3 style="margin:18px 0 6px">Saved threads ('+chats.length+')</h3><div id="gcList"></div>',true);
+ function renderList(){
+  $("gcList").innerHTML=state.groupChats.length===0?
+   '<p class="note">Ekhono thread nai.</p>':
+   state.groupChats.map(function(c){
+    return '<div class="card" style="margin:9px 0"><h3>💬 '+esc(c.title)+'</h3><div class="meta">'+
+     esc(c.messages.map(function(m){return m.who+": "+m.text;}).join("\n").slice(0,500))+"</div></div>";}).join("");
+ }
+ renderList();
+ function currentThread(){
+  var title=$("gcTitle").value.trim()||"Group chat";
+  var c=state.groupChats.find(function(x){return x.title===title;});
+  if(!c){c={id:uid(),title:title,accountIds:[],messages:[]};state.groupChats.unshift(c);}
+  return c;
+ }
+ $("gcSendBtn").addEventListener("click",async function(){
+  var ids=Array.from(document.querySelectorAll("[data-gcacc]:checked"))
+   .map(function(c){return c.getAttribute("data-gcacc");});
+  var msg=$("gcMsg").value.trim();
+  if(ids.length===0){toast("Account tick din.","err");return;}
+  if(!msg){toast("Message likhun.","err");return;}
+  var c=currentThread();c.accountIds=ids;
+  c.messages.push({who:"Jisan",text:msg,at:Date.now()});
+  save();renderList();
+  copyText(msg,"Message copy hoyeche 📋");
+  var sel=state.accounts.filter(function(a){return ids.indexOf(a.id)>-1;});
+  for(var i=0;i<sel.length;i++){
+   openAccount(sel[i]);
+   await new Promise(function(r){setTimeout(r,900);});
+  }
+  toast("Group message pathano hoyeche 💬 Reply paste kore save korun.");
+ });
+ $("gcReplyBtn").addEventListener("click",function(){
+  var text=$("gcReply").value.trim();
+  if(!text){toast("Reply paste korun.","err");return;}
+  var c=currentThread();
+  c.messages.push({who:"AI reply",text:text,at:Date.now()});
+  $("gcReply").value="";save();renderList();
+  toast("Reply save hoyeche 💬");});
+}
+
+/* --- Prompt shortcuts manager --- */
+function openShortcuts(){
+ openPrimeModal("⚡ Prompt shortcuts",
+  '<p class="note">Broadcast page-e chip hishebe asbe — tap korlei prompt boshe jabe.</p>'+
+  '<div id="scList"></div>'+
+  '<div class="two"><div class="field"><label for="scCmd">Command</label><input id="scCmd" placeholder="/golpo"></div>'+
+  '<div class="field"><label for="scTitle">Title</label><input id="scTitle" placeholder="Golpo lekha"></div></div>'+
+  '<div class="field"><label for="scBody">Prompt</label><textarea id="scBody" rows="3"></textarea></div>'+
+  '<button type="button" class="btn gold" id="scAddBtn">＋ Add shortcut</button>',true);
+ function renderList(){
+  $("scList").innerHTML=state.shortcuts.map(function(s){
+   return '<div class="checkrow"><span style="flex:1"><b>'+esc(s.cmd)+"</b> — "+esc(s.title)+
+    "<br>"+esc(s.body.slice(0,120))+'</span>'+
+    '<button type="button" class="btn danger small" data-scdel="'+s.id+'">Delete</button></div>';}).join("");
+  $("scList").querySelectorAll("[data-scdel]").forEach(function(b){
+   b.addEventListener("click",function(){
+    state.shortcuts=state.shortcuts.filter(function(s){return s.id!==b.getAttribute("data-scdel");});
+    save();renderList();renderShortcutChips();});});
+ }
+ renderList();
+ $("scAddBtn").addEventListener("click",function(){
+  var cmd=$("scCmd").value.trim(),body=$("scBody").value.trim();
+  if(!cmd||!body){toast("Command ar prompt din.","err");return;}
+  if(cmd[0]!=="/")cmd="/"+cmd;
+  state.shortcuts.push({id:uid(),cmd:cmd,title:$("scTitle").value.trim()||cmd,body:body});
+  save();renderList();renderShortcutChips();
+  toast("Shortcut add hoyeche ⚡ "+cmd);});
+}
+
+/* --- Appearance / settings / updates --- */
+function applyAppearance(){
+ var mode=state.appearance||"dark";
+ var dark=mode==="dark"||(mode==="system"&&window.matchMedia&&
+  window.matchMedia("(prefers-color-scheme: dark)").matches);
+ document.body.setAttribute("data-theme",dark?"dark":"light");
+}
+function openSettings(){
+ openPrimeModal("⚙️ App settings & Appearance",
+  '<div class="field"><label for="setAppearance">Appearance</label><select id="setAppearance">'+
+  '<option value="dark">🌙 Dark</option><option value="light">☀️ Light</option>'+
+  '<option value="system">📱 System</option></select></div>'+
+  '<div class="field"><label for="setTz">Default timezone</label><select id="setTz">'+
+  ["System","Asia/Dhaka","America/New_York","Europe/London","Asia/Tokyo","Asia/Singapore","Asia/Shanghai","UTC"]
+   .map(function(t){return "<option"+(state.settings.timezone===t?" selected":"")+">"+t+"</option>";}).join("")+
+  "</select></div>"+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setIpv6"'+
+  (state.settings.ipv6?" checked":"")+'><span>IPv6 prefer korun (proxy pool-eo set hobe)</span></label>'+
+  '<div class="actions"><button type="button" class="btn gold" id="setSaveBtn">💾 Save settings</button></div>'+
+  '<div class="panel"><h3>🔄 Check for updates</h3><p class="note">Ekhonkar version: <b>v1.0.0</b></p>'+
+  '<button type="button" class="btn ghost" id="updateCheckBtn">Check for updates</button> '+
+  '<span class="note" id="updateStatus"></span></div>',true);
+ $("setAppearance").value=state.appearance||"dark";
+ $("setAppearance").addEventListener("change",function(){
+  state.appearance=$("setAppearance").value;save();applyAppearance();
+  toast("Appearance: "+state.appearance+" 🎨");});
+ $("setSaveBtn").addEventListener("click",function(){
+  state.appearance=$("setAppearance").value;
+  state.settings.timezone=$("setTz").value;
+  state.settings.ipv6=$("setIpv6").checked;
+  save();applyAppearance();closePrimeModal();
+  toast("Settings save hoyeche ⚙️");});
+ $("updateCheckBtn").addEventListener("click",checkUpdates);
+}
+async function checkUpdates(){
+ var el=$("updateStatus");
+ if(el)el.textContent="⏳ Check hocche…";
+ try{
+  var res=await fetch("https://api.github.com/repos/emonkhanjisan6-web/jisan-prime-hub/releases/latest");
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  var data=await res.json();
+  var latest=String(data.tag_name||"").replace(/^v/,"");
+  var msg=latest&&latest!=="1.0.0"?
+   "🆕 Notun version ache: v"+latest+" — "+(data.html_url||""):
+   "✅ Apni latest version-e achen: v1.0.0";
+  if(el)el.innerHTML=esc(msg)+
+   ' <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases" target="_blank" rel="noopener">Releases</a>';
+  toast(msg);
+ }catch(e){
+  if(el)el.textContent="❌ Check holo na: "+e.message;
+ }
+}
+
+/* --- More page --- */
+function moreRow(icon,title,sub,value,fn,id){
+ return {icon:icon,title:title,sub:sub,value:value,fn:fn,id:id};
+}
+function renderMore(){
+ var body=$("moreBody");if(!body)return;
+ var connected=state.accounts.filter(function(a){return a.connected;}).length;
+ var rows=[
+  moreRow("🔒","Privacy PIN Lock","4-digit PIN diye app lock",state.pinHash?"On":"Off",
+   openPinModal),
+  moreRow("🐞","Report Bug & Live Fix Status","Problem report korun, fix status dekhun","›",
+   openReportBug),
+  moreRow("✨","Live Prompt & Skill Vault","Bangla prompt pack — copy/broadcast/save",VAULT.length+" prompts",
+   openVaultModal),
+  moreRow("💾","1-Tap Backup & Restore","JSON export/import — API key jabe na","›",
+   openBackupModal,"moreBackupRow"),
+  moreRow("📊","Quota and sign-in dashboard","Used %, reset date, connected status",connected+"/"+state.accounts.length,
+   openQuotaDashboard),
+  moreRow("🌐","Custom isolated sites","Nijer site add korun, alada login",state.customSites.length+" sites",
+   openCustomSites),
+  moreRow("📓","Global Notebook","Note, comparison, idea save",state.notes.length+" notes",
+   openNotebookModal),
+  moreRow("⚡","Prompt shortcuts","/command diye ready prompt",state.shortcuts.length+" shortcuts",
+   openShortcuts),
+  moreRow("🔐","Encrypted sync","AES-GCM backup + WebDAV/LAN","›",
+   openEncryptedSync),
+  moreRow("🧠","Local Built-in Brain","Offline search — note/template/account","Offline",
+   openLocalBrain),
+  moreRow("🔑","API / CLI agents","BYOK API Studio — nijer key diye chat","›",
+   openApiModal),
+  moreRow("💬","Start a multi-account group chat","Ek message, onek account","›",
+   openGroupChat),
+  moreRow("🌐","Proxy pools","Subscription/manual nodes, account link",state.proxyPools.length+" pools",
+   function(){openProxyPools(null);}),
+  moreRow("🛡️","Privacy & Security Trust Center","Local-first, isolated containers","›",
+   openTrustCenter),
+  moreRow("⚙️","App settings","Startup, auto-lock, delete confirm","›",openSettings),
+  moreRow("🎨","Appearance","Dark / Light / System + accent color",
+   (state.appearance||"dark").replace(/^./,function(c){return c.toUpperCase();}),
+   openAppearance),
+  moreRow("🔄","Check for updates","GitHub release check","v1.0.0",
+   openUpdates),
+  moreRow("📖","Guide","Sohoj Banglay step by step","›",
+   openGuideModal)
+ ];
+ body.innerHTML=
+  '<div class="profilecard"><div class="logo">J</div>'+
+  '<h2 style="margin:0">JisAn Prime Hub <span class="unlimited">∞ Free & Open Source</span></h2>'+
+  '<p class="note">'+state.accounts.length+" AI accounts · "+state.groups.length+
+  " groups · 100% Local-First<br>Developed by <b>Jisan Khan</b> · @emonkhanjisan6</p></div>"+
+  rows.map(function(r,i){
+   return '<button type="button" class="morerow" data-more="'+i+'"'+(r.id?' id="'+r.id+'"':"")+">"+
+    '<span class="mi">'+r.icon+'</span><span><b>'+esc(r.title)+"</b><small>"+esc(r.sub)+"</small></span>"+
+    '<span class="mv">'+esc(r.value)+"</span></button>";}).join("");
+ body.querySelectorAll("[data-more]").forEach(function(b){
+  b.addEventListener("click",function(){rows[+b.getAttribute("data-more")].fn();});});
+}
+
+/* --- backup includes new data --- */
+var origExportData=exportData;
+exportData=function(){
+ var d=origExportData();
+ d.groups=state.groups;d.customSites=state.customSites;
+ d.proxyPools=state.proxyPools.map(function(p){
+  var c=Object.assign({},p);
+  c.nodes=(p.nodes||[]).map(stripProxyCreds);return c;});
+ d.shortcuts=state.shortcuts;d.groupChats=state.groupChats;
+ d.appearance=state.appearance;d.accent=state.accent;d.settings=state.settings;
+ return d;
+};
+var origApplyImported=applyImportedData;
+applyImportedData=function(d){
+ if(d&&Array.isArray(d.accounts)){
+  /* stash extras; original confirm callback applies core data */
+  var extras={groups:d.groups,customSites:d.customSites,proxyPools:d.proxyPools,
+   shortcuts:d.shortcuts,groupChats:d.groupChats,appearance:d.appearance,accent:d.accent,settings:d.settings};
+  var origConfirm=askConfirm;
+  origApplyImported(d);
+  var iv=setInterval(function(){
+   if(!$("confirmModal").classList.contains("open")){
+    clearInterval(iv);
+    if(Array.isArray(extras.groups)&&extras.groups.length)state.groups=extras.groups;
+    if(Array.isArray(extras.customSites))state.customSites=extras.customSites;
+    if(Array.isArray(extras.proxyPools))state.proxyPools=extras.proxyPools;
+    if(Array.isArray(extras.shortcuts)&&extras.shortcuts.length)state.shortcuts=extras.shortcuts;
+    if(Array.isArray(extras.groupChats))state.groupChats=extras.groupChats;
+    if(extras.appearance)state.appearance=extras.appearance;
+    if(extras.accent)state.accent=extras.accent;
+    if(extras.settings)state.settings=extras.settings;
+    state.accounts.forEach(normAccount);
+    save();applyAppearance();renderAll();
+   }},300);
+  return;
+ }
+ origApplyImported(d);
+};
+
+
+/* ===== Bottom-sheet modals: Guide / Report / Backup / Settings / Appearance / Updates ===== */
+var movedNodes=[];
+function restoreMovedNodes(){
+ movedNodes.forEach(function(m){
+  if(m.next&&m.next.parentNode===m.parent)m.parent.insertBefore(m.node,m.next);
+  else m.parent.appendChild(m.node);});
+ movedNodes=[];
+}
+var origClosePrimeModal=closePrimeModal;
+closePrimeModal=function(){restoreMovedNodes();origClosePrimeModal();};
+function openNodesModal(title,nodes,after){
+ restoreMovedNodes();
+ openPrimeModal(title,'<div id="movedModalHost"></div>',true);
+ var host=$("movedModalHost");
+ nodes.forEach(function(n){
+  movedNodes.push({node:n,parent:n.parentNode,next:n.nextSibling});
+  host.appendChild(n);});
+ if(after)after();
+}
+function openViewModal(viewId,title,after){
+ var view=$("view-"+viewId);if(!view)return;
+ openNodesModal(title,Array.prototype.slice.call(view.childNodes),after);
+}
+function openVaultModal(){openViewModal("vault","✨ Live Prompt & Skill Vault",renderVault);}
+function openApiModal(){openViewModal("api","🔑 API Studio — API / CLI agents",renderApi);}
+function openNotebookModal(){openViewModal("notebook","📓 Global Notebook",renderNotes);}
+function openTemplatesModal(){openViewModal("templates","🧩 Prompt Templates",renderTemplates);}
+function openPinModal(){
+ var panel=document.querySelector("#view-privacy .panel");
+ if(panel)openNodesModal("🔒 Privacy PIN Lock",[panel],renderPinState);
+}
+
+function openGuideModal(){
+ var cats=[
+  ["🚀 Getting Started","1) <b>＋ Add AI / Add Account</b> chapu n. 2) Provider select korun (Muse, ChatGPT, Gemini…). 3) Naam din, <b>Create and open</b> chapu n — login page khule jabe. 4) Official page-ei login korun, app password chay na."],
+  ["👥 Accounts & Isolation","Prottek account-er login <b>alada alada save</b> thake — PC app-e alada session, Android app-e alada WebView profile. Ek-i Muse-er onek account thakleo ekta arekta-ke logout korbe na. Account card-e group, quota % ar Connected status dekhte parben. Logout: account edit → Advanced → Cookie/session clear."],
+  ["📣 Broadcast & Compare","<b>Broadcast:</b> prompt likhun, account tick din, Broadcast chapu n — prompt copy hobe, account gulo khulbe, paste korun. <b>Compare:</b> 2–4 account select kore question pathan, answer board-e paste kore winner mark korun, Notebook-e save hobe."],
+  ["🛡️ Privacy & Security","Shob data ei device-ei thake, kono login server nai. <b>More → Privacy PIN Lock</b> diye PIN set korun. Backup encrypted kore rakhle password chara keu khulte parbe na. API key backup-e jay na."],
+  ["🔑 API & Automation","<b>More → API / CLI agents</b>-e nijer API key (BYOK) diye chat korun. Prompt Vault theke ready Bangla prompt copy/broadcast korun. Prompt shortcuts (/sum, /tr) Broadcast-e chip hishebe ashe."],
+  ["🛠️ Troubleshooting","Login khulche na? Internet check korun, account card-er ↻ chapu n. Website-e bhitore login khule na — tab-e khulbe, eta normal. APK install-e <b>Install unknown apps</b> allow korun. PC-te SmartScreen ashle <b>More info → Run anyway</b>. Tao problem hole <b>Report & Fix</b> theke report pathan."]
+ ];
+ openPrimeModal("📖 Guide — Sohoj Banglay",
+  cats.map(function(c,i){
+   return '<details class="guidecat"'+(i===0?" open":"")+'><summary>'+c[0]+
+    '</summary><p>'+c[1]+'</p></details>';}).join("")+
+  '<div class="helpbox"><b>⚡ Quick help</b><br>Account add → Create and open → login. '+
+  'Ek prompt shob AI-te → Broadcast. Answer compare → Compare. '+
+  'Data safe rakhte → PIN + encrypted backup.</div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="guideTrustBtn">🛡️ Open Privacy Trust Center</button>'+
+  '<button type="button" class="btn ghost" id="guideGotBtn">Got it ✓</button></div>',true);
+ $("guideTrustBtn").addEventListener("click",openTrustCenter);
+ $("guideGotBtn").addEventListener("click",closePrimeModal);
+}
+
+function bugReportText(){
+ var title=($("bugTitle")?$("bugTitle").value:"").trim();
+ return "JisAn Prime Hub v1.0.0 bug report\nPlatform: "+
+  ($("bugPlatform")?$("bugPlatform").value:platformName())+
+  "\nTitle: "+title+"\n\n"+($("bugBody")?$("bugBody").value.trim():"")+
+  "\n\nAccounts: "+state.accounts.length+
+  " · Developer: Jisan Khan @emonkhanjisan6"+
+  "\nNote: ei report-e kono password nai.";
+}
+async function refreshFixStatus(){
+ var box=$("fixStatusList");if(!box)return;
+ box.innerHTML='<p class="note">⏳ GitHub theke status ana hocche…</p>';
+ try{
+  var res=await fetch("https://api.github.com/repos/emonkhanjisan6-web/jisan-prime-hub/issues?state=open&per_page=10");
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  var data=await res.json();
+  var issues=(Array.isArray(data)?data:[]).filter(function(i){return !i.pull_request;});
+  box.innerHTML=issues.length===0?
+   '<p class="note">✅ Ekhon kono open bug report nai. Problem thakle upore likhe report pathan.</p>':
+   issues.map(function(i){
+    return '<div class="checkrow"><span style="flex:1"><b>#'+i.number+" "+esc(i.title)+
+     '</b><br><span class="conn">● Open — fix cholche / dekha hocche</span></span>'+
+     '<a class="btn ghost small" style="text-decoration:none" href="'+esc(i.html_url)+
+     '" target="_blank" rel="noopener">Dekhun</a></div>';}).join("");
+ }catch(e){
+  box.innerHTML='<p class="note">❌ Status ana gelo na ('+esc(e.message)+
+   ') — internet check kore Refresh chapu n, ba GitHub Issues page-e dekhun.</p>';
+ }
+}
+openReportBug=function(){
+ openPrimeModal("🐞 Report Bug & Live Fix Status",
+  '<p class="note">Problem ta likhun. <b>Report-e kono password jabe na</b> — shudhu title, details ar platform.</p>'+
+  '<div class="field"><label for="bugTitle">Bug title *</label><input id="bugTitle" placeholder="Jemon: Muse account login khulche na"></div>'+
+  '<div class="field"><label for="bugBody">Description / details</label><textarea id="bugBody" rows="5" placeholder="Ki korte giye problem holo, ki dekhacche…"></textarea></div>'+
+  '<div class="field"><label for="bugPlatform">Platform</label><select id="bugPlatform">'+
+  '<option>Android APK</option><option>PC EXE</option><option>Website</option></select></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="bugCopyBtn">📋 Copy Bug Report</button>'+
+  '<button type="button" class="btn" id="bugOpenBtn">🐙 Open GitHub Issues</button></div>'+
+  '<h3 style="margin:20px 0 6px">🔴 Live Fix Status</h3>'+
+  '<div id="fixStatusList" class="issuelist"><p class="note">Refresh chaple GitHub theke open bug-er status asbe.</p></div>'+
+  '<div class="actions"><button type="button" class="btn ghost" id="fixRefreshBtn">↻ Refresh status</button></div>',true);
+ $("bugPlatform").value=platformName()==="PC App"?"PC EXE":(platformName()==="Android App"?"Android APK":"Website");
+ $("bugCopyBtn").addEventListener("click",function(){
+  if(!$("bugTitle").value.trim()){toast("Bug title likhun.","err");return;}
+  copyText(bugReportText(),"Bug report copy hoyeche 📋");});
+ $("bugOpenBtn").addEventListener("click",function(){
+  var title=$("bugTitle").value.trim();
+  openExternal("https://github.com/emonkhanjisan6-web/jisan-prime-hub/issues/new"+
+   (title?"?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(bugReportText()):""),
+   "GitHub Issues");});
+ $("fixRefreshBtn").addEventListener("click",refreshFixStatus);
+ refreshFixStatus();
+};
+
+function openBackupModal(){
+ openPrimeModal("💾 Backup & Restore",
+  '<p class="note">Backup-e account, template, note, chat, settings thakbe. '+
+  '<b>API key ar password backup-e jabe na.</b></p>'+
+  '<div class="field"><label for="bkPass">Encrypted backup password</label>'+
+  '<input id="bkPass" class="masked" autocomplete="off" placeholder="Strong password (save hobe na)"></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="bkEncExportBtn">🔐 Encrypted Backup Now</button>'+
+  '<button type="button" class="btn ghost" id="bkEncImportBtn">🔓 Restore Encrypted Backup</button>'+
+  '<input type="file" id="bkEncFile" accept="application/json,.json" style="display:none"></div>'+
+  '<div class="panel"><h3>☁️ WebDAV backup</h3>'+
+  '<div class="field"><label for="bkDavUrl">WebDAV URL</label><input id="bkDavUrl" placeholder="https://apnar-server.com/remote.php/dav/files/username/"></div>'+
+  '<div class="two"><div class="field"><label for="bkDavUser">Username</label><input id="bkDavUser" autocomplete="off"></div>'+
+  '<div class="field"><label for="bkDavPass">Password (save hobe na)</label><input id="bkDavPass" class="masked" autocomplete="off"></div></div>'+
+  '<div class="actions"><button type="button" class="btn gold" id="bkDavUpBtn">⬆️ Backup to WebDAV</button>'+
+  '<button type="button" class="btn ghost" id="bkDavDownBtn">⬇️ Restore from WebDAV</button></div>'+
+  '<p class="note" id="bkDavStatus" aria-live="polite"></p></div>'+
+  '<div class="actions"><button type="button" class="btn ghost" id="bkPlainExportBtn">⬇️ Plain JSON export</button>'+
+  '<button type="button" class="btn ghost" id="bkPlainImportBtn">⬆️ Plain JSON import</button>'+
+  '<input type="file" id="bkPlainFile" accept="application/json,.json" style="display:none"></div>',true);
+ $("bkDavUrl").value=$("davUrl").value;$("bkDavUser").value=$("davUser").value;
+ function syncDav(){
+  $("davUrl").value=$("bkDavUrl").value.trim();
+  $("davUser").value=$("bkDavUser").value.trim();
+  $("davPass").value=$("bkDavPass").value;}
+ $("bkDavUpBtn").addEventListener("click",async function(){
+  syncDav();await davUpload();
+  $("bkDavPass").value="";$("bkDavStatus").textContent=$("davStatus").textContent;});
+ $("bkDavDownBtn").addEventListener("click",async function(){
+  syncDav();await davDownload();
+  $("bkDavPass").value="";$("bkDavStatus").textContent=$("davStatus").textContent;});
+ $("bkPlainExportBtn").addEventListener("click",exportBackup);
+ $("bkPlainImportBtn").addEventListener("click",function(){$("bkPlainFile").click();});
+ $("bkPlainFile").addEventListener("change",function(e){
+  if(e.target.files&&e.target.files[0]){closePrimeModal();importBackup(e.target.files[0]);}
+  e.target.value="";});
+ $("bkEncExportBtn").addEventListener("click",async function(){
+  var pass=$("bkPass").value;
+  if(pass.length<6){toast("Password kompokkhe 6 character din.","err");return;}
+  if(!(window.crypto&&crypto.subtle)){toast("Ei browser-e encryption support nai.","err");return;}
+  var obj=await encryptedExport(pass);$("bkPass").value="";
+  var blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="jisan-prime-hub-encrypted-backup.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("Encrypted backup download hoyeche 🔐");});
+ $("bkEncImportBtn").addEventListener("click",function(){$("bkEncFile").click();});
+ $("bkEncFile").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];e.target.value="";
+  if(!file)return;
+  var pass=$("bkPass").value;
+  if(!pass){toast("Age upore backup password din.","err");return;}
+  var reader=new FileReader();
+  reader.onload=async function(){
+   try{
+    var obj=JSON.parse(reader.result);
+    if(!obj.encrypted)throw new Error("not-encrypted");
+    var data=await encryptedImport(obj,pass);
+    $("bkPass").value="";closePrimeModal();applyImportedData(data);
+   }catch(err){toast("Restore holo na — password vul ba file thik na.","err");}
+  };
+  reader.readAsText(file);});
+}
+
+/* --- settings that actually work --- */
+var origAskConfirm=askConfirm;
+askConfirm=function(title,msg,cb){
+ if(state.settings&&state.settings.confirmBeforeDelete===false&&/delete/i.test(title)){
+  cb();return;}
+ origAskConfirm(title,msg,cb);
+};
+var autoLockTimer=null;
+function armAutoLock(){
+ if(autoLockTimer){clearTimeout(autoLockTimer);autoLockTimer=null;}
+ var mins=+(state.settings&&state.settings.autoLockMinutes)||0;
+ if(mins>0&&state.pinHash){
+  autoLockTimer=setTimeout(function(){
+   if(!$("lockScreen").classList.contains("open"))lockNow();},mins*60000);}
+}
+["pointerdown","keydown","touchstart"].forEach(function(ev){
+ document.addEventListener(ev,function(){
+  if(!$("lockScreen").classList.contains("open"))armAutoLock();},{passive:true});});
+
+openSettings=function(){
+ var st=state.settings;
+ openPrimeModal("⚙️ App Settings",
+  '<div class="field"><label for="setStartup">Startup page (app khulle konta khulbe)</label>'+
+  '<select id="setStartup">'+
+  [["hub","🏠 Home"],["accounts","👥 Accounts"],["broadcast","📣 Broadcast"],
+   ["compare","⚖️ Compare"],["more","☰ More"]].map(function(o){
+    return '<option value="'+o[0]+'"'+(st.startupPage===o[0]?" selected":"")+">"+o[1]+"</option>";}).join("")+
+  '</select></div>'+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setConfirmDelete"'+
+  (st.confirmBeforeDelete!==false?" checked":"")+'><span>Delete korar age confirm chaibe</span></label>'+
+  '<div class="field"><label for="setAutoLock">Auto-lock (PIN thakle)</label><select id="setAutoLock">'+
+  [[0,"Off"],[1,"1 minute"],[5,"5 minutes"],[10,"10 minutes"],[30,"30 minutes"]].map(function(o){
+    return '<option value="'+o[0]+'"'+((+st.autoLockMinutes||0)===o[0]?" selected":"")+">"+o[1]+"</option>";}).join("")+
+  '</select></div>'+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setConnectedOnly"'+
+  (st.connectedOnlyDefault?" checked":"")+'><span>Broadcast-e Connected only default on thakbe</span></label>'+
+  '<div class="field"><label for="setTz">Default timezone</label><select id="setTz">'+
+  ["System","Asia/Dhaka","America/New_York","Europe/London","Asia/Tokyo","Asia/Singapore","Asia/Shanghai","UTC"]
+   .map(function(t){return "<option"+(st.timezone===t?" selected":"")+">"+t+"</option>";}).join("")+
+  '</select></div>'+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setIpv6"'+
+  (st.ipv6?" checked":"")+'><span>IPv6 prefer korun</span></label>'+
+  '<div class="actions"><button type="button" class="btn gold" id="setSaveBtn">💾 Save settings</button></div>'+
+  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.0<br>'+
+  'Developed by <b>Jisan Khan</b> · Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web<br>'+
+  'Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/</p></div>'+
+  '<div class="panel"><h3>🗑️ Reset app data</h3><p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup nin.</p>'+
+  '<button type="button" class="btn danger" id="setResetBtn">Reset All Data</button></div>',true);
+ function persist(){
+  st.startupPage=$("setStartup").value;
+  st.confirmBeforeDelete=$("setConfirmDelete").checked;
+  st.autoLockMinutes=+$("setAutoLock").value||0;
+  st.connectedOnlyDefault=$("setConnectedOnly").checked;
+  st.timezone=$("setTz").value;st.ipv6=$("setIpv6").checked;
+  bcConnectedOnly=st.connectedOnlyDefault;
+  save();armAutoLock();renderBroadcast();}
+ ["setStartup","setConfirmDelete","setAutoLock","setConnectedOnly","setTz","setIpv6"]
+  .forEach(function(id){$(id).addEventListener("change",persist);});
+ $("setSaveBtn").addEventListener("click",function(){
+  persist();closePrimeModal();renderMore();toast("Settings save hoyeche ⚙️");});
+ $("setResetBtn").addEventListener("click",function(){
+  closePrimeModal();$("resetBtn").click();});
+};
+
+var ACCENTS={blue:["#2f7bff","#7db4ff"],gold:["#d97706","#fcd34d"],
+ teal:["#0d9488","#5eead4"],purple:["#7c3aed","#c4b5fd"]};
+applyAppearance=function(){
+ var mode=state.appearance||"dark";
+ var dark=mode==="dark"||(mode==="system"&&window.matchMedia&&
+  window.matchMedia("(prefers-color-scheme: dark)").matches);
+ document.body.setAttribute("data-theme",dark?"dark":"light");
+ var acc=ACCENTS[state.accent]||ACCENTS.blue;
+ document.documentElement.style.setProperty("--teal",acc[0]);
+ document.documentElement.style.setProperty("--teal2",acc[1]);
+ document.body.setAttribute("data-accent",state.accent||"blue");
+};
+function openAppearance(){
+ var mode=state.appearance||"dark",accent=state.accent||"blue";
+ openPrimeModal("🎨 Appearance",
+  '<h3 style="margin:4px 0 6px">Theme</h3><div class="themecards">'+
+  [["dark","🌙","Dark"],["light","☀️","Light"],["system","📱","System"]].map(function(o){
+   return '<button type="button" class="themecard'+(mode===o[0]?" sel":"")+
+    '" data-thememode="'+o[0]+'"><span class="tc">'+o[1]+"</span>"+o[2]+"</button>";}).join("")+
+  '</div><h3 style="margin:16px 0 6px">Accent color</h3><div class="swatches">'+
+  Object.keys(ACCENTS).map(function(k){
+   return '<button type="button" class="swatch'+(accent===k?" sel":"")+
+    '" data-accentpick="'+k+'" title="'+k+'" aria-label="Accent '+k+
+    '" style="background:'+ACCENTS[k][0]+'">'+(accent===k?"✓":"")+"</button>";}).join("")+
+  '</div><p class="note">Select korlei sathe sathe apply hobe ar save thakbe.</p>'+
+  '<div class="actions"><button type="button" class="btn gold" id="appearanceDoneBtn">Done ✓</button></div>',true);
+ document.querySelectorAll("[data-thememode]").forEach(function(b){
+  b.addEventListener("click",function(){
+   state.appearance=b.getAttribute("data-thememode");
+   save();applyAppearance();openAppearance();renderMore();});});
+ document.querySelectorAll("[data-accentpick]").forEach(function(b){
+  b.addEventListener("click",function(){
+   state.accent=b.getAttribute("data-accentpick");
+   save();applyAppearance();openAppearance();});});
+ $("appearanceDoneBtn").addEventListener("click",closePrimeModal);
+}
+
+function openUpdates(){
+ openPrimeModal("🔄 Check for updates",
+  '<div class="panel" style="margin-top:0"><h3>JisAn Prime Hub</h3>'+
+  '<p class="note">Ekhonkar version: <b>v1.0.0</b><br>Developed by Jisan Khan @emonkhanjisan6</p></div>'+
+  '<button type="button" class="btn gold" id="updateCheckBtn" style="width:100%">🔄 Check now</button>'+
+  '<p class="note" id="updateStatus" aria-live="polite" style="margin-top:14px"></p>'+
+  '<div class="actions"><a class="btn ghost" style="text-decoration:none" '+
+  'href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases" target="_blank" rel="noopener">⬇️ Downloads / Releases</a></div>',true);
+ $("updateCheckBtn").addEventListener("click",checkUpdates);
+}
+checkUpdates=async function(){
+ var el=$("updateStatus");
+ if(el)el.textContent="⏳ Check hocche…";
+ try{
+  var res=await fetch("https://api.github.com/repos/emonkhanjisan6-web/jisan-prime-hub/releases/latest");
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  var data=await res.json();
+  var latest=String(data.tag_name||"").replace(/^v/,"");
+  var isNew=latest&&latest!=="1.0.0";
+  var msg=isNew?"🆕 Notun version ache: v"+latest:"✅ Apni latest version-e achen: v1.0.0";
+  if(el)el.innerHTML=esc(msg)+
+   ' <a href="'+esc(data.html_url||"https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases")+
+   '" target="_blank" rel="noopener">⬇️ Download korun</a>';
+  toast(msg);
+ }catch(e){
+  if(el)el.textContent="❌ Check holo na: "+e.message+" — internet check kore abar try korun.";
+ }
+};
+window.__jphModal={openGuideModal:openGuideModal,openBackupModal:openBackupModal,
+ openSettings:openSettings,openAppearance:openAppearance,openUpdates:openUpdates,
+ openReportBug:openReportBug,openVaultModal:openVaultModal,openApiModal:openApiModal,
+ openNotebookModal:openNotebookModal,openPinModal:openPinModal,
+ applyAppearance:applyAppearance,armAutoLock:armAutoLock,bugReportText:bugReportText};
+
+/* --- renderAll / init hook --- */
+renderAll=function(){
+ renderAccounts();renderTemplates();renderNotes();renderApi();
+ renderBroadcast();renderPinState();renderMore();
+ if(currentView==="accounts")renderAccountsPage();
+ if(currentView==="compare")renderComparePage();
+};
+document.addEventListener("DOMContentLoaded",function(){
+ injectShell();
+ ensureAccountFormExtras();
+ ensureBroadcastExtras();
+ applyAppearance();
+ var badge=$("platformBadge");
+ if(badge)badge.textContent=platformName()==="PC App"?"🖥️ PC App":
+  (platformName()==="Android App"?"📱 Android App":"🌐 Website");
+ /* init() also runs on DOMContentLoaded (registered earlier) and calls
+    buildNav/showView/renderAll — those resolve to the overrides above.
+    Re-render once after, so injected shell gets fresh data. */
+ setTimeout(function(){buildNav();renderAll();
+  var sp=state.settings&&state.settings.startupPage;
+  showView(["hub","accounts","broadcast","compare","more"].indexOf(sp)>-1?sp:"hub");
+  armAutoLock();},0);
+});
+})();
+
 </script>
 </body>
 </html>
