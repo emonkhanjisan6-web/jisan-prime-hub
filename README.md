@@ -78,7 +78,7 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 1. Account add/edit-e proxy likhun: `socks5://host:port` ba `http://host:port` ba `https://host:port`
 2. Username/password thakle: `socks5://username:password@host:port`
 3. PC app-e oi account-er workspace **shotti oi proxy diye cholbe** — onno account-e effect porbe na.
-4. Website-e proxy shudhu note. Android APK-te per-profile proxy apply hoy (WebView support thakle; proxy password Android-e support kore na, tai credential chara proxy use korun). Proxy password dile ei device-ei save thake, **backup-e jay na**. Timezone shob jaygay shudhu note.
+4. Website-e proxy shudhu note. Android APK-te account khola thaka obosthay proxy apply hoy, account bondho korle off hoye jay (WebView support thakle; proxy password Android-e support kore na, tai credential chara proxy use korun). Proxy password dile ei device-ei save thake, **backup-e jay na**. Timezone shob jaygay shudhu note.
 
 ### 5) Broadcast & Compare — ek prompt shob AI-te
 1. **Broadcast** page-e prompt likhun, account gulo tick din.
@@ -122,7 +122,7 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 
 - 🖥️ **Prime interior:** dark premium sidebar (logo, nav, ACCOUNTS list avatar + status dot shoho, ＋ Add Account, Jisan Khan profile footer), top bar (account search, Broadcast, Lock), phone-e bottom nav + account strip
 - 🔐 **In-app login workspace (PC):** prottek account-er alada embedded view + alada persistent session, back/forward/reload/home toolbar, URL/title, loading spinner, Google OAuth popup bhitorei, per-account logout/session clear, browser-e khola
-- 📱 **Android in-app login:** native Capacitor plugin (`native/android/`) — prottek account-er alada AndroidX WebKit profile (cookie/storage alada), fullscreen workspace, back/reload/close, Google OAuth popup bhitorei, file upload, per-profile proxy, session clear
+- 📱 **Android in-app login:** native Capacitor plugin (`native/android/`) — prottek account-er alada AndroidX WebKit profile (cookie/storage alada), fullscreen workspace, back/reload/close, Google OAuth popup bhitorei, file upload, account khola thakle proxy apply (bondho korle off), session clear
 - 🌐 **Website workspace:** honest panel — keno bhitore login hobe na shoja bola, boro **Open & Login** button. Fake iframe nai
 - 🏠 **Hub:** unlimited account, 9 provider tile (Muse https://muse.ai shoho), stats, search + filter, account card (avatar, proxy badge, session badge), Login/Open, Copy link, Edit, Delete
 - 📣 **Broadcast & Compare:** ek prompt, tick kora account, Open Selected (PC-te bhitore khule), 2–4 column compare board, winner mark, Notebook-e save
@@ -138,7 +138,7 @@ Data prottek device-e alada thake — ek device theke arek device-e nite **Priva
 - App **account password chay na, dekheo na, rakheo na**. Login official page-ei hoy. PC app-e login cookie prottek account-er alada session-e ei PC-tei save thake.
 - API key shudhu select kora provider-er kache jay; remember tick na dile save-e hoy na. WebDAV password kokhonoi save hoy na. Dutoi backup-e jay na.
 - Proxy password (jodi den) ei device-ei save thake jate PC app proxy-te login korte pare; backup export-e proxy password bad diye deowa hoy.
-- **Proxy PC app-e shotti kaj kore; Android APK-te per-profile proxy apply hoy (credential chara); website-e shudhu note.** Timezone shudhu note. App eta fake kore bole na.
+- **Proxy PC app-e shotti kaj kore; Android APK-te account khola thaka obosthay proxy apply hoy, bondho korle off (credential chara); website-e shudhu note.** Timezone shudhu note. App eta fake kore bole na.
 
 ---
 
@@ -192,7 +192,7 @@ APK-r bhitore ekta native plugin ache (`native/android/JisAnWebViewPlugin.java` 
 - Prottek account = alada profile `jisan-<accountId>` — cookie, local storage, login shob alada
 - Account-e tap → fullscreen workspace, upor-e back / reload / close, account naam
 - Google OAuth popup, file upload, download — bhitorei handle hoy
-- Per-account / proxy-pool proxy profile-e apply hoy (WebView `PROXY_OVERRIDE` support thakle; proxy username/password Android-e support kore na)
+- Per-account / proxy-pool proxy account khola thaka obosthay apply hoy, account bondho korle off hoye jay (WebView `PROXY_OVERRIDE` support thakle; proxy username/password Android-e support kore na)
 - Session clear: More → Quota dashboard, ba account Edit → Advanced → Cookie/session clear
 - Phone-er WebView purano hole multi-profile support na thakte pare — tokhon app toast diye bole dibe shared session hobe. WebView update korlei thik hobe.
 

@@ -391,7 +391,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
    <span class="note" id="davStatus" aria-live="polite"></span></div>
    <div class="warn"><b>CORS note:</b> Kichu WebDAV server browser/website theke shoja access dey na (CORS block). Tokhon error dekhabe — PC app theke try korun, ba server-e CORS allow korun. App eta lukay na.</div></div>
   <div class="panel"><h3>🌐 Proxy niye shotti kotha — PC / Android / Website</h3>
-   <div class="warn"><b>PC app-e:</b> account-e proxy dile (http/https/socks5) oi account-er login workspace shotti oi proxy diye cholbe. <b>Android app-e:</b> per-profile proxy apply hoy (proxy password support kore na). <b>Website-e:</b> proxy field shudhu note. Timezone field shob jaygay shudhu note. App eta fake kore bole na.</div></div>
+   <div class="warn"><b>PC app-e:</b> account-e proxy dile (http/https/socks5) oi account-er login workspace shotti oi proxy diye cholbe. <b>Android app-e:</b> account khola thaka obosthay proxy apply hoy, bondho korle off hoye jay (proxy password support kore na). <b>Website-e:</b> proxy field shudhu note. Timezone field shob jaygay shudhu note. App eta fake kore bole na.</div></div>
   <div class="panel"><h3>🗑️ Reset — Shob Data Muche Felun</h3>
    <p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup export kore nin.</p>
    <button class="btn danger" id="resetBtn">Reset All Data</button></div>
@@ -420,7 +420,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
    <li>Account add/edit-e proxy likhun ei format-e: <b>socks5://host:port</b> ba <b>http://host:port</b> ba <b>https://host:port</b>.</li>
    <li>Proxy-te username/password thakle: <b>socks5://username:password@host:port</b></li>
    <li>PC app-e oi account-er workspace oi proxy diyei cholbe. Onno account-e effect porbe na.</li>
-   <li>Website-e proxy shudhu note. Android-e per-profile proxy apply hoy (credential chara). Proxy password dile seta ei device-ei save thake, backup-e jay na.</li></ol></div>
+   <li>Website-e proxy shudhu note. Android-e account khola thaka obosthay proxy apply hoy, bondho korle off (credential chara). Proxy password dile seta ei device-ei save thake, backup-e jay na.</li></ol></div>
   <div class="panel"><h3>5️⃣ Broadcast — ek prompt shob AI-te</h3><ol class="steps">
    <li><b>Broadcast</b> page-e prompt likhun, account tick din.</li>
    <li><b>🚀 Open Selected Accounts</b> chapu n — prompt copy hobe, PC app-e account gulo ekta ekta kore bhitore khulbe. Sidebar theke account bodle paste korun.</li>
@@ -446,7 +446,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
   <details><summary>Ei app ki amar password rakhe?</summary><p>Na, kokhonoi na. Account add-e password deowar kono box-e nai. Login official site-er page-ei hoy — PC app-e shei page app-er bhitore khule, kintu password app dekheo na, rakheo na. Login cookie PC app-e prottek account-er alada jaygay save thake, jate abar login na lage.</p></details>
   <details><summary>PC app-e ek-i Muse-er onek account login thakbe?</summary><p>Ha. Prottek account-er alada session — 5 ta Muse account add korle 5 tai alada login thakbe. Sidebar theke click kore bodle bodle use korun.</p></details>
   <details><summary>Website-e bhitore login khule na keno?</summary><p>Browser diye onno site page-er bhitore dhukiye alada login rakha jay na, site gulo block kore. Tai website-e tab-e khule. PC EXE ar Android APK-te app-er bhitorei alada login thakbe.</p></details>
-  <details><summary>Proxy dile ki shotti IP bodle jabe?</summary><p>PC app-e ha. Android-e per-profile proxy apply hoy (password chara). Website-e proxy shudhu note. Timezone shob jaygay shudhu note.</p></details>
+  <details><summary>Proxy dile ki shotti IP bodle jabe?</summary><p>PC app-e ha. Android-e account khola thaka obosthay proxy apply hoy, bondho korle off (password chara). Website-e proxy shudhu note. Timezone shob jaygay shudhu note.</p></details>
   <details><summary>Logout kivabe korbo?</summary><p>Workspace-er upor-e 🚪 Logout / Session clear chapu n, ba Privacy page theke ekta/shob session clear korun (PC app). Android-e More → Quota dashboard theke session clear hobe. Website-e official site thekei logout korte hobe.</p></details>
   <details><summary>Data kothay thake? Internet lage?</summary><p>Account/template/note/chat ei device-ei (localStorage) thake. Login session PC app-e ei PC-tei thake. AI site khulte ar API chat-e internet lagbe.</p></details>
   <details><summary>API key / WebDAV password ki nirapod?</summary><p>API key shudhu select kora provider-er kache jay; Remember tick na dile save hoy na. WebDAV password kokhonoi save hoy na, shudhu ekhonkar upload/download-e use hoy. Dutoi backup file-e jay na.</p></details>
@@ -488,7 +488,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
   <div class="two">
    <div class="field"><label for="fAccProxy">Proxy (PC app-e shotti kaj korbe)</label><input id="fAccProxy" placeholder="socks5://host:port ba http://user:pass@host:port"></div>
    <div class="field"><label for="fAccTz">Timezone note (shudhu note)</label><input id="fAccTz" placeholder="Jemon: Asia/Dhaka"></div></div>
-  <p class="note">🖥️ PC app-e proxy shotti kaj korbe (oi account-er workspace proxy diye cholbe). 📱 Android-e per-profile proxy apply hoy. 🌐 Website-e proxy shudhu note. Proxy password dile ei device-ei save thakbe, backup-e jabe na. Timezone shudhu note. <b>Account-er password ekhane kokhonoi diben na — login official page-ei hobe.</b></p>
+  <p class="note">🖥️ PC app-e proxy shotti kaj korbe (oi account-er workspace proxy diye cholbe). 📱 Android-e account khola thaka obosthay proxy apply hoy, bondho korle off. 🌐 Website-e proxy shudhu note. Proxy password dile ei device-ei save thakbe, backup-e jabe na. Timezone shudhu note. <b>Account-er password ekhane kokhonoi diben na — login official page-ei hobe.</b></p>
   <div class="actions"><button class="btn gold" id="accSaveBtn">💾 Save Korun</button>
   <button class="btn danger" id="accDeleteBtn" type="button" style="display:none">🗑 Delete Account</button>
   <button class="btn ghost" data-close="accountModal">Cancel / Batil</button></div>
