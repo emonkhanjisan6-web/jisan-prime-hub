@@ -28,6 +28,7 @@ import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
@@ -43,10 +44,20 @@ public class JisAnVpnPlugin extends Plugin {
 
     private static final long JANTIT_EXPIRY_MS = 7L * 24L * 60L * 60L * 1000L;
 
+    /* JSObject.fromJSONObject throws JSONException in Capacitor 7;
+     * status JSON is built by us, so fall back to an empty object. */
+    private static JSObject js(JSONObject json) {
+        try {
+            return JSObject.fromJSONObject(json);
+        } catch (JSONException e) {
+            return new JSObject();
+        }
+    }
+
     private final VpnManager.Listener statusListener = new VpnManager.Listener() {
         @Override
         public void onStatusChanged(JSONObject status) {
-            notifyListeners("statusChanged", JSObject.fromJSONObject(status));
+            notifyListeners("statusChanged", js(status));
         }
     };
 
@@ -116,7 +127,7 @@ public class JisAnVpnPlugin extends Plugin {
     public void start(PluginCall call) {
         String profileId = call.getString("profileId", "");
         if (VpnService.prepare(getContext()) != null) {
-            JSObject ret = JSObject.fromJSONObject(VpnManager.get().statusJson());
+            JSObject ret = js(VpnManager.get().statusJson());
             ret.put("granted", false);
             ret.put("needsPermission", true);
             call.resolve(ret);
@@ -125,7 +136,7 @@ public class JisAnVpnPlugin extends Plugin {
         requestNotificationPermission();
         VpnManager.get().requestStart(getContext(),
                 profileId != null && !profileId.isEmpty() ? profileId : null);
-        JSObject ret = JSObject.fromJSONObject(VpnManager.get().statusJson());
+        JSObject ret = js(VpnManager.get().statusJson());
         ret.put("granted", true);
         ret.put("needsPermission", false);
         call.resolve(ret);
@@ -134,13 +145,13 @@ public class JisAnVpnPlugin extends Plugin {
     @PluginMethod
     public void stop(PluginCall call) {
         VpnManager.get().requestStop(getContext());
-        call.resolve(JSObject.fromJSONObject(VpnManager.get().statusJson()));
+        call.resolve(js(VpnManager.get().statusJson()));
     }
 
     @PluginMethod
     public void status(PluginCall call) {
         VpnManager.get().attach(getContext());
-        call.resolve(JSObject.fromJSONObject(VpnManager.get().statusJson()));
+        call.resolve(js(VpnManager.get().statusJson()));
     }
 
     @PluginMethod
@@ -212,7 +223,7 @@ public class JisAnVpnPlugin extends Plugin {
                     }
                     ConfigStore store = ConfigStore.get(context);
                     int added = store.upsertProfiles(parsed);
-                    JSObject ret = JSObject.fromJSONObject(
+                    JSObject ret = js(
                             VpnManager.get().statusJson());
                     ret.put("added", added);
                     call.resolve(ret);
@@ -259,7 +270,7 @@ public class JisAnVpnPlugin extends Plugin {
     public void deleteProfile(PluginCall call) {
         String id = call.getString("id", "");
         boolean deleted = ConfigStore.get(getContext()).deleteProfile(id);
-        JSObject ret = JSObject.fromJSONObject(VpnManager.get().statusJson());
+        JSObject ret = js(VpnManager.get().statusJson());
         ret.put("deleted", deleted);
         call.resolve(ret);
     }
@@ -274,7 +285,7 @@ public class JisAnVpnPlugin extends Plugin {
             profile.enabled = enabled != null && enabled;
             store.save();
         }
-        call.resolve(JSObject.fromJSONObject(VpnManager.get().statusJson()));
+        call.resolve(js(VpnManager.get().statusJson()));
     }
 
     @PluginMethod
@@ -288,7 +299,7 @@ public class JisAnVpnPlugin extends Plugin {
         } else {
             VpnRetryWorker.cancel(getContext());
         }
-        call.resolve(JSObject.fromJSONObject(VpnManager.get().statusJson()));
+        call.resolve(js(VpnManager.get().statusJson()));
     }
 
     @PluginMethod
