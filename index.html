@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JisAn Prime Hub — Developed by Jisan Khan</title>
+<meta name="description" content="JisAn Prime Hub by Jisan Khan. One app. Every AI account. Zero tab chaos.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#071018;--bg2:#0b1a24;--card:#0e2230;--card2:#102a3a;--line:#1c4258;--text:#ecfeff;--muted:#a7c4cf;--teal:#14b8a6;--teal2:#5eead4;--gold:#f59e0b;--gold2:#fde68a;--danger:#fb7185;--ok:#34d399;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(20,184,166,.28),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(245,158,11,.18),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh}
+a{color:var(--teal2)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:262px;flex:0 0 262px;padding:22px 16px;border-right:1px solid var(--line);background:rgba(7,20,30,.82);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#042f2e,#0b1220);border:1px solid var(--teal);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--gold2);position:relative;flex:0 0 auto}
+.logo::after{content:"✦";position:absolute;top:-8px;right:-6px;font-size:16px;color:var(--gold2)}
+.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button{text-align:left;background:transparent;border:1px solid transparent;color:var(--text);padding:12px 14px;border-radius:14px;font-weight:650}
+.nav button:hover{background:var(--card);border-color:var(--line)}
+.nav button.active{background:linear-gradient(90deg,rgba(20,184,166,.28),rgba(245,158,11,.16));border-color:var(--teal)}
+.sidefoot{margin-top:auto;color:var(--muted);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.main{flex:1;min-width:0;padding:26px 28px 90px;max-width:1280px;margin:0 auto;width:100%}
+.hero{border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(135deg,rgba(20,184,166,.20),rgba(245,158,11,.10) 55%,rgba(14,34,48,.9));box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero h2{font-size:clamp(28px,4.5vw,46px);margin:0 0 8px}
+.hero .tag{font-size:clamp(16px,2.4vw,21px);color:var(--gold2);font-weight:750;margin:0}
+.hero .bn{color:var(--muted);margin:8px 0 0;line-height:1.7}
+.view{display:none;margin-top:22px}.view.active{display:block}
+.view>h2{font-size:26px;margin:4px 0 6px}.sub{color:var(--muted);line-height:1.7;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;color:var(--text)}
+.stat b{font-size:32px;display:block;color:var(--teal2)}.stat span{color:var(--muted);font-size:13.5px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}.toolbar .grow{flex:1;min-width:180px}
+input,select,textarea{width:100%;background:#081722;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 13px}
+textarea{line-height:1.65;resize:vertical}label{font-size:13.5px;color:var(--muted);display:block;margin:0 0 6px;font-weight:650}
+.btn{background:linear-gradient(90deg,var(--teal),#0f766e);border:1px solid var(--teal2);color:#fff;padding:11px 17px;border-radius:12px;font-weight:800}
+.btn.gold{background:linear-gradient(90deg,var(--gold),#b45309);border-color:var(--gold2);color:#1c1005}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--text);font-weight:700}
+.btn.danger{background:rgba(251,113,133,.14);border:1px solid var(--danger);color:#fecdd3;font-weight:700}
+.btn.small{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:15px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin:0 0 6px;font-size:18px;word-break:break-word}.meta{color:var(--muted);font-size:13.5px;line-height:1.65;word-break:break-word;white-space:pre-wrap}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--line);background:#081722}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-1px;margin-right:7px;border:2px solid rgba(255,255,255,.55)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.empty{border:2px dashed var(--line);border-radius:20px;padding:30px 22px;text-align:center;color:var(--muted);line-height:1.8;background:rgba(14,34,48,.55)}
+.empty b{color:var(--text);font-size:19px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+.panel h3{margin-top:0}.note{color:var(--muted);line-height:1.75;font-size:14.5px}
+.warn{border-left:4px solid var(--gold);background:rgba(245,158,11,.10);padding:13px 16px;border-radius:12px;line-height:1.7}
+.checkrow{display:flex;gap:10px;align-items:flex-start;background:#081722;border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:8px 0;color:var(--text);font-size:14.5px}
+.checkrow input{width:auto;margin-top:4px;transform:scale(1.25)}
+.compare{display:grid;gap:14px;margin-top:14px}
+.compare.c2{grid-template-columns:repeat(2,1fr)}.compare.c3{grid-template-columns:repeat(3,1fr)}.compare.c4{grid-template-columns:repeat(4,1fr)}
+.col.winner{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,158,11,.45)}
+.apiwrap{display:grid;grid-template-columns:250px 1fr;gap:15px;align-items:start}
+.thread{width:100%;text-align:left;background:#081722;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 13px;margin:0 0 8px;font-weight:650;word-break:break-word}
+.thread.active{border-color:var(--teal);background:rgba(20,184,166,.16)}
+.msgs{display:flex;flex-direction:column;gap:11px;min-height:220px;max-height:520px;overflow:auto;padding:4px}
+.msg{border-radius:16px;padding:13px 15px;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-width:92%}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#0f766e,#115e59);border:1px solid var(--teal)}
+.msg.assistant{align-self:flex-start;background:#081722;border:1px solid var(--line)}
+.msg .who{font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:5px}
+.masked{-webkit-text-security:disc}
+.modalbg{display:none;position:fixed;inset:0;background:rgba(2,8,14,.78);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modalbg.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--teal);border-radius:22px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+.modal h3{margin-top:0;font-size:22px}.field{margin:13px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+#toasts{position:fixed;right:16px;bottom:92px;z-index:90;display:flex;flex-direction:column;gap:9px;max-width:min(92vw,380px)}
+.toast{background:#062e2b;border:1px solid var(--teal2);color:#ecfdf5;border-radius:14px;padding:13px 16px;line-height:1.55}
+.toast.err{background:#3b1020;border-color:var(--danger)}
+#lockScreen{display:none;position:fixed;inset:0;z-index:100;background:radial-gradient(700px 420px at 80% 0%,rgba(20,184,166,.3),transparent 60%),#050d15;align-items:center;justify-content:center;padding:18px}
+#lockScreen.open{display:flex}
+.lockbox{max-width:420px;width:100%;text-align:center;background:var(--card);border:1px solid var(--teal);border-radius:24px;padding:32px 26px}
+.lockbox .logo{margin:0 auto 14px}.bottomnav{display:none}
+footer.appfoot{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);line-height:1.8;font-size:13.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:800}details p{color:var(--muted);line-height:1.75}
+ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:var(--text)}
+@media(max-width:900px){.sidebar{display:none}.main{padding:18px 15px 104px}.stats{grid-template-columns:repeat(2,1fr)}
+.compare.c2,.compare.c3,.compare.c4{grid-template-columns:1fr}.apiwrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}
+.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,18,28,.97);border-top:1px solid var(--teal);padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:4px;overflow-x:auto}
+.bottomnav button{flex:1 0 auto;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:11px;padding:8px 9px;font-size:12px;font-weight:750;white-space:nowrap}
+.bottomnav button.active{background:rgba(20,184,166,.24);color:#fff;border-color:var(--teal)}#toasts{bottom:86px}}
+</style>
+</head>
+<body>
+<div id="lockScreen" role="dialog" aria-modal="true" aria-label="PIN lock">
+ <div class="lockbox"><div class="logo" aria-hidden="true">J</div>
+  <h2 style="margin:0 0 6px">JisAn Prime Hub</h2>
+  <p class="note">🔒 PIN diye lock kora ache. PIN din, tarpor khulbe.<br>Enter your PIN to unlock.</p>
+  <div class="field"><label for="lockPin">PIN</label><input id="lockPin" class="masked" inputmode="numeric" autocomplete="off" placeholder="••••"></div>
+  <button class="btn gold" id="unlockBtn" style="width:100%">Unlock / Khulun</button>
+  <p class="note" id="lockMsg" aria-live="polite"></p>
+ </div>
+</div>
+<div class="layout">
+<aside class="sidebar" aria-label="Main menu">
+ <div class="brand"><div class="logo" aria-hidden="true">J</div><div><h1>JisAn Prime Hub</h1><p>Developed by Jisan Khan</p></div></div>
+ <nav class="nav" id="sideNav"></nav>
+ <div class="sidefoot"><b style="color:var(--gold2)">Jisan Khan</b><br>
+  Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a><br>
+  GitHub: <a href="https://github.com/emonkhanjisan6-web" target="_blank" rel="noopener">emonkhanjisan6-web</a><br>
+  YouTube: Lyrics status @itzemon_khan</div>
+</aside>
+<main class="main">
+ <header class="hero">
+  <h2>✦ JisAn Prime Hub</h2>
+  <p class="tag">One app. Every AI account. Zero tab chaos.</p>
+  <p class="bn">Ek app-e shob AI account — tab-er jhamela shesh! Account add korun, ek click-e official site khulun, ek prompt shob jaygay pathan, answer compare korun.</p>
+  <p class="bn"><b style="color:var(--text)">Developed by Jisan Khan</b> · Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web · YouTube: Lyrics status @itzemon_khan</p>
+ </header>
+
+ <section class="view" id="view-hub">
+  <div class="stats" id="stats"></div>
+  <h2>🏠 Hub / Dashboard — Amar Account Shob</h2>
+  <p class="sub">Unlimited account add korun. <b>Open</b> chaple official site khulbe — login shekhanei korben. Ei app kokhono apnar password chay na, rakheo na.</p>
+  <div class="toolbar">
+   <div class="grow"><label for="accSearch">Search / Khujun</label><input id="accSearch" placeholder="Naam, email label, provider likhe khujun…"></div>
+   <div style="min-width:190px"><label for="accFilter">Provider filter</label><select id="accFilter"></select></div>
+   <button class="btn gold" id="addAccountBtn">＋ Account Add Korun</button>
+  </div>
+  <div id="accountGrid" class="grid"></div><div id="accountEmpty"></div>
+ </section>
+
+ <section class="view" id="view-broadcast">
+  <h2>📣 Broadcast &amp; Compare — Ek Prompt, Shob AI</h2>
+  <p class="sub">1) Prompt likhun. 2) Account tick din. 3) <b>Copy Prompt</b> chapu n. 4) Prottek account-er <b>Open</b> button chapu n, official site-e paste korun. 5) Answer gulo compare board-e paste kore winner mark korun.</p>
+  <div class="panel">
+   <label for="bcPrompt">Apnar prompt / proshno</label>
+   <textarea id="bcPrompt" rows="5" placeholder="Ekhane prompt likhun… jemon: Banglay ekta chhoto golpo lekho"></textarea>
+   <div class="actions"><button class="btn gold" id="bcCopyBtn">📋 Copy Prompt</button>
+   <button class="btn ghost" id="bcSelectAllBtn">Shob tick din</button>
+   <button class="btn ghost" id="bcClearSelBtn">Tick shoriye din</button></div>
+   <h3 style="margin:20px 0 4px">Kon account-e pathaben? Tick din:</h3>
+   <div id="bcAccounts"></div>
+   <div class="warn" style="margin-top:14px"><b>Popup blocker note:</b> Browser ekshathe onek tab khulte dey na — tai prottek account-er Open button alada kore chapte hobe. Eta browser-er niyom, app-er problem na.</div>
+   <h3 style="margin:20px 0 4px">Selected account khulun:</h3>
+   <div id="bcOpenBtns" class="actions"></div>
+  </div>
+  <div class="panel">
+   <h3>⚖️ Compare Board — Answer Pasapashi Dekhun</h3>
+   <div class="toolbar">
+    <div style="min-width:170px"><label for="cmpCount">Koyta column?</label>
+    <select id="cmpCount"><option value="2">2 column</option><option value="3">3 column</option><option value="4">4 column</option></select></div>
+    <button class="btn gold" id="cmpSaveBtn">💾 Notebook-e Save Korun</button>
+    <button class="btn ghost" id="cmpClearBtn">Board porishkar korun</button>
+   </div>
+   <div id="cmpBoard" class="compare c2"></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-api">
+  <h2>🔑 BYOK API Studio — Nijer API Key Diye Chat</h2>
+  <p class="sub">BYOK mane <b>Bring Your Own Key</b> — apnar nijer API key diye ekhanei chat korun. Key shudhu apnar select kora provider-er kachei jay, onno kothao na.</p>
+  <div class="panel"><h3>Provider setup</h3>
+   <div class="two">
+    <div class="field"><label for="apiPreset">Provider preset</label><select id="apiPreset"></select></div>
+    <div class="field"><label for="apiModel">Model naam (edit kora jabe)</label><input id="apiModel" placeholder="model name"></div>
+   </div>
+   <div class="field"><label for="apiBase">Base URL (edit kora jabe)</label><input id="apiBase" placeholder="https://…/v1"></div>
+   <div class="field"><label for="apiKey">API key (password na — provider theke paowa key)</label>
+    <div style="display:flex;gap:8px"><input id="apiKey" class="masked" autocomplete="off" placeholder="Apnar key ekhane din">
+    <button class="btn ghost" id="apiKeyToggle" type="button">👁 Show</button></div></div>
+   <label class="checkrow" style="cursor:pointer"><input type="checkbox" id="apiRemember">
+    <span><b>Remember on this device only</b> — tick dile key ei device-er browser-e save thakbe. Tick na dile key shudhu ekhonkar session-e memory-te thakbe, page bondho korlei chole jabe. <b>Default: off.</b></span></label>
+   <p class="note">⚠️ Shared/public computer-e key remember korben na. Ollama local use korle key lagbe na — khali rakhleo cholbe.</p>
+  </div>
+  <div class="apiwrap">
+   <div class="panel" style="margin:0"><h3>💬 Chat thread</h3>
+    <button class="btn gold" id="newThreadBtn" style="width:100%;margin-bottom:12px">＋ Notun Chat</button>
+    <div id="threadList"></div></div>
+   <div class="panel" style="margin:0">
+    <div class="toolbar" style="margin-top:0">
+     <div class="grow"><label for="threadTitle">Chat-er naam</label><input id="threadTitle" placeholder="Chat title"></div>
+     <button class="btn ghost small" id="renameThreadBtn">✏️ Rename</button>
+     <button class="btn danger small" id="deleteThreadBtn">🗑 Delete chat</button></div>
+    <div class="msgs" id="apiMsgs" aria-live="polite"></div>
+    <div class="field"><label for="apiInput">Message likhun</label>
+     <textarea id="apiInput" rows="3" placeholder="Message likhun… (Ctrl+Enter = Send)"></textarea></div>
+    <div class="actions"><button class="btn gold" id="apiSendBtn">🚀 Send / Pathan</button>
+     <span class="note" id="apiStatus" aria-live="polite"></span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="view-templates">
+  <h2>🧩 Prompt Templates — Ready Prompt</h2>
+  <p class="sub">Bar bar use kora prompt save kore rakhun. Copy korun, ba shoja Broadcast-e pathiye din.</p>
+  <div class="toolbar"><div class="grow"><label for="tplSearch">Search / Khujun</label><input id="tplSearch" placeholder="Template khujun…"></div>
+  <button class="btn gold" id="addTplBtn">＋ Template Add Korun</button></div>
+  <div id="tplGrid" class="grid"></div><div id="tplEmpty"></div>
+ </section>
+
+ <section class="view" id="view-notebook">
+  <h2>📓 Notebook — Note Save Rakhun</h2>
+  <p class="sub">Valo answer, idea, comparison — shob ekhane save thakbe ei device-ei.</p>
+  <div class="toolbar"><div class="grow"><label for="noteSearch">Search / Khujun</label><input id="noteSearch" placeholder="Note khujun…"></div>
+  <button class="btn gold" id="addNoteBtn">＋ Note Add Korun</button></div>
+  <div id="noteGrid" class="grid"></div><div id="noteEmpty"></div>
+ </section>
+
+ <section class="view" id="view-privacy">
+  <h2>🛡️ Privacy, PIN &amp; Backup</h2>
+  <p class="sub">Shob data ei device-e (localStorage) thake. Kono server-e jay na. Ei app kokhono apnar password chay na, rakheo na — login hobe official site-ei.</p>
+  <div class="panel"><h3>🔒 PIN Lock</h3><p class="note" id="pinState"></p>
+   <div class="two">
+    <div class="field"><label for="pinCurrent">Ekhonkar PIN (jodi set thake)</label><input id="pinCurrent" class="masked" inputmode="numeric" autocomplete="off" placeholder="••••"></div>
+    <div class="field"><label for="pinNew">Notun PIN (kompokkhe 4 digit)</label><input id="pinNew" class="masked" inputmode="numeric" autocomplete="off" placeholder="••••"></div>
+   </div>
+   <div class="actions"><button class="btn gold" id="pinSetBtn">PIN Set / Change Korun</button>
+   <button class="btn danger" id="pinRemoveBtn">PIN Shoriye Din</button>
+   <button class="btn ghost" id="lockNowBtn">🔒 Lock Now / Ekhoni Lock</button></div>
+   <p class="note">PIN plain text-e save hoy na — SHA-256 hash hoye save hoy. PIN vule gele data ferot paowa jabe na, tai backup rekhe din.</p></div>
+  <div class="panel"><h3>💾 Backup — Export / Import</h3>
+   <p class="note">Export korle ekta JSON file download hobe (account, template, note, chat). Onno device-e Import kore shob ferot pan. <b>API key backup-e jabe na</b> — nirapottar jonno.</p>
+   <div class="actions"><button class="btn gold" id="exportBtn">⬇️ Export Backup (JSON)</button>
+   <button class="btn ghost" id="importBtn">⬆️ Import Backup</button>
+   <input type="file" id="importFile" accept="application/json,.json" style="display:none" aria-label="Backup file select korun"></div></div>
+  <div class="panel"><h3>🌐 Proxy / Timezone note niye shotti kotha</h3>
+   <div class="warn">Account-e proxy note ar timezone note shudhu <b>mone rakhar jonno lekha note</b>. Web version-e egulo apnar internet traffic route kore na, IP ba timezone-o bodlay na. Browser diye seta kora jay na — tai app eta fake kore bole na.</div></div>
+  <div class="panel"><h3>🗑️ Reset — Shob Data Muche Felun</h3>
+   <p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup export kore nin.</p>
+   <button class="btn danger" id="resetBtn">Reset All Data</button></div>
+ </section>
+
+ <section class="view" id="view-guide">
+  <h2>📖 Guide — Sohoj Banglay Step by Step</h2>
+  <p class="sub">Prothom bar use korchen? Niche step gulo porlei shob bujhe jaben. PC app, Android APK ar website — tin jaygatei ek-i app, ek-i niyom.</p>
+  <div class="panel"><h3>1️⃣ Account add kora</h3><ol class="steps">
+   <li><b>Hub</b> page-e jan, <b>＋ Account Add Korun</b> chapu n.</li>
+   <li>Naam din (jemon: Amar Muse 1), email/label likhun (shudhu mone rakhar jonno — password kokhonoi na).</li>
+   <li>Provider select korun (Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Perplexity, Manus, ba Custom URL).</li>
+   <li>Chaile color, proxy note, timezone note din. <b>Save</b> chapu n.</li></ol></div>
+  <div class="panel"><h3>2️⃣ Account khola / login</h3><ol class="steps">
+   <li>Account card-e <b>Open</b> chapu n — official site khulbe (PC app-e apnar browser-e khulbe).</li>
+   <li>Login shei official site-ei korun. Ei app-e kono login/password box nai.</li>
+   <li>Ekadhik account thakle alada browser profile use korle subidha hobe.</li></ol></div>
+  <div class="panel"><h3>3️⃣ Broadcast — ek prompt shob AI-te</h3><ol class="steps">
+   <li><b>Broadcast</b> page-e prompt likhun, account tick din.</li>
+   <li><b>Copy Prompt</b> chapu n, tarpor prottek <b>Open</b> ekta ekta kore chapu n (browser ekshathe onek tab khulte dey na).</li>
+   <li>Prottek site-e paste kore answer nin, Compare Board-e paste korun, <b>Winner</b> mark kore <b>Notebook-e Save</b> korun.</li></ol></div>
+  <div class="panel"><h3>4️⃣ API key diye chat (BYOK)</h3><ol class="steps">
+   <li><b>API Studio</b>-te provider preset select korun (OpenRouter, Groq, DeepSeek, OpenAI, Gemini, Ollama local, Custom).</li>
+   <li>Provider-er website theke nijer API key baniye bosan. Model chaile bodlate paren.</li>
+   <li><b>Remember</b> tick na dile key page bondho korlei chole jabe (nirapod).</li>
+   <li>Message likhe <b>Send</b> chapu n. Key shudhu select kora provider-er kachei jabe.</li></ol></div>
+  <div class="panel"><h3>5️⃣ PIN lock ar backup</h3><ol class="steps">
+   <li><b>Privacy</b> page-e PIN set korun — porer bar app khulle PIN chaibe.</li>
+   <li><b>Export Backup</b> diye majhe majhe JSON save rekhe din.</li>
+   <li>Notun phone/PC-te <b>Import Backup</b> diye shob ferot anu n.</li></ol></div>
+  <h3 style="margin:22px 0 6px">❓ FAQ — Shadharon Proshno</h3>
+  <details><summary>Ei app ki amar password rakhe?</summary><p>Na, kokhonoi na. App-e password deowar kono box-e nai. Login shudhu official site-e.</p></details>
+  <details><summary>Proxy note dile ki IP bodle jabe?</summary><p>Na. Proxy/timezone field shudhu note — traffic route kore na, IP/timezone bodlay na. App eta shoja bole dey, fake kore na.</p></details>
+  <details><summary>Data kothay thake? Internet lage?</summary><p>Data ei device-ei (localStorage) thake. Website version ekbar load hole offline-o khulbe. Kintu AI site khulte ar API chat-e internet lagbe.</p></details>
+  <details><summary>Ekshathe shob account khule na keno?</summary><p>Browser-er popup blocker ekshathe onek tab khulte dey na. Prottek Open alada kore chapte hoy.</p></details>
+  <details><summary>API key ki nirapod?</summary><p>Key shudhu select kora provider-er kache jay. Remember tick na dile save-e hoy na, backup-eo jay na. Shared computer-e key bosaben na.</p></details>
+  <details><summary>PIN vule gele ki hobe?</summary><p>PIN hash hoye thake, ferot paowa jay na. Browser/app data clear korle reset hobe — tai backup rekhe din.</p></details>
+  <div class="panel" style="margin-top:20px"><h3>ℹ️ About / Porichiti</h3>
+   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.0<br>
+   One app. Every AI account. Zero tab chaos.<br>Ek app-e shob AI account — tab-er jhamela shesh!<br><br>
+   <b style="color:var(--text)">Developed by Jisan Khan</b><br>
+   Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a> — https://www.facebook.com/emonkhanjisan6<br>
+   GitHub: <a href="https://github.com/emonkhanjisan6-web" target="_blank" rel="noopener">emonkhanjisan6-web</a> — https://github.com/emonkhanjisan6-web<br>
+   YouTube: Lyrics status @itzemon_khan<br><br>
+   <b style="color:var(--text)">Official links (public):</b><br>
+   Website: <a href="https://emonkhanjisan6-web.github.io/jisan-prime-hub/" target="_blank" rel="noopener">https://emonkhanjisan6-web.github.io/jisan-prime-hub/</a><br>
+   Repo: <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub</a><br>
+   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0</a></p>
+   <div class="warn"><b>Disclaimer:</b> JisAn Prime Hub ekta independent app. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Account khulle official site khulbe, login shekhanei korben. Ei app kokhono apnar password chay na ba store kore na.</div></div>
+ </section>
+
+ <footer class="appfoot">
+  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.0 — One app. Every AI account. Zero tab chaos.<br>
+  Developed by <b style="color:var(--gold2)">Jisan Khan</b> ·
+  Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a> ·
+  GitHub: <a href="https://github.com/emonkhanjisan6-web" target="_blank" rel="noopener">emonkhanjisan6-web</a> ·
+  YouTube: Lyrics status @itzemon_khan<br>
+  Independent app — not affiliated with Meta, OpenAI, Google, Anthropic, DeepSeek, or xAI. No fake login: accounts open the official sites and you log in there. This app never asks for or stores passwords.
+ </footer>
+</main>
+</div>
+<nav class="bottomnav" id="bottomNav" aria-label="Mobile menu"></nav>
+
+<div class="modalbg" id="accountModal" role="dialog" aria-modal="true">
+ <div class="modal"><h3 id="accModalTitle">Account Add Korun</h3>
+  <div class="field"><label for="fAccName">Account naam *</label><input id="fAccName" placeholder="Jemon: Amar Muse 1"></div>
+  <div class="field"><label for="fAccLabel">Email / label (shudhu mone rakhar jonno, password na)</label><input id="fAccLabel" placeholder="Jemon: amarname@gmail.com"></div>
+  <div class="two">
+   <div class="field"><label for="fAccProvider">Provider</label><select id="fAccProvider"></select></div>
+   <div class="field"><label for="fAccColor">Color</label><input type="color" id="fAccColor" value="#14b8a6" style="height:46px;padding:5px"></div></div>
+  <div class="field" id="fAccUrlWrap"><label for="fAccUrl">Custom URL *</label><input id="fAccUrl" placeholder="https://example.com"></div>
+  <div class="two">
+   <div class="field"><label for="fAccProxy">Proxy note (shudhu note)</label><input id="fAccProxy" placeholder="Jemon: office proxy"></div>
+   <div class="field"><label for="fAccTz">Timezone note (shudhu note)</label><input id="fAccTz" placeholder="Jemon: Asia/Dhaka"></div></div>
+  <p class="note">Proxy/timezone shudhu note — traffic route kore na.</p>
+  <div class="actions"><button class="btn gold" id="accSaveBtn">💾 Save Korun</button>
+  <button class="btn ghost" data-close="accountModal">Cancel / Batil</button></div>
+ </div>
+</div>
+<div class="modalbg" id="tplModal" role="dialog" aria-modal="true">
+ <div class="modal"><h3 id="tplModalTitle">Template Add Korun</h3>
+  <div class="field"><label for="fTplTitle">Template naam *</label><input id="fTplTitle" placeholder="Jemon: Golpo lekha"></div>
+  <div class="field"><label for="fTplBody">Prompt *</label><textarea id="fTplBody" rows="7" placeholder="Prompt ekhane likhun…"></textarea></div>
+  <div class="actions"><button class="btn gold" id="tplSaveBtn">💾 Save Korun</button>
+  <button class="btn ghost" data-close="tplModal">Cancel / Batil</button></div>
+ </div>
+</div>
+<div class="modalbg" id="noteModal" role="dialog" aria-modal="true">
+ <div class="modal"><h3 id="noteModalTitle">Note Add Korun</h3>
+  <div class="field"><label for="fNoteTitle">Note-er title *</label><input id="fNoteTitle" placeholder="Title likhun"></div>
+  <div class="field"><label for="fNoteBody">Note *</label><textarea id="fNoteBody" rows="9" placeholder="Note ekhane likhun…"></textarea></div>
+  <div class="actions"><button class="btn gold" id="noteSaveBtn">💾 Save Korun</button>
+  <button class="btn ghost" data-close="noteModal">Cancel / Batil</button></div>
+ </div>
+</div>
+<div class="modalbg" id="confirmModal" role="dialog" aria-modal="true">
+ <div class="modal" style="max-width:460px"><h3 id="confirmTitle">Sure to?</h3>
+  <p class="note" id="confirmMsg"></p>
+  <div class="actions"><button class="btn danger" id="confirmYesBtn">Ha, korun</button>
+  <button class="btn ghost" id="confirmNoBtn">Na, batil</button></div>
+ </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+"use strict";
+/* JisAn Prime Hub v1.0.0 — Developed by Jisan Khan. Original code, written from scratch. */
+var PROVIDERS=[
+ {id:"muse",name:"Muse",url:"https://muse.ai"},
+ {id:"chatgpt",name:"ChatGPT",url:"https://chatgpt.com"},
+ {id:"gemini",name:"Gemini",url:"https://gemini.google.com"},
+ {id:"claude",name:"Claude",url:"https://claude.ai"},
+ {id:"deepseek",name:"DeepSeek",url:"https://chat.deepseek.com"},
+ {id:"grok",name:"Grok",url:"https://grok.com"},
+ {id:"perplexity",name:"Perplexity",url:"https://www.perplexity.ai"},
+ {id:"manus",name:"Manus",url:"https://manus.im"},
+ {id:"custom",name:"Custom URL",url:""}
+];
+var API_PRESETS=[
+ {id:"openrouter",name:"OpenRouter",base:"https://openrouter.ai/api/v1",model:"openai/gpt-4o-mini"},
+ {id:"groq",name:"Groq",base:"https://api.groq.com/openai/v1",model:"llama-3.3-70b-versatile"},
+ {id:"deepseek",name:"DeepSeek",base:"https://api.deepseek.com/v1",model:"deepseek-chat"},
+ {id:"openai",name:"OpenAI",base:"https://api.openai.com/v1",model:"gpt-4o-mini"},
+ {id:"gemini",name:"Gemini (OpenAI-compatible)",base:"https://generativelanguage.googleapis.com/v1beta/openai",model:"gemini-2.0-flash"},
+ {id:"ollama",name:"Ollama (local)",base:"http://localhost:11434/v1",model:"llama3.1"},
+ {id:"custom",name:"Custom (OpenAI-compatible)",base:"",model:""}
+];
+var NAV=[
+ {id:"hub",label:"🏠 Hub"},{id:"broadcast",label:"📣 Broadcast"},
+ {id:"api",label:"🔑 API Studio"},{id:"templates",label:"🧩 Templates"},
+ {id:"notebook",label:"📓 Notebook"},{id:"privacy",label:"🛡️ Privacy"},
+ {id:"guide",label:"📖 Guide"}
+];
+var LS_KEY="jisanPrimeHub.v1";
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
+function seedData(){return{
+ accounts:[],pinHash:"",
+ templates:[
+  {id:uid(),title:"Golpo lekha (Bangla story)",body:"Banglay ekta chhoto, mon chuye jawa golpo lekho. Shuru, majhkhane ekta twist, ar shundor shesh thakbe. Bhasha sohoj hobe."},
+  {id:uid(),title:"YouTube title + description",body:"Amar video-r topic: [TOPIC]. 5 ta click paowa Bangla title, ekta description ar 15 ta tag daw."},
+  {id:uid(),title:"Sohoj kore bujhiye daw",body:"Ei bishoy ta ekdom sohoj Banglay, udahoron diye, step by step bujhiye daw: [BISHOY]"}
+ ],
+ notes:[{id:uid(),title:"Welcome to JisAn Prime Hub ✦",body:"Developed by Jisan Khan.\n\n1) Hub theke account add korun.\n2) Open chaple official site khulbe — login shekhanei.\n3) Broadcast-e ek prompt shob AI-te pathan.\n4) Privacy theke PIN ar backup set korun.\n\nEi app kokhono password chay na."}],
+ chats:[{id:uid(),title:"Prothom chat",messages:[]}],
+ activeChatId:"",
+ api:{preset:"openrouter",base:"https://openrouter.ai/api/v1",model:"openai/gpt-4o-mini",remember:false,savedKey:""}
+};}
+var state;
+try{var raw=localStorage.getItem(LS_KEY);state=raw?JSON.parse(raw):seedData();}
+catch(e){state=seedData();}
+if(!state.accounts)state=seedData();
+if(!state.activeChatId&&state.chats.length)state.activeChatId=state.chats[0].id;
+var memoryKey=state.api&&state.api.remember?(state.api.savedKey||""):"";
+var editingAccountId="",editingTplId="",editingNoteId="",confirmCb=null;
+var bcSelected={},cmpWinner=-1,cmpData=[{t:"",b:""},{t:"",b:""},{t:"",b:""},{t:"",b:""}];
+function save(){
+ var copy=JSON.parse(JSON.stringify(state));
+ if(!copy.api.remember)copy.api.savedKey="";
+ try{localStorage.setItem(LS_KEY,JSON.stringify(copy));}catch(e){toast("Save holo na — browser storage full hote pare.","err");}
+}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function providerById(id){for(var i=0;i<PROVIDERS.length;i++)if(PROVIDERS[i].id===id)return PROVIDERS[i];return PROVIDERS[PROVIDERS.length-1];}
+function accountUrl(a){return a.provider==="custom"?(a.customUrl||""):providerById(a.provider).url;}
+function toast(msg,kind){
+ var d=document.createElement("div");d.className="toast"+(kind==="err"?" err":"");d.textContent=msg;
+ $("toasts").appendChild(d);setTimeout(function(){d.remove();},4200);
+}
+function copyText(text,okMsg){
+ function done(){toast(okMsg||"Copy hoyeche 📋");}
+ function fail(){toast("Copy holo na — text select kore nije copy korun.","err");}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fail);}
+ else{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done();}catch(e){fail();}ta.remove();}
+}
+function askConfirm(title,msg,cb){
+ $("confirmTitle").textContent=title;$("confirmMsg").textContent=msg;confirmCb=cb;
+ $("confirmModal").classList.add("open");
+}
+function closeModal(id){$(id).classList.remove("open");}
+function openModal(id){$(id).classList.add("open");}
+
+/* ---------- Navigation ---------- */
+function buildNav(){
+ var html=NAV.map(function(n){return '<button type="button" data-nav="'+n.id+'">'+n.label+"</button>";}).join("");
+ $("sideNav").innerHTML=html;$("bottomNav").innerHTML=html;
+ document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.addEventListener("click",function(){showView(b.getAttribute("data-nav"));});
+ });
+}
+function showView(id){
+ NAV.forEach(function(n){$("view-"+n.id).classList.toggle("active",n.id===id);});
+ document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.classList.toggle("active",b.getAttribute("data-nav")===id);});
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="broadcast")renderBroadcast();
+ if(id==="privacy")renderPinState();
+}
+
+/* ---------- Hub / Accounts ---------- */
+function renderStats(){
+ var items=[
+  {n:state.accounts.length,l:"Account",v:"hub"},{n:state.templates.length,l:"Template",v:"templates"},
+  {n:state.notes.length,l:"Note",v:"notebook"},{n:state.chats.length,l:"API chat",v:"api"}];
+ $("stats").innerHTML=items.map(function(i){
+  return '<button type="button" class="stat" data-goto="'+i.v+'"><b>'+i.n+"</b><span>"+i.l+"</span></button>";}).join("");
+ document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click",function(){showView(b.getAttribute("data-goto"));});});
+}
+function renderAccounts(){
+ renderStats();
+ var q=($("accSearch").value||"").toLowerCase(),f=$("accFilter").value;
+ var list=state.accounts.filter(function(a){
+  if(f!=="all"&&a.provider!==f)return false;
+  var hay=(a.name+" "+a.label+" "+providerById(a.provider).name).toLowerCase();
+  return hay.indexOf(q)>-1;});
+ $("accountGrid").innerHTML=list.map(function(a){
+  var p=providerById(a.provider),url=accountUrl(a);
+  var meta=[];
+  if(a.label)meta.push("✉️ "+esc(a.label));
+  meta.push("🔗 "+esc(url));
+  if(a.proxyNote)meta.push("🌐 Proxy note: "+esc(a.proxyNote)+" (shudhu note)");
+  if(a.tzNote)meta.push("🕐 Timezone note: "+esc(a.tzNote)+" (shudhu note)");
+  return '<article class="card"><span class="pill"><span class="dot" style="background:'+esc(a.color||"#14b8a6")+'"></span>'+esc(p.name)+'</span>'+
+   "<h3 style='margin-top:10px'>"+esc(a.name)+'</h3><div class="meta">'+meta.join("<br>")+"</div>"+
+   '<div class="actions">'+
+   '<button type="button" class="btn gold small" data-act="open" data-id="'+a.id+'">🚀 Open</button>'+
+   '<button type="button" class="btn ghost small" data-act="copy" data-id="'+a.id+'">📋 Copy link</button>'+
+   '<button type="button" class="btn ghost small" data-act="edit" data-id="'+a.id+'">✏️ Edit</button>'+
+   '<button type="button" class="btn danger small" data-act="del" data-id="'+a.id+'">🗑 Delete</button>'+
+   "</div></article>";}).join("");
+ $("accountEmpty").innerHTML=state.accounts.length===0?
+  '<div class="empty"><b>Ekhono kono account nai 🌱</b><br>Uporer <b>＋ Account Add Korun</b> button chapu n.<br>Naam din, provider select korun, Save korun — bas!<br>Login hobe official site-e, ei app password chay na.</div>':
+  (list.length===0?'<div class="empty"><b>Kichu paowa gelo na 🔍</b><br>Search ba filter bodle dekhun.</div>':"");
+ document.querySelectorAll("#accountGrid [data-act]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-id");});
+   if(!a)return;var act=b.getAttribute("data-act");
+   if(act==="open")openAccount(a);
+   else if(act==="copy")copyText(accountUrl(a),"Link copy hoyeche 📋");
+   else if(act==="edit")openAccountForm(a);
+   else if(act==="del")askConfirm("Account delete korben?",'"'+a.name+'" muche jabe. Official site-er account muche jabe na, shudhu ei app theke shorbe.',function(){
+     state.accounts=state.accounts.filter(function(x){return x.id!==a.id;});
+     delete bcSelected[a.id];save();renderAccounts();toast("Account delete hoyeche.");});
+  });});
+}
+function openAccount(a){
+ var url=accountUrl(a);
+ if(!url){toast("Ei account-er URL nai — Edit kore URL din.","err");return;}
+ var w=window.open(url,"_blank","noopener");
+ if(!w)toast("Browser tab khulte dilo na (popup blocker). Link copy kore nije khulun: "+url,"err");
+ else toast(a.name+" — official site khulche. Login shekhanei korun.");
+}
+function toggleCustomUrl(){$("fAccUrlWrap").style.display=$("fAccProvider").value==="custom"?"block":"none";}
+function openAccountForm(a){
+ editingAccountId=a?a.id:"";
+ $("accModalTitle").textContent=a?"Account Edit Korun":"Account Add Korun";
+ $("fAccName").value=a?a.name:"";$("fAccLabel").value=a?a.label:"";
+ $("fAccProvider").value=a?a.provider:"muse";
+ $("fAccColor").value=a&&a.color?a.color:"#14b8a6";
+ $("fAccUrl").value=a?a.customUrl||"":"";
+ $("fAccProxy").value=a?a.proxyNote||"":"";$("fAccTz").value=a?a.tzNote||"":"";
+ toggleCustomUrl();openModal("accountModal");$("fAccName").focus();
+}
+function saveAccount(){
+ var name=$("fAccName").value.trim();
+ if(!name){toast("Account-er naam din.","err");return;}
+ var provider=$("fAccProvider").value,customUrl=$("fAccUrl").value.trim();
+ if(provider==="custom"){
+  if(!/^https?:\/\//i.test(customUrl)){toast("Custom URL https:// diye shuru hote hobe.","err");return;}}
+ var data={name:name,label:$("fAccLabel").value.trim(),provider:provider,
+  color:$("fAccColor").value,customUrl:customUrl,
+  proxyNote:$("fAccProxy").value.trim(),tzNote:$("fAccTz").value.trim()};
+ if(editingAccountId){
+  var a=state.accounts.find(function(x){return x.id===editingAccountId;});
+  if(a)Object.assign(a,data);toast("Account update hoyeche ✅");
+ }else{data.id=uid();state.accounts.push(data);toast("Account add hoyeche ✅");}
+ save();closeModal("accountModal");renderAccounts();
+}
+
+/* ---------- Broadcast & Compare ---------- */
+function renderBroadcast(){
+ var box=$("bcAccounts");
+ if(state.accounts.length===0){
+  box.innerHTML='<div class="empty"><b>Age Hub theke account add korun 🌱</b><br>Account thakle ekhane tick deowar list asbe.</div>';
+ }else{
+  box.innerHTML=state.accounts.map(function(a){
+   return '<label class="checkrow"><input type="checkbox" data-bc="'+a.id+'"'+(bcSelected[a.id]?" checked":"")+
+    '><span><span class="dot" style="background:'+esc(a.color||"#14b8a6")+'"></span><b>'+esc(a.name)+
+    "</b> — "+esc(providerById(a.provider).name)+(a.label?" · "+esc(a.label):"")+"</span></label>";}).join("");
+  box.querySelectorAll("[data-bc]").forEach(function(c){
+   c.addEventListener("change",function(){
+    if(c.checked)bcSelected[c.getAttribute("data-bc")]=true;
+    else delete bcSelected[c.getAttribute("data-bc")];
+    renderBcOpenBtns();});});
+ }
+ renderBcOpenBtns();renderCompare();
+}
+function renderBcOpenBtns(){
+ var sel=state.accounts.filter(function(a){return bcSelected[a.id];});
+ $("bcOpenBtns").innerHTML=sel.length===0?
+  '<span class="note">Upor theke account tick dile ekhane Open button asbe.</span>':
+  sel.map(function(a){return '<button type="button" class="btn gold small" data-bcopen="'+a.id+'">🚀 Open: '+esc(a.name)+"</button>";}).join("");
+ document.querySelectorAll("[data-bcopen]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-bcopen");});
+   if(a)openAccount(a);});});
+}
+function renderCompare(){
+ var count=parseInt($("cmpCount").value,10)||2;
+ var board=$("cmpBoard");board.className="compare c"+count;
+ var html="";
+ for(var i=0;i<count;i++){
+  html+='<div class="card col'+(cmpWinner===i?" winner":"")+'">'+
+   '<label>Column '+(i+1)+' — kon AI?</label>'+
+   '<input data-cmpt="'+i+'" placeholder="Jemon: Muse / ChatGPT" value="'+esc(cmpData[i].t)+'">'+
+   '<div class="field"><label>Answer paste korun</label>'+
+   '<textarea rows="9" data-cmpb="'+i+'" placeholder="Answer ekhane paste korun…">'+esc(cmpData[i].b)+"</textarea></div>"+
+   '<button type="button" class="btn '+(cmpWinner===i?"gold":"ghost")+' small" data-cmpwin="'+i+'">'+
+   (cmpWinner===i?"🏆 Winner!":"🏆 Winner mark korun")+"</button></div>";}
+ board.innerHTML=html;
+ board.querySelectorAll("[data-cmpt]").forEach(function(el){
+  el.addEventListener("input",function(){cmpData[+el.getAttribute("data-cmpt")].t=el.value;});});
+ board.querySelectorAll("[data-cmpb]").forEach(function(el){
+  el.addEventListener("input",function(){cmpData[+el.getAttribute("data-cmpb")].b=el.value;});});
+ board.querySelectorAll("[data-cmpwin]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var i=+b.getAttribute("data-cmpwin");
+   cmpWinner=(cmpWinner===i?-1:i);renderCompare();
+   if(cmpWinner>-1)toast("🏆 Winner mark hoyeche: Column "+(i+1));});});
+}
+function saveComparison(){
+ var count=parseInt($("cmpCount").value,10)||2;
+ var prompt=$("bcPrompt").value.trim();
+ var parts=["Prompt:\n"+(prompt||"(prompt lekha chilo na)")];
+ var any=false;
+ for(var i=0;i<count;i++){
+  if(cmpData[i].b.trim())any=true;
+  parts.push("\n--- Column "+(i+1)+": "+(cmpData[i].t||"AI")+(cmpWinner===i?" 🏆 WINNER":"")+" ---\n"+cmpData[i].b);}
+ if(!any){toast("Age compare board-e answer paste korun.","err");return;}
+ state.notes.unshift({id:uid(),title:"Comparison — "+new Date().toLocaleString(),body:parts.join("\n")});
+ save();renderNotes();renderStats();toast("Notebook-e save hoyeche 📓");
+}
+</script>
+<script>
+"use strict";
+/* ---------- API Studio ---------- */
+function activeChat(){return state.chats.find(function(c){return c.id===state.activeChatId;})||state.chats[0];}
+function renderThreads(){
+ $("threadList").innerHTML=state.chats.length===0?'<p class="note">Kono chat nai. Notun Chat chapu n.</p>':
+  state.chats.map(function(c){
+   return '<button type="button" class="thread'+(c.id===state.activeChatId?" active":"")+'" data-thread="'+c.id+'">💬 '+esc(c.title||"Chat")+"</button>";}).join("");
+ document.querySelectorAll("[data-thread]").forEach(function(b){
+  b.addEventListener("click",function(){state.activeChatId=b.getAttribute("data-thread");save();renderApi();});});
+}
+function renderApi(){
+ renderThreads();
+ var c=activeChat();
+ $("threadTitle").value=c?c.title:"";
+ if(!c||c.messages.length===0){
+  $("apiMsgs").innerHTML='<div class="empty"><b>Notun chat ready 💬</b><br>Upor-e provider ar API key set korun, niche message likhe Send chapu n.</div>';return;}
+ $("apiMsgs").innerHTML=c.messages.map(function(m){
+  return '<div class="msg '+m.role+'"><div class="who">'+(m.role==="user"?"Apni":"AI")+"</div>"+esc(m.content)+"</div>";}).join("");
+ $("apiMsgs").scrollTop=$("apiMsgs").scrollHeight;
+}
+function syncApiSettingsFromUI(){
+ state.api.preset=$("apiPreset").value;
+ state.api.base=$("apiBase").value.trim();
+ state.api.model=$("apiModel").value.trim();
+ state.api.remember=$("apiRemember").checked;
+ memoryKey=$("apiKey").value.trim();
+ state.api.savedKey=state.api.remember?memoryKey:"";
+ save();
+}
+async function sendApi(){
+ syncApiSettingsFromUI();
+ var text=$("apiInput").value.trim();
+ if(!text){toast("Age message likhun.","err");return;}
+ if(!state.api.base){toast("Base URL din — provider preset select korun.","err");return;}
+ if(!state.api.model){toast("Model naam din.","err");return;}
+ var isLocal=/localhost|127\.0\.0\.1/.test(state.api.base);
+ if(!memoryKey&&!isLocal){toast("API key din. Key provider-er website theke banate hobe.","err");return;}
+ var c=activeChat();
+ if(!c){c={id:uid(),title:"Notun chat",messages:[]};state.chats.unshift(c);state.activeChatId=c.id;}
+ c.messages.push({role:"user",content:text});
+ if(c.messages.length===1)c.title=text.slice(0,42);
+ $("apiInput").value="";save();renderApi();renderStats();
+ var btn=$("apiSendBtn");btn.disabled=true;btn.textContent="⏳ Pathano hocche…";
+ $("apiStatus").textContent="AI vabche… ektu opekkha korun.";
+ try{
+  var url=state.api.base.replace(/\/+$/,"")+"/chat/completions";
+  var headers={"Content-Type":"application/json"};
+  if(memoryKey)headers["Authorization"]="Bearer "+memoryKey;
+  var res=await fetch(url,{method:"POST",headers:headers,body:JSON.stringify({
+   model:state.api.model,
+   messages:c.messages.map(function(m){return{role:m.role,content:m.content};})})});
+  var data=null;try{data=await res.json();}catch(e){}
+  if(!res.ok){
+   var em=(data&&data.error&&(data.error.message||data.error))||("HTTP "+res.status);
+   throw new Error(typeof em==="string"?em:JSON.stringify(em));}
+  var reply=data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+  if(!reply)throw new Error("Provider khali answer dilo. Model naam thik ache kina dekhun.");
+  c.messages.push({role:"assistant",content:reply});
+  $("apiStatus").textContent="✅ Answer esheche.";
+ }catch(err){
+  c.messages.push({role:"assistant",content:"❌ Error: "+err.message+
+   "\n\nCheck korun: 1) API key thik ache? 2) Model naam thik? 3) Internet ache? 4) Provider-e balance/credit ache?"});
+  $("apiStatus").textContent="❌ Error hoyeche — chat-e details ache.";
+ }
+ btn.disabled=false;btn.textContent="🚀 Send / Pathan";
+ save();renderApi();
+}
+
+/* ---------- Templates ---------- */
+function renderTemplates(){
+ var q=($("tplSearch").value||"").toLowerCase();
+ var list=state.templates.filter(function(t){return(t.title+" "+t.body).toLowerCase().indexOf(q)>-1;});
+ $("tplGrid").innerHTML=list.map(function(t){
+  return '<article class="card"><h3>🧩 '+esc(t.title)+'</h3><div class="meta">'+esc(t.body.slice(0,260))+(t.body.length>260?"…":"")+'</div>'+
+  '<div class="actions">'+
+  '<button type="button" class="btn gold small" data-tact="use" data-id="'+t.id+'">📣 Broadcast-e use</button>'+
+  '<button type="button" class="btn ghost small" data-tact="copy" data-id="'+t.id+'">📋 Copy</button>'+
+  '<button type="button" class="btn ghost small" data-tact="edit" data-id="'+t.id+'">✏️ Edit</button>'+
+  '<button type="button" class="btn danger small" data-tact="del" data-id="'+t.id+'">🗑 Delete</button></div></article>';}).join("");
+ $("tplEmpty").innerHTML=list.length===0?'<div class="empty"><b>Template nai 🧩</b><br>＋ Template Add Korun chapu n.</div>':"";
+ document.querySelectorAll("[data-tact]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var t=state.templates.find(function(x){return x.id===b.getAttribute("data-id");});if(!t)return;
+   var act=b.getAttribute("data-tact");
+   if(act==="copy")copyText(t.body,"Template copy hoyeche 📋");
+   else if(act==="use"){$("bcPrompt").value=t.body;showView("broadcast");toast("Prompt Broadcast-e bosano hoyeche 📣");}
+   else if(act==="edit"){editingTplId=t.id;$("tplModalTitle").textContent="Template Edit Korun";
+    $("fTplTitle").value=t.title;$("fTplBody").value=t.body;openModal("tplModal");}
+   else if(act==="del")askConfirm("Template delete korben?",'"'+t.title+'" muche jabe.',function(){
+    state.templates=state.templates.filter(function(x){return x.id!==t.id;});
+    save();renderTemplates();renderStats();toast("Template delete hoyeche.");});
+  });});
+}
+
+/* ---------- Notebook ---------- */
+function renderNotes(){
+ var q=($("noteSearch").value||"").toLowerCase();
+ var list=state.notes.filter(function(n){return(n.title+" "+n.body).toLowerCase().indexOf(q)>-1;});
+ $("noteGrid").innerHTML=list.map(function(n){
+  return '<article class="card"><h3>📓 '+esc(n.title)+'</h3><div class="meta">'+esc(n.body.slice(0,300))+(n.body.length>300?"…":"")+'</div>'+
+  '<div class="actions">'+
+  '<button type="button" class="btn ghost small" data-nact="copy" data-id="'+n.id+'">📋 Copy</button>'+
+  '<button type="button" class="btn ghost small" data-nact="edit" data-id="'+n.id+'">✏️ Edit</button>'+
+  '<button type="button" class="btn danger small" data-nact="del" data-id="'+n.id+'">🗑 Delete</button></div></article>';}).join("");
+ $("noteEmpty").innerHTML=list.length===0?'<div class="empty"><b>Note nai 📓</b><br>＋ Note Add Korun chapu n.</div>':"";
+ document.querySelectorAll("[data-nact]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var n=state.notes.find(function(x){return x.id===b.getAttribute("data-id");});if(!n)return;
+   var act=b.getAttribute("data-nact");
+   if(act==="copy")copyText(n.title+"\n\n"+n.body,"Note copy hoyeche 📋");
+   else if(act==="edit"){editingNoteId=n.id;$("noteModalTitle").textContent="Note Edit Korun";
+    $("fNoteTitle").value=n.title;$("fNoteBody").value=n.body;openModal("noteModal");}
+   else if(act==="del")askConfirm("Note delete korben?",'"'+n.title+'" muche jabe.',function(){
+    state.notes=state.notes.filter(function(x){return x.id!==n.id;});
+    save();renderNotes();renderStats();toast("Note delete hoyeche.");});
+  });});
+}
+
+/* ---------- PIN ---------- */
+function sha256Fallback(ascii){
+ /* Pure-JS SHA-256, shudhu crypto.subtle na thakle (purano webview) */
+ function rr(v,a){return (v>>>a)|(v<<(32-a));}
+ var maxWord=Math.pow(2,32),result="",words=[],asciiBitLength=ascii.length*8;
+ var hash=sha256Fallback.h=sha256Fallback.h||[],k=sha256Fallback.k=sha256Fallback.k||[];
+ var primeCounter=k.length,isComposite={};
+ for(var candidate=2;primeCounter<64;candidate++){
+  if(!isComposite[candidate]){
+   for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;
+   hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+   k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;}}
+ ascii+="\x80";
+ while(ascii.length%64-56)ascii+="\x00";
+ for(var i=0;i<ascii.length;i++){
+  var j=ascii.charCodeAt(i);if(j>>8)return sha256Fallback(unescape(encodeURIComponent(ascii)));
+  words[i>>2]|=j<<((3-i)%4)*8;}
+ words[words.length]=(asciiBitLength/maxWord)|0;
+ words[words.length]=asciiBitLength;
+ for(var j=0;j<words.length;){
+  var w=words.slice(j,j+=16),oldHash=hash;hash=hash.slice(0,8);
+  for(var i=0;i<64;i++){
+   var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+   var temp1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))
+    +k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]
+    +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+   var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+   hash=[(temp1+temp2)|0].concat(hash);hash[4]=(hash[4]+temp1)|0;}
+  for(var i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;}
+ for(var i=0;i<8;i++){
+  for(var j=3;j+1;j--){
+   var b=(hash[i]>>(j*8))&255;
+   result+=((b<16)?"0":"")+b.toString(16);}}
+ return result;
+}
+async function hashPin(pin){
+ var text="jisan-prime-hub:"+pin;
+ if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+ }
+ return sha256Fallback(text);
+}
+function renderPinState(){
+ $("pinState").textContent=state.pinHash?
+  "✅ PIN set kora ache. App khulle PIN chaibe. Change korte ekhonkar PIN + notun PIN din.":
+  "PIN set kora nai. Notun PIN diye Set chapu n — tahole app lock thakbe.";
+}
+async function verifyCurrentPin(){
+ if(!state.pinHash)return true;
+ var cur=$("pinCurrent").value.trim();
+ if(!cur){toast("Ekhonkar PIN din.","err");return false;}
+ if(await hashPin(cur)!==state.pinHash){toast("Ekhonkar PIN vul.","err");return false;}
+ return true;
+}
+function lockNow(){
+ if(!state.pinHash){toast("Age PIN set korun, tarpor lock hobe.","err");return;}
+ $("lockPin").value="";$("lockMsg").textContent="";
+ $("lockScreen").classList.add("open");$("lockPin").focus();
+}
+async function unlock(){
+ var pin=$("lockPin").value.trim();
+ if(await hashPin(pin)===state.pinHash){
+  $("lockScreen").classList.remove("open");toast("Unlock hoyeche 🔓 Welcome back!");
+ }else{$("lockMsg").textContent="❌ PIN vul. Abar try korun.";}
+}
+
+/* ---------- Backup / Reset ---------- */
+function exportBackup(){
+ var data={app:"JisAn Prime Hub",version:"1.0.0",developer:"Jisan Khan",
+  exportedAt:new Date().toISOString(),
+  accounts:state.accounts,templates:state.templates,notes:state.notes,chats:state.chats};
+ var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="jisan-prime-hub-backup.json";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ toast("Backup download hoyeche 💾 (API key backup-e nai)");
+}
+function importBackup(file){
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var d=JSON.parse(reader.result);
+   if(!d||!Array.isArray(d.accounts))throw new Error("bad");
+   askConfirm("Backup import korben?","Ekhonkar account/template/note/chat backup-er data diye bodle jabe.",function(){
+    state.accounts=d.accounts||[];
+    state.templates=Array.isArray(d.templates)?d.templates:[];
+    state.notes=Array.isArray(d.notes)?d.notes:[];
+    state.chats=Array.isArray(d.chats)&&d.chats.length?d.chats:[{id:uid(),title:"Prothom chat",messages:[]}];
+    state.activeChatId=state.chats[0].id;
+    save();renderAll();toast("Backup import hoyeche ✅");});
+  }catch(e){toast("File ta thik backup file na.","err");}
+ };
+ reader.readAsText(file);
+}
+function renderAll(){renderAccounts();renderTemplates();renderNotes();renderApi();renderBroadcast();renderPinState();}
+
+/* ---------- Init ---------- */
+function init(){
+ buildNav();
+ $("accFilter").innerHTML='<option value="all">Shob provider</option>'+
+  PROVIDERS.map(function(p){return '<option value="'+p.id+'">'+p.name+"</option>";}).join("");
+ $("fAccProvider").innerHTML=PROVIDERS.map(function(p){
+  return '<option value="'+p.id+'">'+p.name+(p.url?" — "+p.url:"")+"</option>";}).join("");
+ $("apiPreset").innerHTML=API_PRESETS.map(function(p){
+  return '<option value="'+p.id+'">'+p.name+"</option>";}).join("");
+ $("apiPreset").value=state.api.preset||"openrouter";
+ $("apiBase").value=state.api.base||"";$("apiModel").value=state.api.model||"";
+ $("apiRemember").checked=!!state.api.remember;
+ $("apiKey").value=memoryKey;
+
+ $("accSearch").addEventListener("input",renderAccounts);
+ $("accFilter").addEventListener("change",renderAccounts);
+ $("addAccountBtn").addEventListener("click",function(){openAccountForm(null);});
+ $("fAccProvider").addEventListener("change",toggleCustomUrl);
+ $("accSaveBtn").addEventListener("click",saveAccount);
+
+ $("bcCopyBtn").addEventListener("click",function(){
+  var t=$("bcPrompt").value.trim();
+  if(!t){toast("Age prompt likhun.","err");return;}
+  copyText(t,"Prompt copy hoyeche — ekhon Open chapu n 📋");});
+ $("bcSelectAllBtn").addEventListener("click",function(){
+  state.accounts.forEach(function(a){bcSelected[a.id]=true;});renderBroadcast();});
+ $("bcClearSelBtn").addEventListener("click",function(){bcSelected={};renderBroadcast();});
+ $("cmpCount").addEventListener("change",renderCompare);
+ $("cmpSaveBtn").addEventListener("click",saveComparison);
+ $("cmpClearBtn").addEventListener("click",function(){
+  cmpData=[{t:"",b:""},{t:"",b:""},{t:"",b:""},{t:"",b:""}];cmpWinner=-1;
+  renderCompare();toast("Board porishkar hoyeche.");});
+
+ $("apiPreset").addEventListener("change",function(){
+  var p=API_PRESETS.find(function(x){return x.id===$("apiPreset").value;});
+  if(p&&p.id!=="custom"){$("apiBase").value=p.base;$("apiModel").value=p.model;}
+  syncApiSettingsFromUI();});
+ ["apiBase","apiModel","apiKey"].forEach(function(id){
+  $(id).addEventListener("change",syncApiSettingsFromUI);});
+ $("apiRemember").addEventListener("change",function(){
+  syncApiSettingsFromUI();
+  toast($("apiRemember").checked?"Key ei device-e save thakbe.":"Key ar save thakbe na — session sheshe chole jabe.");});
+ $("apiKeyToggle").addEventListener("click",function(){
+  var el=$("apiKey"),masked=el.classList.toggle("masked");
+  $("apiKeyToggle").textContent=masked?"👁 Show":"🙈 Hide";});
+ $("newThreadBtn").addEventListener("click",function(){
+  var c={id:uid(),title:"Notun chat",messages:[]};
+  state.chats.unshift(c);state.activeChatId=c.id;save();renderApi();renderStats();
+  $("apiInput").focus();});
+ $("renameThreadBtn").addEventListener("click",function(){
+  var c=activeChat();if(!c)return;
+  var t=$("threadTitle").value.trim();if(!t){toast("Chat-er naam likhun.","err");return;}
+  c.title=t;save();renderApi();toast("Chat rename hoyeche ✏️");});
+ $("deleteThreadBtn").addEventListener("click",function(){
+  var c=activeChat();if(!c)return;
+  askConfirm("Chat delete korben?",'"'+c.title+'" chat muche jabe.',function(){
+   state.chats=state.chats.filter(function(x){return x.id!==c.id;});
+   if(state.chats.length===0)state.chats.push({id:uid(),title:"Notun chat",messages:[]});
+   state.activeChatId=state.chats[0].id;save();renderApi();renderStats();
+   toast("Chat delete hoyeche.");});});
+ $("apiSendBtn").addEventListener("click",sendApi);
+ $("apiInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))sendApi();});
+
+ $("tplSearch").addEventListener("input",renderTemplates);
+ $("addTplBtn").addEventListener("click",function(){
+  editingTplId="";$("tplModalTitle").textContent="Template Add Korun";
+  $("fTplTitle").value="";$("fTplBody").value="";openModal("tplModal");});
+ $("tplSaveBtn").addEventListener("click",function(){
+  var title=$("fTplTitle").value.trim(),body=$("fTplBody").value.trim();
+  if(!title||!body){toast("Template naam ar prompt — dutoi din.","err");return;}
+  if(editingTplId){var t=state.templates.find(function(x){return x.id===editingTplId;});
+   if(t){t.title=title;t.body=body;}}
+  else state.templates.unshift({id:uid(),title:title,body:body});
+  save();closeModal("tplModal");renderTemplates();renderStats();toast("Template save hoyeche ✅");});
+
+ $("noteSearch").addEventListener("input",renderNotes);
+ $("addNoteBtn").addEventListener("click",function(){
+  editingNoteId="";$("noteModalTitle").textContent="Note Add Korun";
+  $("fNoteTitle").value="";$("fNoteBody").value="";openModal("noteModal");});
+ $("noteSaveBtn").addEventListener("click",function(){
+  var title=$("fNoteTitle").value.trim(),body=$("fNoteBody").value.trim();
+  if(!title||!body){toast("Note-er title ar note — dutoi din.","err");return;}
+  if(editingNoteId){var n=state.notes.find(function(x){return x.id===editingNoteId;});
+   if(n){n.title=title;n.body=body;}}
+  else state.notes.unshift({id:uid(),title:title,body:body});
+  save();closeModal("noteModal");renderNotes();renderStats();toast("Note save hoyeche ✅");});
+
+ $("pinSetBtn").addEventListener("click",async function(){
+  var np=$("pinNew").value.trim();
+  if(np.length<4){toast("PIN kompokkhe 4 digit hote hobe.","err");return;}
+  if(!await verifyCurrentPin())return;
+  state.pinHash=await hashPin(np);save();
+  $("pinCurrent").value="";$("pinNew").value="";renderPinState();
+  toast("PIN set hoyeche 🔒");});
+ $("pinRemoveBtn").addEventListener("click",async function(){
+  if(!state.pinHash){toast("PIN set-e kora nai.");return;}
+  if(!await verifyCurrentPin())return;
+  state.pinHash="";save();$("pinCurrent").value="";$("pinNew").value="";
+  renderPinState();toast("PIN shoriye deowa hoyeche 🔓");});
+ $("lockNowBtn").addEventListener("click",lockNow);
+ $("unlockBtn").addEventListener("click",unlock);
+ $("lockPin").addEventListener("keydown",function(e){if(e.key==="Enter")unlock();});
+
+ $("exportBtn").addEventListener("click",exportBackup);
+ $("importBtn").addEventListener("click",function(){$("importFile").click();});
+ $("importFile").addEventListener("change",function(e){
+  if(e.target.files&&e.target.files[0])importBackup(e.target.files[0]);
+  e.target.value="";});
+ $("resetBtn").addEventListener("click",function(){
+  askConfirm("Shob data muche felben?","Account, template, note, chat, PIN — shob muche jabe. Ferot asbe na. Age backup niyechen to?",function(){
+   state=seedData();state.templates=[];state.notes=[];
+   state.chats=[{id:uid(),title:"Prothom chat",messages:[]}];
+   state.activeChatId=state.chats[0].id;memoryKey="";bcSelected={};
+   $("apiKey").value="";$("apiRemember").checked=false;
+   save();renderAll();toast("Shob data reset hoyeche.");});});
+
+ document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click",function(){closeModal(b.getAttribute("data-close"));});});
+ document.querySelectorAll(".modalbg").forEach(function(m){
+  m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("open");});});
+ $("confirmYesBtn").addEventListener("click",function(){
+  closeModal("confirmModal");if(confirmCb)confirmCb();confirmCb=null;});
+ $("confirmNoBtn").addEventListener("click",function(){
+  closeModal("confirmModal");confirmCb=null;});
+
+ renderAll();showView("hub");
+ if(state.pinHash)lockNow();
+ /* PWA: shudhu http(s) website-e service worker; file:// / app-e na */
+ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+ }
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
