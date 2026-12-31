@@ -2,10 +2,10 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>JisAn Prime Hub — Developed by Jisan Khan</title>
 <meta name="description" content="JisAn Prime Hub by Jisan Khan. One app. Every AI account. Zero tab chaos.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#050914">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -111,8 +111,14 @@ ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:va
 .wsbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:10px 12px}
 .wsbar .iconbtn{width:42px;height:42px;border-radius:12px;background:#081722;border:1px solid var(--line);color:var(--text);font-size:17px;font-weight:900}
 .wsbar .iconbtn:disabled{opacity:.35;cursor:not-allowed}
-.wsaddr{flex:1;min-width:170px;background:#081722;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wsaddr b{color:var(--text)}
+.wsaddr{flex:1;min-width:170px;display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#0a1b33,#171233);border:1.5px solid #3b5bdb;border-radius:999px;padding:4px 6px 4px 14px}
+.wsaddr input{flex:1;min-width:60px;background:transparent;border:none;outline:none;color:var(--text);font-size:13.5px;padding:7px 2px;white-space:nowrap;overflow-x:auto}
+.wsaddr .lock{font-size:12px;flex:0 0 auto}
+.wsaddr .copybtn{background:#12233d;border:1px solid var(--line);color:var(--text);border-radius:999px;width:32px;height:32px;flex:0 0 auto;cursor:pointer}
+.wsprogress{display:none;height:3px;background:transparent;overflow:hidden}
+.wsprogress.on{display:block}
+.wsprogress i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#3b82f6,#7c5cff,#d946ef);border-radius:99px;animation:wsload 1.1s ease-in-out infinite}
+@keyframes wsload{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 .spinner{display:none;width:19px;height:19px;border:3px solid var(--line);border-top-color:var(--teal2);border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}
 .spinner.on{display:block}@keyframes spin{to{transform:rotate(360deg)}}
 #wsStage{position:relative;height:calc(100vh - 215px);min-height:430px;background:#0a1826;border:1px solid var(--line);border-top:none;border-radius:0 0 16px 16px;overflow:auto}
@@ -323,7 +329,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
  /* workspace bar */
  .wsbar{gap:6px;padding:8px}
  .wsbar .iconbtn{width:36px;height:36px;font-size:15px;border-radius:10px}
- .wsaddr{min-width:100px;padding:8px 12px;font-size:12px}
+ .wsaddr{min-width:100px;padding:3px 4px 3px 10px} .wsaddr input{font-size:12.5px;padding:6px 2px}
  #wsStage{min-height:340px}
  .wsfallback{margin:20px auto;padding:18px}
  /* bottom nav */
@@ -461,6 +467,92 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
  #bcConnectedOnlyWrap,#view-broadcast .checkrow{font-size:12px}
  textarea#bcPrompt{min-height:84px}
 }
+
+/* ===== Smart Singapore Auto VPN (v1.1.0) ===== */
+#confirmModal{z-index:80}
+.svpn-wrap{font-size:13px;line-height:1.5;max-width:100%;overflow-x:hidden}
+.svpn-hero{border:1px solid #2b4a7d;border-radius:18px;padding:16px 12px;text-align:center;background:radial-gradient(420px 220px at 50% -40px,rgba(109,77,255,.45),transparent 65%),linear-gradient(150deg,rgba(47,123,255,.34),rgba(109,77,255,.20) 55%,#0a1526);margin:0 0 10px}
+.svpn-hero h4{margin:0 0 2px;font-size:16px}
+.svpn-hero .svpn-sub{color:#c7d9f5;font-size:12px;margin:0 0 12px}
+.svpn-power{position:relative;width:88px;height:88px;border-radius:50%;border:2px solid #7db4ff;background:linear-gradient(150deg,#12325e,#0b1a30);color:#9db4d0;font-size:38px;line-height:1;cursor:pointer;transition:transform .15s}
+.svpn-power:active{transform:scale(.96)}
+.svpn-power.on{color:#fff;background:linear-gradient(150deg,#2f7bff,#6d4dff);border-color:#c4b5fd;box-shadow:0 0 26px rgba(109,77,255,.65)}
+.svpn-power.busy{color:#fff;background:linear-gradient(150deg,#1d5fe0,#4c2fd6);border-color:#7db4ff}
+.svpn-power.busy::after,.svpn-power.on::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(125,180,255,.55);animation:svpnPulse 1.6s ease-out infinite;pointer-events:none}
+@keyframes svpnPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.svpn-power:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.svpn-power:disabled::after{display:none}
+.svpn-state{font-size:15px;font-weight:850;margin:12px 0 2px;overflow-wrap:anywhere}
+.svpn-state.ok{color:#4ade80}.svpn-state.bad{color:#fda4af}.svpn-state.wait{color:#ffd97a}
+.svpn-meta{color:#c7d9f5;font-size:12px;overflow-wrap:anywhere}
+.svpn-meta b{color:#fff}
+.svpn-unavail{margin:10px 0 0;padding:10px;border-radius:12px;border:1px solid #f5b83d;background:rgba(245,184,61,.12);color:#ffd97a;font-weight:850;font-size:14px}
+.svpn-card{border:1px solid var(--line);border-radius:15px;padding:11px 12px;margin:8px 0;background:#0b1a30;max-width:100%}
+body[data-theme="light"] .svpn-card{background:#fff}
+.svpn-card h4{margin:0 0 3px;font-size:14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.svpn-card p{margin:3px 0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.svpn-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:850;border:1px solid #2f7bff;color:#7db4ff;background:rgba(47,123,255,.14)}
+.svpn-tag.gold{border-color:#f5b83d;color:#ffd97a;background:rgba(245,184,61,.12)}
+.svpn-tag.grey{border-color:var(--line);color:var(--muted);background:transparent}
+.svpn-row{display:flex;gap:9px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);min-width:0}
+.svpn-row:last-child{border-bottom:none}
+.svpn-row .svpn-grow{flex:1;min-width:0}
+.svpn-row b{display:block;font-size:13px;overflow-wrap:anywhere}
+.svpn-row small{display:block;color:var(--muted);font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+.svpn-switch{position:relative;flex:0 0 auto;width:46px;height:26px;appearance:none;-webkit-appearance:none;background:#1d3355;border:1px solid var(--line);border-radius:999px;cursor:pointer;outline:none;margin:0;padding:0;min-height:26px}
+.svpn-switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#9db4d0;transition:left .15s,background .15s}
+.svpn-switch:checked{background:linear-gradient(90deg,#2f7bff,#6d4dff);border-color:#7db4ff}
+.svpn-switch:checked::after{left:22px;background:#fff}
+.svpn-switch:disabled{opacity:.4;cursor:not-allowed}
+.svpn-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.svpn-actions .btn{flex:1 1 auto;min-width:0}
+.svpn-prof{display:flex;gap:8px;align-items:center;background:#071222;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;min-width:0}
+body[data-theme="light"] .svpn-prof{background:#f4f8ff}
+.svpn-prof .svpn-grow{flex:1;min-width:0}
+.svpn-prof b{display:block;font-size:12.5px;overflow-wrap:anywhere}
+.svpn-prof small{display:block;color:var(--muted);font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.svpn-prof .btn.small{flex:0 0 auto;padding:5px 9px;font-size:11.5px;min-height:30px}
+.svpn-warn{border-left:4px solid #f5b83d;background:rgba(245,184,61,.10);padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.6;margin:8px 0;overflow-wrap:anywhere}
+.svpn-guide{margin:8px 0;padding:10px 12px}
+.svpn-guide summary{font-size:13px}
+.svpn-guide ol{margin:8px 0 2px;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.65}
+.svpn-guide ol b{color:var(--text)}
+.svpn-sect{margin:16px 0 4px;font-size:14.5px}
+.svpn-file{margin-top:6px;font-size:12px}
+@media(max-width:380px){.svpn-power{width:78px;height:78px;font-size:33px}.svpn-prof{flex-wrap:wrap}}
+
+/* ===== Safe area / status-bar insets (Android 15 edge-to-edge fix) =====
+   Android app: Capacitor adjustMarginsForEdgeToEdge="force" keeps the
+   WebView inside the system bars, so env() reports 0 there and nothing
+   is applied twice. iOS/PWA/browser: viewport-fit=cover + env() gives
+   the real insets. --safe-area-inset-* vars (injected by newer
+   Capacitor SystemBars) win when present. No hardcoded bar heights. */
+:root{
+ --sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));
+ --sar:var(--safe-area-inset-right,env(safe-area-inset-right,0px));
+ --sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
+ --sal:var(--safe-area-inset-left,env(safe-area-inset-left,0px));
+}
+.layout{padding-top:var(--sat);padding-left:var(--sal);padding-right:var(--sar)}
+.sidebar{top:var(--sat);height:calc(100vh - var(--sat));height:calc(100dvh - var(--sat))}
+.topbar{top:var(--sat)}
+.modalbg{padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal))}
+.modal{max-height:calc(100vh - var(--sat) - var(--sab) - 32px);max-height:calc(100dvh - var(--sat) - var(--sab) - 32px)}
+.sheet{padding:var(--sat) var(--sar) 0 var(--sal)!important}
+.sheet .modal{max-height:calc(100vh - var(--sat));max-height:calc(100dvh - var(--sat));padding-bottom:calc(16px + var(--sab))}
+@media(min-width:901px){.sheet{padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal))!important}}
+#lockScreen{padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal))}
+#toasts{bottom:calc(92px + var(--sab))}
+@media(max-width:900px){
+ .bottomnav{padding-bottom:calc(8px + var(--sab));padding-left:calc(8px + var(--sal));padding-right:calc(8px + var(--sar))}
+ #toasts{bottom:calc(86px + var(--sab))}
+}
+@media(max-width:640px){
+ /* floating pill nav: inset in the bottom offset, design unchanged */
+ .bottomnav{bottom:calc(8px + var(--sab));left:calc(10px + var(--sal));right:calc(10px + var(--sar));padding:5px}
+ .main{padding-bottom:calc(84px + var(--sab))}
+ #toasts{bottom:calc(78px + var(--sab))}
+}
 </style>
 </head>
 <body>
@@ -522,11 +614,12 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
    <button class="iconbtn" id="wsReloadBtn" type="button" title="Reload / Abar load" aria-label="Reload">↻</button>
    <button class="iconbtn" id="wsHomeBtn" type="button" title="Home / Provider-er prothom page" aria-label="Home">⌂</button>
    <div class="spinner" id="wsSpinner" aria-hidden="true"></div>
-   <div class="wsaddr" id="wsAddr"><b>Workspace</b></div>
+   <div class="wsaddr"><span class="lock" id="wsLock">🔒</span><input id="wsAddr" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="URL likhun, Enter chapu n…" aria-label="Address bar / URL"><button class="copybtn" id="wsCopyBtn" type="button" title="URL copy" aria-label="Copy URL">📋</button></div>
    <button class="btn ghost small" id="wsBrowserBtn" type="button">🌐 Browser-e khulun</button>
    <button class="btn ghost small" id="wsEditBtn" type="button">✏️ Edit</button>
    <button class="btn danger small" id="wsLogoutBtn" type="button">🚪 Logout / Session clear</button>
   </div>
+  <div class="wsprogress" id="wsProgress" aria-hidden="true"><i></i></div>
   <div id="wsStage"><div class="wsfallback" id="wsFallback"></div></div>
  </section>
 
@@ -699,7 +792,7 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
   <details><summary>API key / WebDAV password ki nirapod?</summary><p>API key shudhu select kora provider-er kache jay; Remember tick na dile save hoy na. WebDAV password kokhonoi save hoy na, shudhu ekhonkar upload/download-e use hoy. Dutoi backup file-e jay na.</p></details>
   <details><summary>PIN vule gele ki hobe?</summary><p>PIN hash hoye thake, ferot paowa jay na. Browser/app data clear korle reset hobe — tai backup rekhe din.</p></details>
   <div class="panel" style="margin-top:20px"><h3>ℹ️ About / Porichiti</h3>
-   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.3<br>
+   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.1.0<br>
    One app. Every AI account. Zero tab chaos.<br>Ek app-e shob AI account — tab-er jhamela shesh!<br><br>
    <b style="color:var(--text)">Developed by Jisan Khan</b><br>
    Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a> — https://www.facebook.com/emonkhanjisan6<br>
@@ -708,12 +801,12 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
    <b style="color:var(--text)">Official links (public):</b><br>
    Website: <a href="https://emonkhanjisan6-web.github.io/jisan-prime-hub/" target="_blank" rel="noopener">https://emonkhanjisan6-web.github.io/jisan-prime-hub/</a><br>
    Repo: <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub</a><br>
-   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.3" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.3</a></p>
+   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.1.0" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.1.0</a></p>
    <div class="warn"><b>Disclaimer:</b> JisAn Prime Hub ekta independent app. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Account khulle official site khulbe, login shekhanei korben. Ei app kokhono apnar password chay na ba store kore na.</div></div>
  </section>
 
  <footer class="appfoot">
-  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.3 — Developed by <b style="color:var(--gold2)">Jisan Khan</b> · @emonkhanjisan6<br>
+  <b style="color:var(--text)">JisAn Prime Hub</b> v1.1.0 — Developed by <b style="color:var(--gold2)">Jisan Khan</b> · @emonkhanjisan6<br>
   Independent app. Login official page-ei hobe — app password chay na.
  </footer>
 </main>
@@ -776,7 +869,7 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
 <div id="toasts" aria-live="polite"></div>
 <script>
 "use strict";
-/* JisAn Prime Hub v1.0.3 — Developed by Jisan Khan. Original code, written from scratch. */
+/* JisAn Prime Hub v1.1.0 — Developed by Jisan Khan. Original code, written from scratch. */
 var PROVIDERS=[
  {id:"muse",name:"Muse",url:"https://muse.ai",color:"#7c3aed",initial:"M"},
  {id:"chatgpt",name:"ChatGPT",url:"https://chatgpt.com",color:"#059669",initial:"C"},
@@ -804,9 +897,9 @@ var NAV=[
  {id:"guide",label:"📖 Guide"}
 ];
 var LS_KEY="jisanPrimeHub.v1";
-const APP_VERSION="1.0.3";
+const APP_VERSION="1.1.0";
 /* BUILD_TIME: prottek re-publish-e ei time bump korte hobe (README dekho), na hole same-tag update dhora porbe na. */
-const BUILD_TIME="2026-12-31T13:53:00Z";
+const BUILD_TIME="2026-12-31T15:17:45Z";
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 function seedData(){return{
  accounts:[],pinHash:"",
@@ -967,6 +1060,16 @@ function renderAccounts(){
      save();renderAccounts();toast("Account delete hoyeche.");});
   });});
 }
+function normalizeWsUrl(raw){
+ var t=String(raw||"").trim();if(!t)return "";
+ if(/^[a-z][a-z0-9+.-]*:\/\//i.test(t))return t;
+ if(t.indexOf(" ")>=0||t.indexOf(".")<0)return "https://www.google.com/search?q="+encodeURIComponent(t);
+ return "https://"+t;
+}
+function setWsAddr(url){
+ var inp=$("wsAddr");if(!inp||document.activeElement===inp)return;
+ inp.value=url||"";$("wsLock").textContent=/^https:/i.test(url||"")?"🔒":"⚠️";
+}
 function currentWsAccount(){
  return state.accounts.find(function(x){return x.id===currentWsId;})||null;
 }
@@ -982,7 +1085,7 @@ function openAccount(a){
  if(!url){toast("Ei account-er URL nai — Edit kore URL din.","err");return;}
  currentWsId=a.id;
  var p=providerById(a.provider);
- $("wsAddr").innerHTML="<b>"+esc(a.name)+"</b> · "+esc(p.name)+" · "+esc(url);
+ setWsAddr(url);
  $("wsBackBtn").disabled=true;$("wsFwdBtn").disabled=true;
  showView("workspace");
  if(IS_ELECTRON){
@@ -1338,7 +1441,7 @@ function stripProxyCreds(proxy){
  return String(proxy||"").replace(/^(\w+:\/\/)[^/@\s]+@/,"$1");
 }
 function exportData(){
- return {app:"JisAn Prime Hub",version:"1.0.3",developer:"Jisan Khan",
+ return {app:"JisAn Prime Hub",version:"1.1.0",developer:"Jisan Khan",
   exportedAt:new Date().toISOString(),
   accounts:state.accounts.map(function(a){
    var c=Object.assign({},a);
@@ -1585,12 +1688,24 @@ function init(){
   if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,"forward");});
  $("wsReloadBtn").addEventListener("click",function(){
   var a=currentWsAccount();if(!a)return;
-  if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,"reload");
+  if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,
+   $("wsProgress").classList.contains("on")?"stop":"reload");
   else openAccount(a);});
  $("wsHomeBtn").addEventListener("click",function(){
   var a=currentWsAccount();if(!a)return;
   if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,"home",accountUrl(a));
   else openAccount(a);});
+ $("wsAddr").addEventListener("focus",function(){this.select();});
+ $("wsAddr").addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;e.preventDefault();
+  var target=normalizeWsUrl(this.value);if(!target)return;
+  this.value=target;this.blur();
+  var a=currentWsAccount();
+  if(IS_ELECTRON&&a){$("wsProgress").classList.add("on");
+   window.jisanPrime.nav(currentWsId,"goto",target);}
+  else openExternal(target,a?a.name:"Site");});
+ $("wsCopyBtn").addEventListener("click",function(){
+  copyText($("wsAddr").value,"URL copy hoyeche 📋");});
  $("wsBrowserBtn").addEventListener("click",function(){
   var a=currentWsAccount();if(a)openExternal(accountUrl(a),a.name);});
  $("wsEditBtn").addEventListener("click",function(){
@@ -1628,10 +1743,11 @@ function init(){
    if(!ev||ev.id!==currentWsId)return;
    var a=currentWsAccount();
    $("wsSpinner").classList.toggle("on",!!ev.loading);
+   $("wsProgress").classList.toggle("on",!!ev.loading);
+   $("wsReloadBtn").textContent=ev.loading?"✕":"↻";
    $("wsBackBtn").disabled=!ev.canGoBack;
    $("wsFwdBtn").disabled=!ev.canGoForward;
-   if(a)$("wsAddr").innerHTML="<b>"+esc(a.name)+"</b> · "+
-    esc(ev.title||providerById(a.provider).name)+" · "+esc(ev.url||accountUrl(a));
+   if(a)setWsAddr(ev.url||accountUrl(a));
    if(ev.error)toast("Page load problem: "+ev.error,"err");
   });
   window.addEventListener("resize",sendWsBounds);
@@ -1877,7 +1993,7 @@ var QUICK=[
  {icon:"🔑",label:"API Studio",fn:function(){openApiModal();}},
  {icon:"💾",label:"Backup",fn:function(){openBackupModal();}},
  {icon:"🛡️",label:"Security",fn:function(){openTrustCenter();}},
- {icon:"🌐",label:"VPN / Proxy",fn:function(){openVpnSheet();}},
+ {icon:"🛡️",label:"Smart VPN",fn:function(){openSmartVpn();}},
  {icon:"🐞",label:"Report & Fix",fn:function(){openReportBug();}}
 ];
 function renderQuick(){
@@ -2447,7 +2563,7 @@ function openReportBug(){
  $("bugSendBtn").addEventListener("click",function(){
   var title=$("bugTitle").value.trim();
   if(!title){toast("Problem-er title likhun.","err");return;}
-  var report="JisAn Prime Hub v1.0.3 bug report\nPlatform: "+$("bugPlatform").value+
+  var report="JisAn Prime Hub v1.1.0 bug report\nPlatform: "+$("bugPlatform").value+
    "\nTitle: "+title+"\n\n"+$("bugBody").value.trim()+
    "\n\nAccounts: "+state.accounts.length+" · Developer: Jisan Khan @emonkhanjisan6";
   copyText(report,"Report copy hoyeche — GitHub-e paste korun 📋");
@@ -2496,7 +2612,7 @@ function vpnPoolLabel(p){
  return n+" node"+(n===1?"":"s")+" · "+used+" account-e use hocche";
 }
 function openVpnSheet(){
- openPrimeModal("🌐 VPN / Proxy",
+ openPrimeModal("🌐 VPN / Proxy (account)",
   '<p class="note">Subscription link ba ekta proxy bosan, account-e assign korun. PC-te per-account real proxy, Android-e account khola thakle apply hoy, website-e hobe na.</p>'+
   '<div class="field"><label for="vpnLink">VPN / Proxy link</label>'+
   '<input id="vpnLink" placeholder="https://… subscription  ba  socks5://user:pass@host:port"></div>'+
@@ -2725,7 +2841,7 @@ async function encryptedExport(password){
  var key=await deriveKey(password,salt);
  var plain=new TextEncoder().encode(JSON.stringify(exportData()));
  var cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
- return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.3",
+ return {app:"JisAn Prime Hub",encrypted:true,version:"1.1.0",
   kdf:"PBKDF2-SHA256-150000",salt:b64(salt),iv:b64(iv),data:b64(cipher)};
 }
 async function encryptedImport(obj,password){
@@ -2943,9 +3059,9 @@ async function checkUpdates(){
   if(!res.ok)throw new Error("HTTP "+res.status);
   var data=await res.json();
   var latest=String(data.tag_name||"").replace(/^v/,"");
-  var msg=latest&&latest!=="1.0.3"?
+  var msg=latest&&latest!=="1.1.0"?
    "🆕 Notun version ache: v"+latest+" — "+(data.html_url||""):
-   "✅ Apni latest version-e achen: v1.0.3";
+   "✅ Apni latest version-e achen: v1.1.0";
   if(el)el.innerHTML=esc(msg)+
    ' <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases" target="_blank" rel="noopener">Releases</a>';
   toast(msg);
@@ -2986,7 +3102,9 @@ function renderMore(){
    openApiModal),
   moreRow("💬","Start a multi-account group chat","Ek message, onek account","›",
    openGroupChat),
-  moreRow("🌐","VPN / Proxy","Link add kore account-e use korun",state.proxyPools.length+" saved",
+  moreRow("🛡️","Smart Singapore Auto VPN","Ek chap-e Singapore — Auto / failover","›",
+   function(){openSmartVpn();}),
+  moreRow("🌐","VPN / Proxy (account)","Link add kore account-e use korun",state.proxyPools.length+" saved",
    function(){openVpnSheet();}),
   moreRow("🛡️","Privacy & Security Trust Center","Local-first, isolated containers","›",
    openTrustCenter),
@@ -3109,7 +3227,7 @@ function openGuideModal(){
 
 function bugReportText(){
  var title=($("bugTitle")?$("bugTitle").value:"").trim();
- return "JisAn Prime Hub v1.0.3 bug report\nPlatform: "+
+ return "JisAn Prime Hub v1.1.0 bug report\nPlatform: "+
   ($("bugPlatform")?$("bugPlatform").value:platformName())+
   "\nTitle: "+title+"\n\n"+($("bugBody")?$("bugBody").value.trim():"")+
   "\n\nAccounts: "+state.accounts.length+
@@ -3267,7 +3385,7 @@ openSettings=function(){
   '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setIpv6"'+
   (st.ipv6?" checked":"")+'><span>IPv6 prefer korun</span></label>'+
   '<div class="actions"><button type="button" class="btn gold" id="setSaveBtn">💾 Save settings</button></div>'+
-  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.3<br>'+
+  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.1.0<br>'+
   'Developed by <b>Jisan Khan</b> · Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web<br>'+
   'Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/</p></div>'+
   '<div class="panel"><h3>🗑️ Reset app data</h3><p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup nin.</p>'+
@@ -3481,6 +3599,517 @@ window.__jphModal={openGuideModal:openGuideModal,openBackupModal:openBackupModal
  openReportBug:openReportBug,openVaultModal:openVaultModal,openApiModal:openApiModal,
  openNotebookModal:openNotebookModal,openPinModal:openPinModal,
  applyAppearance:applyAppearance,armAutoLock:armAutoLock,bugReportText:bugReportText};
+
+
+/* ===== Smart Singapore Auto VPN (v1.1.0) =====
+   Native contract: Capacitor plugin "JisAnVpn" (Android only).
+   Web/PC-te plugin nai -> honest unavailable state, fake status kokhono na. */
+var SVPN_DEFAULT_SETTINGS={auto:true,persistent:true,reconnect:true,failover:true,
+ sgOnly:true,killSwitch:true,freeNodesEnabled:false};
+var SVPN_PROVIDERS=[
+ {id:"proton",icon:"🟣",name:"Proton VPN",tag:"Primary",tagCls:"",
+  desc:"Free Singapore server ache. WireGuard .conf file import korun — ekbar import korlei Auto-te cholbe.",
+  importLabel:"📥 Import .conf (paste / file)",
+  placeholder:"[Interface]\nPrivateKey = ...\n[Peer]\nPublicKey = ...\nEndpoint = ...:51820",
+  guide:"<li>Browser-e <b>account.protonvpn.com</b> khulun, free account baniye login korun.</li>"+
+   "<li><b>Downloads</b> page-e jan → <b>WireGuard</b> configuration select korun.</li>"+
+   "<li>Country: <b>Singapore</b> select kore <b>Create / Download</b> chapu n — ekta <b>.conf</b> file download hobe.</li>"+
+   "<li>Ekhane eshe oi file select korun, ba file-er lekha copy kore paste korun → <b>Import</b> chapu n.</li>"+
+   "<li>Password ekhane kokhono lagbe na — shudhu .conf file-tai lagbe.</li>"},
+ {id:"jantit",icon:"🟢",name:"VPN Jantit",tag:"Backup",tagCls:"gold",
+  desc:"Free Singapore account. ⚠️ Free account matro <b>7 din</b> chole — 7 din por abar notun kore banate hobe. Proton bondho hole backup hishebe kaj korbe.",
+  importLabel:"📥 Import VLESS / WireGuard (paste)",
+  placeholder:"vless://...  ba  WireGuard .conf lekha",
+  guide:"<li>Browser-e <b>vpnjantit.com</b> khulun → <b>Free VPN</b> → <b>Singapore</b> server select korun.</li>"+
+   "<li>Username/password diye free account banan (captcha puron korte hobe — eta website-ei korte hoy).</li>"+
+   "<li>Account toiri hole <b>VLESS</b> link-ta copy korun (ba WireGuard config).</li>"+
+   "<li>Ekhane paste kore <b>Import</b> chapu n.</li>"+
+   "<li>⚠️ <b>7 din</b> por account expire hobe — tokhon abar ek-i vabe notun account baniye import korun. App expiry date dekhiye dibe.</li>"},
+ {id:"subscription",icon:"🔗",name:"Subscription",tag:"Clash / v2ray",tagCls:"grey",
+  desc:"Apnar nijer Clash ba v2ray subscription link thakle ekhane din. Singapore node gula Auto-te use hobe.",
+  importLabel:"📥 Import subscription link",
+  placeholder:"https://... subscription link  ba  Clash YAML / node link list",
+  guide:"<li>Apnar subscription link (https://…) copy korun.</li>"+
+   "<li>Ekhane paste kore <b>Import</b> chapu n — node gula profile hishebe add hobe.</li>"+
+   "<li>Singapore Only on thakle shudhu Singapore node-ei connect hobe.</li>"},
+ {id:"manual",icon:"✏️",name:"Manual node",tag:"Share link",tagCls:"grey",
+  desc:"Ekta node-er share link (vless://, vmess://, trojan://, ss://) ba WireGuard .conf paste korun.",
+  importLabel:"📥 Import node link",
+  placeholder:"vless://... / vmess://... / trojan://... / ss://...",
+  guide:"<li>Node-er share link copy korun.</li>"+
+   "<li>Ekhane paste kore <b>Import</b> chapu n.</li>"+
+   "<li>Profile list theke <b>Test</b> kore latency dekhe nite paren, <b>Connect</b> diye shoja oi node-ei connect hobe.</li>"},
+ {id:"freenodes",icon:"⚠️",name:"Free nodes",tag:"Unsafe — off default",tagCls:"gold",
+  desc:"Internet-er free public node. <b>Nirapod na, onek node bondho thake.</b> Login/password-er kaj-e use korben na. Default <b>OFF</b> thake.",
+  importLabel:"📥 Import free-nodes subscription",
+  placeholder:"https://... free subscription link",
+  guide:"<li>Age upore <b>Free nodes</b> toggle ON korun — na hole Auto egulo use korbe na.</li>"+
+   "<li>Free subscription link paste kore <b>Import</b> chapu n.</li>"+
+   "<li>⚠️ Ke chalacche jana jay na — bank/login-er kaj-e kokhono na. Shudhu test-er jonno.</li>"}
+];
+var SVPN_TOGGLES=[
+ {key:"auto",title:"🤖 Auto provider",sub:"Shobcheye valo Singapore server nije nije beche nibe"},
+ {key:"persistent",title:"📌 Persistent",sub:"App bondho / phone restart holeo VPN abar chalu hobe"},
+ {key:"reconnect",title:"🔁 Auto-reconnect",sub:"Connection kete gele nije nije abar connect korbe"},
+ {key:"failover",title:"🔀 Failover",sub:"Ek server bondho hole porer valo server-e chole jabe"},
+ {key:"sgOnly",title:"🇸🇬 Singapore Only",sub:"Shudhu Singapore IP — onno desh-e kokhono connect hobe na"},
+ {key:"killSwitch",title:"🛑 Kill Switch",sub:"VPN kete gele internet bondho thakbe, asol IP leak hobe na"}
+];
+var svpnStatus=null,svpnSupported=false,svpnChecked=false,svpnPollTimer=null,svpnTickTimer=null,
+ svpnListenerHandle=null,svpnProfilesSig="",svpnBusy=false,svpnProvSig="",svpnTogSig="";
+function svpnPlugin(){
+ try{
+  if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.JisAnVpn)
+   return window.Capacitor.Plugins.JisAnVpn;
+ }catch(e){}
+ return null;
+}
+function svpnSettings(){
+ var s=(svpnStatus&&svpnStatus.settings)||{};
+ var out={};
+ Object.keys(SVPN_DEFAULT_SETTINGS).forEach(function(k){
+  out[k]=typeof s[k]==="boolean"?s[k]:SVPN_DEFAULT_SETTINGS[k];});
+ return out;
+}
+function svpnProfiles(){
+ return (svpnStatus&&Array.isArray(svpnStatus.profiles))?svpnStatus.profiles:[];
+}
+function svpnProviderName(id){
+ for(var i=0;i<SVPN_PROVIDERS.length;i++)if(SVPN_PROVIDERS[i].id===id)return SVPN_PROVIDERS[i].name;
+ return id||"";
+}
+function svpnEpoch(v){
+ if(v==null||v==="")return 0;
+ if(typeof v==="number")return v<100000000000?v*1000:v;
+ var t=Date.parse(v);return isNaN(t)?0:t;
+}
+function svpnDurationText(){
+ var since=svpnStatus?svpnEpoch(svpnStatus.sinceEpoch):0;
+ if(!since)return "";
+ var sec=Math.max(0,Math.floor((Date.now()-since)/1000));
+ var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+ function p(n){return (n<10?"0":"")+n;}
+ return (h>0?h+":":"")+p(m)+":"+p(s);
+}
+function svpnExpiryText(p){
+ var exp=svpnEpoch(p.expiresAt);
+ if(!exp)return "";
+ var ms=exp-Date.now();
+ if(ms<=0)return "⚠️ Expire hoye geche — notun account baniye abar import korun";
+ var days=Math.floor(ms/86400000),hrs=Math.floor((ms%86400000)/3600000);
+ return "⏳ Expire hote baki: "+(days>0?days+" din ":"")+hrs+" ghonta";
+}
+function svpnStateLabel(st){
+ return {off:"⚪ VPN Off",connecting:"🟡 Connecting…",connected:"🟢 Connected — Singapore",
+  reconnecting:"🟡 Reconnecting…",failover:"🟡 Server bodlacche (failover)…",
+  error:"🔴 Error",unavailable:"🟠 Unavailable"}[st]||("⚪ "+(st||"Off"));
+}
+function svpnIsActive(st){
+ return st==="connected"||st==="connecting"||st==="reconnecting"||st==="failover";
+}
+function svpnStopTimers(){
+ if(svpnPollTimer){clearInterval(svpnPollTimer);svpnPollTimer=null;}
+ if(svpnTickTimer){clearInterval(svpnTickTimer);svpnTickTimer=null;}
+ if(svpnListenerHandle){
+  try{
+   if(svpnListenerHandle.remove)svpnListenerHandle.remove();
+   else if(svpnPlugin()&&svpnPlugin().removeAllListeners)svpnPlugin().removeAllListeners();
+  }catch(e){}
+  svpnListenerHandle=null;
+ }
+}
+function openSmartVpn(){
+ svpnStopTimers();svpnProfilesSig="";svpnProvSig="";svpnTogSig="";
+ var plugin=svpnPlugin();
+ openPrimeModal("🛡️ Smart Singapore Auto VPN",
+  '<div class="svpn-wrap" id="svpnRoot">'+
+  '<div class="svpn-hero"><h4>🇸🇬 Smart Singapore Auto VPN</h4>'+
+  '<p class="svpn-sub">Ek chap-e Singapore — Auto provider, failover, kill switch shoho</p>'+
+  '<button type="button" class="svpn-power" id="svpnPower" aria-label="VPN on/off">⏻</button>'+
+  '<div class="svpn-state" id="svpnState">⏳ Status dekhchi…</div>'+
+  '<div class="svpn-meta" id="svpnMeta"></div>'+
+  '<div id="svpnUnavail"></div></div>'+
+  '<div id="svpnUnsupported"></div>'+
+  '<div id="svpnProxyWarn"></div>'+
+  '<h4 class="svpn-sect">⚙️ Smart settings</h4><div class="svpn-card" id="svpnToggles"></div>'+
+  '<h4 class="svpn-sect">🌐 Provider — config import korun</h4><div id="svpnProviders"></div>'+
+  '<div class="svpn-card"><h4>📱 BBVPN <span class="svpn-tag grey">Info only</span></h4>'+
+  '<p>BBVPN ekta <b>alada app</b> — ekhane connect hobe na, Auto-teo ashbe na. '+
+  'BBVPN use korte chaile oder nijer app khule connect korun. '+
+  'Mone rakhben: phone-e ek shomoy <b>ekta VPN-ei</b> cholbe — BBVPN on thakle ei VPN bondho hoye jabe, ulta-tao shotti.</p></div>'+
+  '<div class="svpn-card"><h4>🍿 PopVPN <span class="svpn-tag grey">Info only</span></h4>'+
+  '<p>PopVPN-o ekta <b>alada app</b> — oder official FAQ onujayi WireGuard/OpenVPN config ba SDK dey na, '+
+  'tai ekhane connect hobe na, Auto-teo ashbe na. PopVPN use korte chaile oder nijer app khule connect korun: '+
+  '<a href="https://popvpn.app/download" target="_blank" rel="noopener">popvpn.app/download</a>. '+
+  'Mone rakhben: phone-e ek shomoy <b>ekta VPN-ei</b> cholbe — PopVPN on thakle ei VPN bondho hoye jabe, ulta-tao shotti.</p></div>'+
+  '<h4 class="svpn-sect">📋 Amar server profile</h4><div id="svpnProfiles"></div>'+
+  '<h4 class="svpn-sect">📱 Phone-er system settings (ekbar kore rakhun)</h4>'+
+  '<div class="svpn-card">'+
+  '<p><b>Always-on VPN + Block connections without VPN (lockdown):</b> phone restart holeo VPN nije chalu hobe, ar VPN na thakle internet bondho thakbe — asol IP leak hobe na. Eta app nije on korte pare na, phone-er Settings theke korte hoy.</p>'+
+  '<div class="svpn-actions"><button type="button" class="btn ghost small" id="svpnOpenVpnSettings">⚙️ Always-on / Kill switch settings khulun</button></div>'+
+  '<p style="margin-top:10px"><b>Battery Unrestricted:</b> onek phone battery bachate background app bondho kore dey — VPN kete jay. JisAn Prime Hub-er battery <b>Unrestricted</b> kore rakhle VPN thik thakbe.</p>'+
+  '<div class="svpn-actions"><button type="button" class="btn ghost small" id="svpnOpenBattery">🔋 Battery settings khulun</button></div>'+
+  '</div>'+
+  '<p class="note">Shotty kotha: Proton/Jantit-er config ekbar import korte hobe (account/captcha website-ei korte hoy, app password chay na). Import-er por theke power button-ei Auto connect, failover ar reconnect hobe.</p>'+
+  '</div>',true);
+ svpnRenderToggles();svpnRenderProviders();svpnRenderProfiles(true);
+ svpnBindStatic();
+ if(!plugin){
+  svpnSupported=false;svpnChecked=true;
+  svpnStatus={state:"unavailable",settings:Object.assign({},SVPN_DEFAULT_SETTINGS),profiles:[]};
+  svpnRenderStatus();svpnRenderToggles();svpnRenderProviders();svpnRenderProfiles(true);
+  return;
+ }
+ plugin.isSupported().then(function(r){
+  svpnChecked=true;
+  svpnSupported=!!(r&&r.supported);
+  if(!svpnSupported){
+   svpnStatus={state:"unavailable",settings:Object.assign({},SVPN_DEFAULT_SETTINGS),profiles:[]};
+   svpnRenderStatus();svpnRenderToggles();svpnRenderProviders();svpnRenderProfiles(true);
+   return;
+  }
+  svpnRefresh();
+  svpnPollTimer=setInterval(function(){
+   if(!$("svpnRoot")){svpnStopTimers();return;}
+   svpnRefresh();
+  },3000);
+  svpnTickTimer=setInterval(function(){
+   var el=$("svpnDuration");
+   if(el&&svpnStatus&&svpnStatus.state==="connected")el.textContent=svpnDurationText();
+  },1000);
+  if(plugin.addListener){
+   try{
+    var h=plugin.addListener("statusChanged",function(st){
+     if(!$("svpnRoot"))return;
+     if(st&&st.state){svpnStatus=st;svpnRenderAll();}
+     else svpnRefresh();
+    });
+    if(h&&h.then)h.then(function(handle){svpnListenerHandle=handle;}).catch(function(){});
+    else svpnListenerHandle=h;
+   }catch(e){}
+  }
+ }).catch(function(){
+  svpnChecked=true;svpnSupported=false;
+  svpnStatus={state:"unavailable",settings:Object.assign({},SVPN_DEFAULT_SETTINGS),profiles:[]};
+  svpnRenderStatus();svpnRenderToggles();svpnRenderProviders();svpnRenderProfiles(true);
+ });
+}
+function svpnRefresh(){
+ var plugin=svpnPlugin();
+ if(!plugin||!svpnSupported)return Promise.resolve();
+ return plugin.status().then(function(st){
+  if(!$("svpnRoot"))return;
+  if(st)svpnStatus=st;
+  svpnRenderAll();
+ }).catch(function(e){
+  if($("svpnRoot"))toast("VPN status paowa gelo na: "+(e&&e.message?e.message:e),"err");
+ });
+}
+function svpnRenderAll(){
+ svpnRenderStatus();svpnRenderToggles();svpnRenderProviders();svpnRenderProfiles(false);
+}
+function svpnRenderStatus(){
+ var power=$("svpnPower"),stateEl=$("svpnState"),meta=$("svpnMeta"),
+  unavail=$("svpnUnavail"),unsup=$("svpnUnsupported"),warn=$("svpnProxyWarn");
+ if(!power)return;
+ var st=svpnStatus||{},vstate=st.state||"off";
+ power.className="svpn-power"+(vstate==="connected"?" on":
+  (svpnIsActive(vstate)?" busy":""));
+ power.disabled=!svpnSupported||svpnBusy;
+ power.textContent=svpnBusy?"…":"⏻";
+ if(!svpnSupported&&svpnPlugin()&&!svpnChecked){
+  stateEl.textContent="⏳ Status dekhchi…";stateEl.className="svpn-state wait";
+  meta.innerHTML="";unsup.innerHTML="";unavail.innerHTML="";warn.innerHTML="";
+  return;
+ }
+ if(!svpnSupported){
+  stateEl.textContent="📱 Android app lagbe";
+  stateEl.className="svpn-state wait";
+  meta.innerHTML="Smart VPN shudhu Android app-e cholbe — website / PC-te VPN chalu hobe na.";
+  unsup.innerHTML='<div class="svpn-warn"><b>Smart VPN shudhu Android app-e cholbe.</b> '+
+   'Niche provider guide pore rakhte paren, kintu connect/import ekhane hobe na — '+
+   'phone-e JisAn Prime Hub APK khule Smart VPN theke setup korun.</div>';
+  unavail.innerHTML="";warn.innerHTML="";
+  return;
+ }
+ unsup.innerHTML="";
+ stateEl.textContent=svpnStateLabel(vstate);
+ stateEl.className="svpn-state"+(vstate==="connected"?" ok":
+  (vstate==="error"||vstate==="unavailable")?" bad":
+  svpnIsActive(vstate)?" wait":"");
+ var bits=[];
+ if(st.providerName||st.providerId)bits.push("<b>"+esc(st.providerName||svpnProviderName(st.providerId))+"</b>");
+ if(st.profileName)bits.push(esc(st.profileName));
+ if(st.ip)bits.push("IP: <b>"+esc(st.ip)+"</b>");
+ if(st.country||st.countryCode)bits.push(esc(st.country||st.countryCode)+
+  (st.country&&st.countryCode?" ("+esc(st.countryCode)+")":""));
+ if(st.latencyMs!=null&&st.latencyMs!=="")bits.push(esc(st.latencyMs)+" ms");
+ if(vstate==="connected"&&svpnEpoch(st.sinceEpoch))
+  bits.push("⏱ <span id=\"svpnDuration\">"+esc(svpnDurationText())+"</span>");
+ if(vstate==="off"&&!svpnProfiles().length)
+  bits.push("Age niche Proton ba Jantit config import korun, tarpor power chapu n.");
+ meta.innerHTML=bits.join(" · ")+
+  (st.message?'<div style="margin-top:4px">'+esc(st.message)+"</div>":"");
+ unavail.innerHTML=vstate==="unavailable"?
+  '<div class="svpn-unavail">Singapore Server বর্তমানে Unavailable</div>'+
+  '<div class="svpn-meta" style="margin-top:6px">Kono Singapore server ekhon kaj korche na. '+
+  'Onno desh-e connect kora hobe na (Singapore Only). Ektu pore abar try korun, '+
+  'ba notun Proton/Jantit config import korun.</div>':"";
+ var proxyAccounts=(state.accounts||[]).filter(function(a){return a.proxyPoolId;});
+ warn.innerHTML=(svpnIsActive(vstate)&&proxyAccounts.length)?
+  '<div class="svpn-warn">⚠️ <b>Proxy-over-VPN:</b> '+proxyAccounts.length+
+  ' ta account-e alada proxy set ache. VPN on thakle oi account-er traffic age VPN, '+
+  'tarpor proxy diye jabe — slow hote pare, IP proxy-r desher dekhate pare. '+
+  'Singapore IP chaile oi account-er proxy bondho kore din (More → VPN / Proxy (account)).</div>':"";
+ var sysBtns=[$("svpnOpenVpnSettings"),$("svpnOpenBattery")];
+ sysBtns.forEach(function(b){if(b)b.disabled=!svpnSupported;});
+}
+function svpnRenderToggles(){
+ var box=$("svpnToggles");if(!box)return;
+ var s=svpnSettings();
+ var sig=JSON.stringify(s)+"|"+svpnSupported;
+ if(sig===svpnTogSig&&box.innerHTML)return;
+ svpnTogSig=sig;
+ box.innerHTML=SVPN_TOGGLES.map(function(t){
+  return '<div class="svpn-row"><span class="svpn-grow"><b>'+esc(t.title)+"</b><small>"+
+   esc(t.sub)+'</small></span><input type="checkbox" class="svpn-switch" data-svpn-setting="'+
+   t.key+'" aria-label="'+esc(t.title)+'"'+(s[t.key]?" checked":"")+
+   (svpnSupported?"":" disabled")+"></div>";
+ }).join("")+(svpnSupported?"":'<p>Website / PC-te toggle kaj korbe na — Android app-e set korun.</p>');
+ box.querySelectorAll("[data-svpn-setting]").forEach(function(c){
+  c.addEventListener("change",function(){svpnSaveSetting(c.getAttribute("data-svpn-setting"),c.checked);});
+ });
+}
+function svpnSaveSetting(key,value){
+ var plugin=svpnPlugin();if(!plugin||!svpnSupported)return;
+ var next=svpnSettings();next[key]=!!value;
+ if(!svpnStatus)svpnStatus={state:"off",profiles:[]};
+ svpnStatus.settings=next;
+ plugin.setSettings(next).then(function(){
+  toast("Smart VPN setting save hoyeche 🛡️");
+  svpnRefresh();
+ }).catch(function(e){
+  toast("Setting save holo na: "+(e&&e.message?e.message:e),"err");
+  svpnRefresh();
+ });
+}
+function svpnRenderProviders(){
+ var box=$("svpnProviders");if(!box)return;
+ var profiles=svpnProfiles(),s=svpnSettings();
+ var sig=profiles.map(function(x){return x.providerId;}).join(",")+"|"+s.freeNodesEnabled+"|"+svpnSupported;
+ if(sig===svpnProvSig&&box.innerHTML)return;
+ svpnProvSig=sig;
+ box.innerHTML=SVPN_PROVIDERS.map(function(p){
+  var count=profiles.filter(function(x){return x.providerId===p.id;}).length;
+  var extra="";
+  if(p.id==="freenodes"){
+   extra='<div class="svpn-row"><span class="svpn-grow"><b>Free nodes use korbo</b>'+
+    '<small>ON na korle Auto free node use korbe na. Login-er kaj-e na.</small></span>'+
+    '<input type="checkbox" class="svpn-switch" id="svpnFreeToggle" aria-label="Free nodes"'+
+    (s.freeNodesEnabled?" checked":"")+(svpnSupported?"":" disabled")+"></div>";
+  }
+  return '<div class="svpn-card"><h4>'+p.icon+" "+esc(p.name)+
+   ' <span class="svpn-tag '+p.tagCls+'">'+esc(p.tag)+"</span>"+
+   (count?' <span class="svpn-tag grey">'+count+" profile</span>":"")+"</h4>"+
+   "<p>"+p.desc+"</p>"+extra+
+   '<details class="svpn-guide"><summary>📖 Kivabe setup korbo? (easy Bangla)</summary><ol>'+
+   p.guide+"</ol></details>"+
+   '<div class="svpn-actions"><button type="button" class="btn gold small" data-svpn-import="'+
+   p.id+'"'+(svpnSupported?"":" disabled")+">"+esc(p.importLabel)+"</button></div>"+
+   (svpnSupported?"":"<p>Import shudhu Android app-e hobe.</p>")+"</div>";
+ }).join("");
+ box.querySelectorAll("[data-svpn-import]").forEach(function(b){
+  b.addEventListener("click",function(){openSmartVpnImport(b.getAttribute("data-svpn-import"));});
+ });
+ var ft=$("svpnFreeToggle");
+ if(ft)ft.addEventListener("change",function(){svpnSaveSetting("freeNodesEnabled",ft.checked);});
+}
+function svpnRenderProfiles(force){
+ var box=$("svpnProfiles");if(!box)return;
+ var profiles=svpnProfiles();
+ var sig=JSON.stringify(profiles);
+ if(!force&&sig===svpnProfilesSig)return;
+ svpnProfilesSig=sig;
+ if(!svpnSupported){
+  box.innerHTML='<p class="note">Profile shudhu Android app-e dekhabe.</p>';return;
+ }
+ if(!profiles.length){
+  box.innerHTML='<p class="note">Ekhono kono server profile nai. Upor theke Proton (Primary) ba Jantit (Backup) config import korun.</p>';
+  return;
+ }
+ var html="";
+ SVPN_PROVIDERS.forEach(function(p){
+  var list=profiles.filter(function(x){return x.providerId===p.id;});
+  if(!list.length)return;
+  html+='<h4 class="svpn-sect" style="font-size:13px">'+p.icon+" "+esc(p.name)+"</h4>";
+  html+=list.map(function(pr){
+   var meta=[];
+   if(pr.country)meta.push(esc(pr.country));
+   if(pr.protocol)meta.push(esc(pr.protocol));
+   if(pr.server)meta.push(esc(pr.server));
+   if(pr.lastLatency!=null&&pr.lastLatency!=="")meta.push(esc(pr.lastLatency)+" ms");
+   if(pr.failCount)meta.push("fail: "+esc(pr.failCount));
+   var lastOk=svpnEpoch(pr.lastOk);
+   if(lastOk)meta.push("last ok: "+esc(new Date(lastOk).toLocaleString()));
+   var expiry=svpnExpiryText(pr);
+   return '<div class="svpn-prof"><span class="svpn-grow"><b>'+esc(pr.name||pr.id)+"</b><small>"+
+    meta.join(" · ")+(expiry?"<br>"+esc(expiry):"")+'</small></span>'+
+    '<input type="checkbox" class="svpn-switch" data-svpn-enable="'+esc(pr.id)+
+    '" aria-label="Profile on/off"'+(pr.enabled===false?"":" checked")+">"+
+    '<button type="button" class="btn ghost small" data-svpn-test="'+esc(pr.id)+'">Test</button>'+
+    '<button type="button" class="btn gold small" data-svpn-connect="'+esc(pr.id)+'">Connect</button>'+
+    '<button type="button" class="btn danger small" data-svpn-delete="'+esc(pr.id)+'" aria-label="Delete">🗑</button></div>';
+  }).join("");
+ });
+ var others=profiles.filter(function(x){
+  return !SVPN_PROVIDERS.some(function(p){return p.id===x.providerId;});});
+ if(others.length)html+='<p class="note">Aro '+others.length+" ta profile ache.</p>";
+ box.innerHTML=html;
+ box.querySelectorAll("[data-svpn-enable]").forEach(function(c){
+  c.addEventListener("change",function(){
+   var plugin=svpnPlugin();if(!plugin)return;
+   plugin.setProfileEnabled({id:c.getAttribute("data-svpn-enable"),enabled:c.checked})
+    .then(function(){toast(c.checked?"Profile ON hoyeche":"Profile OFF hoyeche");svpnRefresh();})
+    .catch(function(e){toast("Holo na: "+(e&&e.message?e.message:e),"err");svpnRefresh();});
+  });
+ });
+ box.querySelectorAll("[data-svpn-test]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var plugin=svpnPlugin();if(!plugin)return;
+   b.disabled=true;b.textContent="…";
+   plugin.testProfile({id:b.getAttribute("data-svpn-test")}).then(function(r){
+    toast(r&&r.latencyMs!=null?("Latency: "+r.latencyMs+" ms ⚡"):"Test shesh — latency paowa gelo na");
+    svpnProfilesSig="";svpnRefresh();
+   }).catch(function(e){
+    toast("Test fail: "+(e&&e.message?e.message:e),"err");svpnProfilesSig="";svpnRefresh();
+   });
+  });
+ });
+ box.querySelectorAll("[data-svpn-connect]").forEach(function(b){
+  b.addEventListener("click",function(){svpnStart(b.getAttribute("data-svpn-connect"));});
+ });
+ box.querySelectorAll("[data-svpn-delete]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-svpn-delete");
+   askConfirm("Profile delete korben?","Ei server profile muche jabe. Abar lagle config import korte hobe.",function(){
+    var plugin=svpnPlugin();if(!plugin)return;
+    plugin.deleteProfile({id:id}).then(function(){
+     toast("Profile delete hoyeche 🗑");svpnProfilesSig="";svpnRefresh();
+    }).catch(function(e){toast("Delete holo na: "+(e&&e.message?e.message:e),"err");});
+   });
+  });
+ });
+}
+function svpnBindStatic(){
+ var power=$("svpnPower");
+ if(power)power.addEventListener("click",function(){
+  var state=svpnStatus?svpnStatus.state:"off";
+  if(svpnIsActive(state))svpnStop();else svpnStart("");
+ });
+ var vs=$("svpnOpenVpnSettings"),bs=$("svpnOpenBattery");
+ if(vs){vs.disabled=!svpnSupported;vs.addEventListener("click",function(){
+  var plugin=svpnPlugin();if(!plugin)return;
+  plugin.openVpnSettings().catch(function(e){
+   toast("Settings khula gelo na: "+(e&&e.message?e.message:e),"err");});
+ });}
+ if(bs){bs.disabled=!svpnSupported;bs.addEventListener("click",function(){
+  var plugin=svpnPlugin();if(!plugin)return;
+  plugin.openBatterySettings().catch(function(e){
+   toast("Battery settings khula gelo na: "+(e&&e.message?e.message:e),"err");});
+ });}
+}
+function svpnStart(profileId){
+ var plugin=svpnPlugin();
+ if(!plugin||!svpnSupported||svpnBusy)return;
+ svpnBusy=true;svpnRenderStatus();
+ plugin.prepare().then(function(r){
+  if(r&&r.granted===false){
+   svpnBusy=false;svpnRenderStatus();
+   toast("VPN permission lagbe — Android-er permission screen-e OK / Allow chapu n, tarpor abar power chapu n.","err");
+   return null;
+  }
+  return plugin.start(profileId?{profileId:profileId}:{});
+ }).then(function(st){
+  svpnBusy=false;
+  if(st){svpnStatus=st;svpnRenderAll();}
+  else svpnRefresh();
+ }).catch(function(e){
+  svpnBusy=false;svpnRenderStatus();
+  toast("VPN chalu holo na: "+(e&&e.message?e.message:e),"err");
+  svpnRefresh();
+ });
+}
+function svpnStop(){
+ var plugin=svpnPlugin();
+ if(!plugin||svpnBusy)return;
+ svpnBusy=true;svpnRenderStatus();
+ plugin.stop().then(function(st){
+  svpnBusy=false;
+  if(st){svpnStatus=st;svpnRenderAll();}else svpnRefresh();
+  toast("VPN bondho hoyeche ⚪");
+ }).catch(function(e){
+  svpnBusy=false;svpnRenderStatus();
+  toast("VPN bondho holo na: "+(e&&e.message?e.message:e),"err");
+  svpnRefresh();
+ });
+}
+function openSmartVpnImport(providerId){
+ var p=null;
+ SVPN_PROVIDERS.forEach(function(x){if(x.id===providerId)p=x;});
+ if(!p)return;
+ svpnStopTimers();
+ openPrimeModal(p.icon+" "+p.name+" — Import",
+  '<div class="svpn-wrap">'+
+  "<p class=\"note\">"+p.desc+"</p>"+
+  '<details class="svpn-guide"><summary>📖 Kivabe setup korbo? (easy Bangla)</summary><ol>'+
+  p.guide+"</ol></details>"+
+  '<div class="field"><label for="svpnImportName">Naam (optional)</label>'+
+  '<input id="svpnImportName" placeholder="Jemon: Singapore 1"></div>'+
+  '<div class="field"><label for="svpnImportText">Config / link paste korun</label>'+
+  '<textarea id="svpnImportText" rows="7" placeholder="'+esc(p.placeholder)+'"></textarea></div>'+
+  '<div class="field"><label for="svpnImportFile">Ba file select korun (.conf / .txt)</label>'+
+  '<input type="file" id="svpnImportFile" class="svpn-file" accept=".conf,.txt,.yaml,.yml,.json,text/plain"></div>'+
+  '<p class="note" id="svpnImportStatus" aria-live="polite"></p>'+
+  '<div class="actions"><button type="button" class="btn ghost" id="svpnImportBack">← Back</button>'+
+  '<button type="button" class="btn gold" id="svpnImportBtn" style="flex:1">📥 Import korun</button></div>'+
+  '<p class="note">Config phone-er nirapod jaygay save thakbe — backup export-e jabe na. Password ekhane diben na.</p>'+
+  "</div>",true);
+ $("svpnImportBack").addEventListener("click",openSmartVpn);
+ $("svpnImportFile").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+   $("svpnImportText").value=String(reader.result||"");
+   if(!$("svpnImportName").value)$("svpnImportName").value=file.name.replace(/\.[^.]+$/,"");
+   $("svpnImportStatus").textContent="📄 File pora hoyeche: "+file.name+" — ekhon Import chapu n.";
+  };
+  reader.onerror=function(){toast("File pora gelo na — lekha copy kore paste korun.","err");};
+  reader.readAsText(file);
+ });
+ $("svpnImportBtn").addEventListener("click",function(){
+  var plugin=svpnPlugin();
+  var text=$("svpnImportText").value.trim();
+  var name=$("svpnImportName").value.trim();
+  if(!plugin){toast("Smart VPN shudhu Android app-e cholbe.","err");return;}
+  if(!text){toast("Age config / link paste korun, ba file select korun.","err");return;}
+  var btn=$("svpnImportBtn");btn.disabled=true;btn.textContent="⏳ Import hocche…";
+  var payload={providerId:p.id,text:text};
+  if(name)payload.name=name;
+  plugin.importConfig(payload).then(function(r){
+   var added=r&&r.added!=null?r.added:0;
+   toast("Import hoyeche ✅ "+added+" ta profile add hoyeche");
+   openSmartVpn();
+  }).catch(function(e){
+   btn.disabled=false;btn.textContent="📥 Import korun";
+   $("svpnImportStatus").textContent="❌ Import holo na: "+(e&&e.message?e.message:e)+
+    " — config/link thik ache kina check korun.";
+   toast("Import holo na — config check korun.","err");
+  });
+ });
+}
+window.__jphSmartVpn={openSmartVpn:openSmartVpn,openSmartVpnImport:openSmartVpnImport};
+
 
 /* --- renderAll / init hook --- */
 renderAll=function(){

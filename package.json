@@ -49,7 +49,7 @@
     "electron-builder": "^25.1.8"
   },
   "homepage": "https://emonkhanjisan6-web.github.io/jisan-prime-hub/",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "main": "electron/main.js",
   "name": "jisan-prime-hub",
   "repository": {
@@ -61,5 +61,5 @@
     "dist:win": "electron-builder --win --publish never",
     "start": "electron ."
   },
-  "version": "1.0.3"
+  "version": "1.1.0"
 }
