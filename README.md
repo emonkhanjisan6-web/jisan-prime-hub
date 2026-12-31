@@ -197,3 +197,17 @@ APK-r bhitore ekta native plugin ache (`native/android/JisAnWebViewPlugin.java` 
 - Phone-er WebView purano hole multi-profile support na thakte pare — tokhon app toast diye bole dibe shared session hobe. WebView update korlei thik hobe.
 
 **Honest limits:** Website-e in-app isolated login hobe na (browser block kore) — tab-e login. APK debug-signed (Install unknown apps allow lagbe). Quota % apni nije bosan (provider-er real quota app porte pare na) — dashboard-e edit kora jay.
+
+## 🔄 App thekei update (In-app update)
+
+Notun version ashle app-er bhitore thekei update dite parba — GitHub-e giye download korte hobe na.
+
+1. App khulo → niche **More** → **🔄 Check for updates** → **Check now**
+2. Update thakle **⬇ Update Now** button asbe — chap dao
+3. **Phone (APK):** update app-er bhitorei download hobe, tarpor install screen khulbe → **Install** chap dao. Prothombar phone "Install unknown apps / Allow install" permission chaite pare — ekbar **Allow** kore dilei hobe, porer bar ar chaibe na. Permission diye app-e fire eshe abar **⬇ Update Now** chap dao.
+4. **PC (EXE):** Setup file download hoye installer nijei khulbe → install shesh kore app abar khulo.
+5. **Website:** Update Now chaple latest version load hoye jabe (website sobsomoy latest).
+
+App khulle nije nijeo majhe majhe (12 ghontay ekbar) update check kore — update thakle **More** button-e lal dot ar "🆕 Update available" dekhabe.
+
+**Maintainer note (Jisan Khan):** prottek re-publish-er age `index.html`-er `BUILD_TIME` constant-ta ekhonkar UTC time diye bump korte hobe. Same version (v1.0.0) abar publish korleo app jeno bujhte pare notun build asche — ei BUILD_TIME diyei seta dhora pore. Bump na korle same-tag update user-der app-e dekhabe na.

@@ -330,6 +330,7 @@ body[data-theme="light"] .sheet .modal{background:#fff}
  .bottomnav{padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:3px}
  .bottomnav button{font-size:11px;padding:5px 2px;border-radius:10px;line-height:1.15}
  .bottomnav button .bi{font-size:20px;margin-bottom:1px;line-height:1.1}
+.bottomnav button,#sideNav button{position:relative}.navbadge{position:absolute;top:3px;right:10px;width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(4,8,18,.9)}#sideNav .navbadge{right:8px;top:8px}
  #toasts{bottom:calc(78px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
@@ -679,6 +680,9 @@ var NAV=[
  {id:"guide",label:"📖 Guide"}
 ];
 var LS_KEY="jisanPrimeHub.v1";
+const APP_VERSION="1.0.0";
+/* BUILD_TIME: prottek re-publish-e ei time bump korte hobe (README dekho), na hole same-tag update dhora porbe na. */
+const BUILD_TIME="2026-12-31T13:10:00Z";
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 function seedData(){return{
  accounts:[],pinHash:"",
@@ -2729,7 +2733,7 @@ function openSettings(){
   '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setIpv6"'+
   (state.settings.ipv6?" checked":"")+'><span>IPv6 prefer korun (proxy pool-eo set hobe)</span></label>'+
   '<div class="actions"><button type="button" class="btn gold" id="setSaveBtn">💾 Save settings</button></div>'+
-  '<div class="panel"><h3>🔄 Check for updates</h3><p class="note">Ekhonkar version: <b>v1.0.0</b></p>'+
+  '<div class="panel"><h3>🔄 Check for updates</h3><p class="note">Ekhonkar version: <b>v'+APP_VERSION+'</b> · Build: '+esc(fmtDate(BUILD_TIME))+'</p>'+
   '<button type="button" class="btn ghost" id="updateCheckBtn">Check for updates</button> '+
   '<span class="note" id="updateStatus"></span></div>',true);
  $("setAppearance").value=state.appearance||"dark";
@@ -2742,7 +2746,7 @@ function openSettings(){
   state.settings.ipv6=$("setIpv6").checked;
   save();applyAppearance();closePrimeModal();
   toast("Settings save hoyeche ⚙️");});
- $("updateCheckBtn").addEventListener("click",checkUpdates);
+ $("updateCheckBtn").addEventListener("click",function(){checkUpdates(true);});
 }
 async function checkUpdates(){
  var el=$("updateStatus");
@@ -2803,8 +2807,9 @@ function renderMore(){
   moreRow("🎨","Appearance","Dark / Light / System + accent color",
    (state.appearance||"dark").replace(/^./,function(c){return c.toUpperCase();}),
    openAppearance),
-  moreRow("🔄","Check for updates","GitHub release check","v1.0.0",
-   openUpdates),
+  moreRow("🔄","Check for updates","App thekei update din",
+   (window.__jphUpdateAvailable?"🆕 Update available":"v"+APP_VERSION),
+   openUpdates,"moreUpdateRow"),
   moreRow("📖","Guide","Sohoj Banglay step by step","›",
    openGuideModal)
  ];
@@ -3133,34 +3138,157 @@ function openAppearance(){
  $("appearanceDoneBtn").addEventListener("click",closePrimeModal);
 }
 
+/* --- In-app update (app thekei update) --- */
+var UPDATE_API="https://api.github.com/repos/emonkhanjisan6-web/jisan-prime-hub/releases/latest";
+var UPDATE_RELEASES="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases";
+function semverParts(v){return String(v||"").replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0;});}
+function semverGt(a,b){var x=semverParts(a),y=semverParts(b);
+ for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
+function updateAvailableFor(data){
+ if(!data)return false;
+ var latest=String(data.tag_name||"").replace(/^v/,"");
+ if(latest&&semverGt(latest,APP_VERSION))return true;
+ /* Same-tag re-publish: release BUILD_TIME-er 30 min pore publish hole update. */
+ var pub=Date.parse(data.published_at||"");
+ var built=Date.parse(BUILD_TIME);
+ return !isNaN(pub)&&!isNaN(built)&&pub>built+30*60*1000;
+}
+function fmtMB(bytes){return bytes?(" ("+(bytes/1048576).toFixed(1)+" MB)"):"";}
+function fmtDate(iso){var d=new Date(iso);return isNaN(d)?String(iso||""):
+ d.toLocaleDateString()+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
+function pickUpdateAsset(data){
+ var assets=(data&&data.assets)||[];
+ if(platformName()==="Android App")
+  return assets.find(function(a){return /\.apk$/i.test(a.name||"");})||null;
+ if(platformName()==="PC App")
+  return assets.find(function(a){return /setup.*\.exe$/i.test(a.name||"");})||
+         assets.find(function(a){return /\.exe$/i.test(a.name||"");})||null;
+ return null;
+}
+function refreshUpdateBadge(){
+ document.querySelectorAll('[data-nav="more"]').forEach(function(b){
+  var dot=b.querySelector(".navbadge");
+  if(window.__jphUpdateAvailable&&!dot){
+   dot=document.createElement("span");dot.className="navbadge";
+   dot.setAttribute("aria-label","Update available");b.appendChild(dot);}
+  if(!window.__jphUpdateAvailable&&dot)dot.remove();});
+}
+function setUpdateAvailable(on,info){
+ window.__jphUpdateAvailable=!!on;
+ try{
+  if(on)localStorage.setItem("jisanPrimeHub.updateAvailable",JSON.stringify(info||{}));
+  else localStorage.removeItem("jisanPrimeHub.updateAvailable");
+ }catch(e){}
+ refreshUpdateBadge();
+}
+async function doInAppUpdate(data){
+ var el=$("updateStatus");
+ var asset=pickUpdateAsset(data);
+ var releaseUrl=(data&&data.html_url)||UPDATE_RELEASES;
+ function status(t){if(el)el.innerHTML=esc(t);}
+ try{
+  var plugin=androidPlugin();
+  if(platformName()==="Android App"&&plugin&&plugin.updateApp&&asset){
+   status("⏳ Update download hocche…"+fmtMB(asset.size)+" Internet on rakho.");
+   if(plugin.addListener){try{plugin.addListener("updateProgress",function(p){
+    if(p&&p.percent!=null)status("⏳ Update download hocche… "+p.percent+"%");});}catch(e){}}
+   var r=await plugin.updateApp({url:asset.browser_download_url});
+   if(r&&r.status==="needs-permission"){
+    status("⚠️ Prothome ekbar permission dao: khula Settings page-e 'Allow install' / 'Install unknown apps' on kore app-e fire eshe abar ⬇ Update Now chap dao.");
+    toast("Install permission dao, tarpor abar Update Now chap dao ⚙️");
+   }else{
+    status("✅ Download shesh — install screen khulse. Install chap dao, app update hoye jabe.");
+    toast("Update install screen khulse ✅");
+   }
+   return;
+  }
+  if(IS_ELECTRON&&window.jisanPrime&&window.jisanPrime.downloadUpdate&&asset){
+   status("⏳ Update download hocche…"+fmtMB(asset.size));
+   if(window.jisanPrime.onUpdateProgress)window.jisanPrime.onUpdateProgress(function(p){
+    if(p&&p.percent!=null)status("⏳ Update download hocche… "+p.percent+"%");});
+   await window.jisanPrime.downloadUpdate({url:asset.browser_download_url});
+   status("✅ Download shesh — installer khulse. Install shesh kore app abar khulo.");
+   toast("Update installer khulse ✅");
+   return;
+  }
+  if(platformName()==="Website"){
+   status("⏳ Latest version load hocche…");
+   var u=location.pathname+"?v="+Date.now();
+   location.href=u;
+   return;
+  }
+  throw new Error("ei platform-e direct update nai");
+ }catch(e){
+  status("❌ Direct update holo na: "+(e&&e.message?e.message:e)+" — niche theke download kore nin.");
+  if(el)el.innerHTML+=' <a href="'+esc(releaseUrl)+'" target="_blank" rel="noopener">⬇️ Download page</a>';
+ }
+}
 function openUpdates(){
  openPrimeModal("🔄 Check for updates",
   '<div class="panel" style="margin-top:0"><h3>JisAn Prime Hub</h3>'+
-  '<p class="note">Ekhonkar version: <b>v1.0.0</b><br>Developed by Jisan Khan @emonkhanjisan6</p></div>'+
+  '<p class="note">Ekhonkar version: <b>v'+APP_VERSION+'</b> · Build: '+esc(fmtDate(BUILD_TIME))+
+  '<br>Developed by Jisan Khan @emonkhanjisan6</p></div>'+
   '<button type="button" class="btn gold" id="updateCheckBtn" style="width:100%">🔄 Check now</button>'+
-  '<p class="note" id="updateStatus" aria-live="polite" style="margin-top:14px"></p>'+
+  '<div class="note" id="updateStatus" aria-live="polite" style="margin-top:14px"></div>'+
   '<div class="actions"><a class="btn ghost" style="text-decoration:none" '+
-  'href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases" target="_blank" rel="noopener">⬇️ Downloads / Releases</a></div>',true);
- $("updateCheckBtn").addEventListener("click",checkUpdates);
+  'href="'+UPDATE_RELEASES+'" target="_blank" rel="noopener">⬇️ Downloads / Releases</a></div>',true);
+ $("updateCheckBtn").addEventListener("click",function(){checkUpdates(true);});
+ if(window.__jphUpdateAvailable)checkUpdates(false);
 }
-checkUpdates=async function(){
+checkUpdates=async function(manual){
  var el=$("updateStatus");
  if(el)el.textContent="⏳ Check hocche…";
  try{
-  var res=await fetch("https://api.github.com/repos/emonkhanjisan6-web/jisan-prime-hub/releases/latest");
+  var res=await fetch(UPDATE_API);
   if(!res.ok)throw new Error("HTTP "+res.status);
   var data=await res.json();
+  try{localStorage.setItem("jisanPrimeHub.updateCheckAt",String(Date.now()));}catch(e){}
   var latest=String(data.tag_name||"").replace(/^v/,"");
-  var isNew=latest&&latest!=="1.0.0";
-  var msg=isNew?"🆕 Notun version ache: v"+latest:"✅ Apni latest version-e achen: v1.0.0";
-  if(el)el.innerHTML=esc(msg)+
-   ' <a href="'+esc(data.html_url||"https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases")+
-   '" target="_blank" rel="noopener">⬇️ Download korun</a>';
-  toast(msg);
+  var isNew=updateAvailableFor(data);
+  setUpdateAvailable(isNew,{tag:data.tag_name,published_at:data.published_at});
+  if(!isNew){
+   var msg="✅ Apni latest version-e achen: v"+APP_VERSION;
+   if(el)el.innerHTML=esc(msg)+"<br>Latest release: v"+esc(latest||APP_VERSION)+
+    " · "+esc(fmtDate(data.published_at));
+   if(manual)toast(msg);
+   return data;
+  }
+  var asset=pickUpdateAsset(data);
+  var notes=String(data.body||"").trim().slice(0,300);
+  if(el){
+   el.innerHTML="🆕 <b>Update available!</b><br>"+
+    "Ekhon: v"+APP_VERSION+" ("+esc(fmtDate(BUILD_TIME))+")<br>"+
+    "Latest: v"+esc(latest)+" ("+esc(fmtDate(data.published_at))+")"+
+    (asset?"<br>Download: "+esc(asset.name)+esc(fmtMB(asset.size)):"")+
+    (notes?"<br><br>"+esc(notes).replace(/\n/g,"<br>"):"")+
+    '<div class="actions" style="margin-top:12px">'+
+    '<button type="button" class="btn gold" id="updateNowBtn">⬇ Update Now</button>'+
+    '<a class="btn ghost" style="text-decoration:none" href="'+
+    esc(data.html_url||UPDATE_RELEASES)+'" target="_blank" rel="noopener">Release page</a></div>'+
+    (platformName()==="Android App"?
+     '<p class="note">Prothombar install permission chaile "Allow" kore dio — ekbar-i lagbe.</p>':"");
+   var btn=$("updateNowBtn");
+   if(btn)btn.addEventListener("click",function(){doInAppUpdate(data);});
+  }
+  toast("🆕 Update available — More > Check for updates");
+  return data;
  }catch(e){
   if(el)el.textContent="❌ Check holo na: "+e.message+" — internet check kore abar try korun.";
+  return null;
  }
 };
+async function autoCheckUpdates(){
+ try{
+  var saved=localStorage.getItem("jisanPrimeHub.updateAvailable");
+  if(saved){window.__jphUpdateAvailable=true;refreshUpdateBadge();}
+  var last=+localStorage.getItem("jisanPrimeHub.updateCheckAt")||0;
+  if(Date.now()-last<12*60*60*1000)return;
+ }catch(e){}
+ await checkUpdates(false);
+}
+window.__jphUpdate={APP_VERSION:APP_VERSION,BUILD_TIME:BUILD_TIME,
+ checkUpdates:checkUpdates,autoCheckUpdates:autoCheckUpdates,
+ updateAvailableFor:updateAvailableFor,refreshUpdateBadge:refreshUpdateBadge};
 window.__jphModal={openGuideModal:openGuideModal,openBackupModal:openBackupModal,
  openSettings:openSettings,openAppearance:openAppearance,openUpdates:openUpdates,
  openReportBug:openReportBug,openVaultModal:openVaultModal,openApiModal:openApiModal,
@@ -3188,7 +3316,7 @@ document.addEventListener("DOMContentLoaded",function(){
  setTimeout(function(){buildNav();renderAll();
   var sp=state.settings&&state.settings.startupPage;
   showView(["hub","accounts","broadcast","compare","more"].indexOf(sp)>-1?sp:"hub");
-  armAutoLock();},0);
+  armAutoLock();autoCheckUpdates();},0);
 });
 })();
 
