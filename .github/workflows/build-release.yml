@@ -98,6 +98,10 @@ jobs:
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
+      # Native isolated-login plugin: per-account WebView profiles.
+      - name: Inject Android isolated-login plugin
+        run: node scripts/inject-android-plugin.mjs
+
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 
