@@ -1,4 +1,4 @@
-/* JisAn Prime Hub v1.0.1 — Developed by Jisan Khan. Preload bridge (only API the renderer gets). */
+/* JisAn Prime Hub v1.0.2 — Developed by Jisan Khan. Preload bridge (only API the renderer gets). */
 "use strict";
 const { contextBridge, ipcRenderer } = require("electron");
 
