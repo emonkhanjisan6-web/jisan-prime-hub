@@ -14,7 +14,7 @@
 a{color:var(--teal2)}button,input,select,textarea{font:inherit}button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:262px;flex:0 0 262px;padding:22px 16px;border-right:1px solid var(--line);background:rgba(7,20,30,.82);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:16px}
+.sidebar{width:284px;flex:0 0 284px;padding:20px 15px;overflow-y:auto;border-right:1px solid var(--line);background:rgba(7,20,30,.82);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:16px}
 .brand{display:flex;gap:12px;align-items:center}
 .logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#042f2e,#0b1220);border:1px solid var(--teal);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--gold2);position:relative;flex:0 0 auto}
 .logo::after{content:"✦";position:absolute;top:-8px;right:-6px;font-size:16px;color:var(--gold2)}
@@ -24,7 +24,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .nav button:hover{background:var(--card);border-color:var(--line)}
 .nav button.active{background:linear-gradient(90deg,rgba(20,184,166,.28),rgba(245,158,11,.16));border-color:var(--teal)}
 .sidefoot{margin-top:auto;color:var(--muted);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
-.main{flex:1;min-width:0;padding:26px 28px 90px;max-width:1280px;margin:0 auto;width:100%}
+.main{flex:1;min-width:0;padding:16px 26px 90px;max-width:1280px;margin:0 auto;width:100%}
 .hero{border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(135deg,rgba(20,184,166,.20),rgba(245,158,11,.10) 55%,rgba(14,34,48,.9));box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .hero h2{font-size:clamp(28px,4.5vw,46px);margin:0 0 8px}
 .hero .tag{font-size:clamp(16px,2.4vw,21px);color:var(--gold2);font-weight:750;margin:0}
@@ -83,11 +83,54 @@ footer.appfoot{margin-top:34px;border-top:1px solid var(--line);padding-top:18px
 details{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 18px;margin:10px 0}
 summary{cursor:pointer;font-weight:800}details p{color:var(--muted);line-height:1.75}
 ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:var(--text)}
+
+/* Prime interior */
+.topbar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;padding:10px 0 14px;background:linear-gradient(180deg,rgba(7,16,24,.96),rgba(7,16,24,.82));backdrop-filter:blur(8px)}
+.topbar .grow{flex:1;min-width:120px}.topbar input{border-radius:999px;padding:12px 18px}
+.platformbadge{white-space:nowrap}
+.addacc{width:100%;padding:14px;font-size:16px;border-radius:14px}
+.sidehead{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:var(--muted);margin:6px 2px 0}
+#sideAccounts{display:flex;flex-direction:column;gap:6px}
+.sideacc{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--text);padding:9px 10px;border-radius:14px}
+.sideacc:hover{background:var(--card);border-color:var(--line)}
+.sideacc.active{background:linear-gradient(90deg,rgba(20,184,166,.30),rgba(245,158,11,.14));border-color:var(--teal)}
+.avatar{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;flex:0 0 auto;text-shadow:0 1px 3px rgba(0,0,0,.5);position:relative}
+.avatar.big{width:56px;height:56px;font-size:24px;border-radius:16px}
+.sdot{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;border:2.5px solid #0b1a24;background:#64748b}
+.sdot.on{background:var(--ok)}
+.sideacc .nm{font-weight:750;font-size:14.5px;word-break:break-word;line-height:1.3}
+.sideacc .pv{color:var(--muted);font-size:12px}
+.sideempty{color:var(--muted);font-size:13px;line-height:1.65;border:1.5px dashed var(--line);border-radius:13px;padding:12px}
+.profile{display:flex;gap:11px;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.profile .avatar{background:linear-gradient(145deg,#0f766e,#b45309)}
+.profile .nm{font-weight:850}.profile .pv{color:var(--muted);font-size:12px;line-height:1.5}
+.cardhead{display:flex;gap:13px;align-items:center;margin-bottom:10px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:850;border:1px solid var(--gold);color:var(--gold2);background:rgba(245,158,11,.12);margin-left:6px}
+.badge.teal{border-color:var(--teal);color:var(--teal2);background:rgba(20,184,166,.12)}
+#mobileAccounts{display:none}
+.wsbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:10px 12px}
+.wsbar .iconbtn{width:42px;height:42px;border-radius:12px;background:#081722;border:1px solid var(--line);color:var(--text);font-size:17px;font-weight:900}
+.wsbar .iconbtn:disabled{opacity:.35;cursor:not-allowed}
+.wsaddr{flex:1;min-width:170px;background:#081722;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wsaddr b{color:var(--text)}
+.spinner{display:none;width:19px;height:19px;border:3px solid var(--line);border-top-color:var(--teal2);border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}
+.spinner.on{display:block}@keyframes spin{to{transform:rotate(360deg)}}
+#wsStage{position:relative;height:calc(100vh - 215px);min-height:430px;background:#0a1826;border:1px solid var(--line);border-top:none;border-radius:0 0 16px 16px;overflow:auto}
+.wsfallback{max-width:640px;margin:34px auto;padding:28px;text-align:center}
+.wsfallback .avatar{margin:0 auto 14px}
+.providergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+.provtile{background:#081722;border:2px solid var(--line);color:var(--text);border-radius:15px;padding:13px 8px;font-weight:800;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.provtile .avatar{width:44px;height:44px}
+.provtile.sel{border-color:var(--gold);background:rgba(245,158,11,.13);box-shadow:0 0 0 2px rgba(245,158,11,.35)}
+table.limits{width:100%;border-collapse:collapse;font-size:14px}
+table.limits th,table.limits td{border:1px solid var(--line);padding:10px 12px;text-align:left;line-height:1.6;vertical-align:top}
+table.limits th{background:#081722;color:var(--gold2)}
+.modal{max-width:680px}
 @media(max-width:900px){.sidebar{display:none}.main{padding:18px 15px 104px}.stats{grid-template-columns:repeat(2,1fr)}
 .compare.c2,.compare.c3,.compare.c4{grid-template-columns:1fr}.apiwrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}
 .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,18,28,.97);border-top:1px solid var(--teal);padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:4px;overflow-x:auto}
 .bottomnav button{flex:1 0 auto;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:11px;padding:8px 9px;font-size:12px;font-weight:750;white-space:nowrap}
-.bottomnav button.active{background:rgba(20,184,166,.24);color:#fff;border-color:var(--teal)}#toasts{bottom:86px}}
+.bottomnav button.active{background:rgba(20,184,166,.24);color:#fff;border-color:var(--teal)}#toasts{bottom:86px}#mobileAccounts{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px}.macc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:11px 10px;max-width:104px;font-size:12px;font-weight:750}.macc span{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.providergrid{grid-template-columns:repeat(3,1fr)}#wsStage{height:calc(100vh - 265px);min-height:380px}.topbar .platformbadge{display:none}}
 </style>
 </head>
 <body>
@@ -104,29 +147,57 @@ ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:va
 <aside class="sidebar" aria-label="Main menu">
  <div class="brand"><div class="logo" aria-hidden="true">J</div><div><h1>JisAn Prime Hub</h1><p>Developed by Jisan Khan</p></div></div>
  <nav class="nav" id="sideNav"></nav>
- <div class="sidefoot"><b style="color:var(--gold2)">Jisan Khan</b><br>
-  Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a><br>
+ <button class="btn gold addacc" id="sideAddBtn" type="button">＋ Add Account</button>
+ <div class="sidehead">ACCOUNTS — ACCOUNT-E CLICK KORLEI LOGIN KHULBE</div>
+ <div id="sideAccounts"></div>
+ <div class="profile"><div class="avatar" aria-hidden="true">J</div>
+  <div><div class="nm">Jisan Khan</div>
+  <div class="pv">Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a><br>
   GitHub: <a href="https://github.com/emonkhanjisan6-web" target="_blank" rel="noopener">emonkhanjisan6-web</a><br>
-  YouTube: Lyrics status @itzemon_khan</div>
+  YouTube: Lyrics status @itzemon_khan</div></div></div>
 </aside>
 <main class="main">
+ <div class="topbar">
+  <div class="grow"><input id="topSearch" placeholder="🔍 Account search korun… (naam / email / provider)" aria-label="Account search"></div>
+  <span class="pill platformbadge" id="platformBadge">🌐 Website</span>
+  <button class="btn gold" id="topBroadcastBtn" type="button">📣 Broadcast</button>
+  <button class="btn ghost" id="topLockBtn" type="button">🔒 Lock</button>
+ </div>
+
+
+ <section class="view" id="view-hub">
  <header class="hero">
   <h2>✦ JisAn Prime Hub</h2>
   <p class="tag">One app. Every AI account. Zero tab chaos.</p>
   <p class="bn">Ek app-e shob AI account — tab-er jhamela shesh! Account add korun, ek click-e official site khulun, ek prompt shob jaygay pathan, answer compare korun.</p>
   <p class="bn"><b style="color:var(--text)">Developed by Jisan Khan</b> · Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web · YouTube: Lyrics status @itzemon_khan</p>
  </header>
-
- <section class="view" id="view-hub">
+  <div id="mobileAccounts" aria-label="Amar account"></div>
   <div class="stats" id="stats"></div>
   <h2>🏠 Hub / Dashboard — Amar Account Shob</h2>
-  <p class="sub">Unlimited account add korun. <b>Open</b> chaple official site khulbe — login shekhanei korben. Ei app kokhono apnar password chay na, rakheo na.</p>
+  <p class="sub">Unlimited account add korun. Account-e click korlei <b>login workspace</b> khulbe — PC app-e app-er bhitorei alada alada login thakbe, website/APK-te official site notun tab-e khulbe. Ei app kokhono apnar password chay na, rakheo na.</p>
   <div class="toolbar">
    <div class="grow"><label for="accSearch">Search / Khujun</label><input id="accSearch" placeholder="Naam, email label, provider likhe khujun…"></div>
    <div style="min-width:190px"><label for="accFilter">Provider filter</label><select id="accFilter"></select></div>
    <button class="btn gold" id="addAccountBtn">＋ Account Add Korun</button>
   </div>
   <div id="accountGrid" class="grid"></div><div id="accountEmpty"></div>
+ </section>
+
+
+ <section class="view" id="view-workspace">
+  <div class="wsbar">
+   <button class="iconbtn" id="wsBackBtn" type="button" title="Back / Pichone" aria-label="Back">←</button>
+   <button class="iconbtn" id="wsFwdBtn" type="button" title="Forward / Shamne" aria-label="Forward">→</button>
+   <button class="iconbtn" id="wsReloadBtn" type="button" title="Reload / Abar load" aria-label="Reload">↻</button>
+   <button class="iconbtn" id="wsHomeBtn" type="button" title="Home / Provider-er prothom page" aria-label="Home">⌂</button>
+   <div class="spinner" id="wsSpinner" aria-hidden="true"></div>
+   <div class="wsaddr" id="wsAddr"><b>Workspace</b></div>
+   <button class="btn ghost small" id="wsBrowserBtn" type="button">🌐 Browser-e khulun</button>
+   <button class="btn ghost small" id="wsEditBtn" type="button">✏️ Edit</button>
+   <button class="btn danger small" id="wsLogoutBtn" type="button">🚪 Logout / Session clear</button>
+  </div>
+  <div id="wsStage"><div class="wsfallback" id="wsFallback"></div></div>
  </section>
 
  <section class="view" id="view-broadcast">
@@ -136,11 +207,12 @@ ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:va
    <label for="bcPrompt">Apnar prompt / proshno</label>
    <textarea id="bcPrompt" rows="5" placeholder="Ekhane prompt likhun… jemon: Banglay ekta chhoto golpo lekho"></textarea>
    <div class="actions"><button class="btn gold" id="bcCopyBtn">📋 Copy Prompt</button>
+   <button class="btn" id="bcOpenSelectedBtn" type="button">🚀 Open Selected Accounts</button>
    <button class="btn ghost" id="bcSelectAllBtn">Shob tick din</button>
    <button class="btn ghost" id="bcClearSelBtn">Tick shoriye din</button></div>
    <h3 style="margin:20px 0 4px">Kon account-e pathaben? Tick din:</h3>
    <div id="bcAccounts"></div>
-   <div class="warn" style="margin-top:14px"><b>Popup blocker note:</b> Browser ekshathe onek tab khulte dey na — tai prottek account-er Open button alada kore chapte hobe. Eta browser-er niyom, app-er problem na.</div>
+   <div class="warn" style="margin-top:14px"><b>PC app-e:</b> Open Selected chaple prompt copy hoye selected account gulo ekta ekta kore app-er bhitore khulbe — sidebar theke account bodle paste korun. <b>Website/APK-te:</b> browser ekshathe onek tab khulte dey na (popup blocker) — prottek Open alada kore chapte hobe.</div>
    <h3 style="margin:20px 0 4px">Selected account khulun:</h3>
    <div id="bcOpenBtns" class="actions"></div>
   </div>
@@ -223,8 +295,25 @@ ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:va
    <div class="actions"><button class="btn gold" id="exportBtn">⬇️ Export Backup (JSON)</button>
    <button class="btn ghost" id="importBtn">⬆️ Import Backup</button>
    <input type="file" id="importFile" accept="application/json,.json" style="display:none" aria-label="Backup file select korun"></div></div>
-  <div class="panel"><h3>🌐 Proxy / Timezone note niye shotti kotha</h3>
-   <div class="warn">Account-e proxy note ar timezone note shudhu <b>mone rakhar jonno lekha note</b>. Web version-e egulo apnar internet traffic route kore na, IP ba timezone-o bodlay na. Browser diye seta kora jay na — tai app eta fake kore bole na.</div></div>
+  <div class="panel"><h3>🚪 Login Session — Logout / Clear</h3>
+   <p class="note" id="sessionNote"></p>
+   <div class="toolbar"><div class="grow"><label for="sessionAccount">Kon account-er session clear korben?</label><select id="sessionAccount"></select></div>
+   <button class="btn danger" id="clearOneSessionBtn" type="button">Ekta session clear</button>
+   <button class="btn danger" id="clearAllSessionsBtn" type="button">Shob session clear</button></div>
+   <p class="note">Session clear korle oi account abar login chaibe. Account list muche jabe na.</p></div>
+  <div class="panel"><h3>☁️ WebDAV Backup — Nijer Server-e Backup</h3>
+   <p class="note">Apnar nijer WebDAV server (Nextcloud, ownCloud, Koofr ityadi) thakle backup file shekhane upload/download korte paren. <b>Password save hoy na</b> — shudhu ekhonkar use-er jonno, kaj shesh hole box khali hoye jabe. API key ar proxy password backup-e jabe na.</p>
+   <div class="field"><label for="davUrl">WebDAV URL (folder ba file-er link)</label><input id="davUrl" placeholder="https://apnar-server.com/remote.php/dav/files/username/"></div>
+   <div class="two">
+    <div class="field"><label for="davUser">Username</label><input id="davUser" autocomplete="off" placeholder="WebDAV username"></div>
+    <div class="field"><label for="davPass">Password / app password (save hobe na)</label><input id="davPass" class="masked" autocomplete="off" placeholder="••••••••"></div>
+   </div>
+   <div class="actions"><button class="btn gold" id="davUploadBtn" type="button">⬆️ WebDAV-e Upload</button>
+   <button class="btn ghost" id="davDownloadBtn" type="button">⬇️ WebDAV theke Download / Import</button>
+   <span class="note" id="davStatus" aria-live="polite"></span></div>
+   <div class="warn"><b>CORS note:</b> Kichu WebDAV server browser/website theke shoja access dey na (CORS block). Tokhon error dekhabe — PC app theke try korun, ba server-e CORS allow korun. App eta lukay na.</div></div>
+  <div class="panel"><h3>🌐 Proxy niye shotti kotha — PC vs Website/APK</h3>
+   <div class="warn"><b>PC app-e:</b> account-e proxy dile (http/https/socks5) oi account-er login workspace shotti oi proxy diye cholbe. <b>Website/APK-te:</b> browser/app diye per-account proxy chalano jay na — shekhane proxy field shudhu note. Timezone field shob jaygay shudhu note. App eta fake kore bole na.</div></div>
   <div class="panel"><h3>🗑️ Reset — Shob Data Muche Felun</h3>
    <p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup export kore nin.</p>
    <button class="btn danger" id="resetBtn">Reset All Data</button></div>
@@ -233,34 +322,56 @@ ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:va
  <section class="view" id="view-guide">
   <h2>📖 Guide — Sohoj Banglay Step by Step</h2>
   <p class="sub">Prothom bar use korchen? Niche step gulo porlei shob bujhe jaben. PC app, Android APK ar website — tin jaygatei ek-i app, ek-i niyom.</p>
-  <div class="panel"><h3>1️⃣ Account add kora</h3><ol class="steps">
-   <li><b>Hub</b> page-e jan, <b>＋ Account Add Korun</b> chapu n.</li>
-   <li>Naam din (jemon: Amar Muse 1), email/label likhun (shudhu mone rakhar jonno — password kokhonoi na).</li>
-   <li>Provider select korun (Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Perplexity, Manus, ba Custom URL).</li>
-   <li>Chaile color, proxy note, timezone note din. <b>Save</b> chapu n.</li></ol></div>
-  <div class="panel"><h3>2️⃣ Account khola / login</h3><ol class="steps">
-   <li>Account card-e <b>Open</b> chapu n — official site khulbe (PC app-e apnar browser-e khulbe).</li>
-   <li>Login shei official site-ei korun. Ei app-e kono login/password box nai.</li>
-   <li>Ekadhik account thakle alada browser profile use korle subidha hobe.</li></ol></div>
-  <div class="panel"><h3>3️⃣ Broadcast — ek prompt shob AI-te</h3><ol class="steps">
+  <div class="panel"><h3>1️⃣ Account add kora (Add Account)</h3><ol class="steps">
+   <li>Left sidebar-er (phone-e Hub page-er) <b>＋ Add Account</b> button chapu n.</li>
+   <li>Provider-er tile select korun: <b>Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Perplexity, Manus</b> ba <b>Custom</b>.</li>
+   <li>Naam din (jemon: Amar Muse 1), email/label likhun — shudhu mone rakhar jonno, <b>password kokhonoi na</b>.</li>
+   <li>Custom hole URL din. Chaile color, proxy, timezone note din. <b>Save</b> chapu n. Unlimited account hobe — ek-i provider-er onek account-o hobe.</li></ol></div>
+  <div class="panel"><h3>2️⃣ PC app-e app-er bhitore login (asol moja) 🖥️</h3><ol class="steps">
+   <li>Left sidebar-e account-er naam-e click korun — <b>login workspace app-er bhitorei khulbe</b>.</li>
+   <li>Official site-er login page asbe. Shekhanei login korun (Google login popup-o bhitorei khulbe).</li>
+   <li>Prottek account-er login <b>alada alada save</b> thake — ek-i Muse-er 5 ta account thakleo 5 tai login thakbe, ekta arekta-ke logout korbe na.</li>
+   <li>Upor-er toolbar-e <b>← Back, → Forward, ↻ Reload, ⌂ Home</b> ache. <b>🌐 Browser-e khulun</b> dile baire browser-e khulbe.</li>
+   <li>Logout korte <b>🚪 Logout / Session clear</b> chapu n — shudhu oi account-tai logout hobe.</li></ol></div>
+  <div class="panel"><h3>3️⃣ Website / Android APK-te login 🌐📱</h3><ol class="steps">
+   <li>Account-e click korun — workspace panel khulbe.</li>
+   <li><b>🚀 Open &amp; Login</b> button chapu n — official site notun tab-e (APK-te phone-er browser-e) khulbe, shekhane login korun.</li>
+   <li><b>Keno bhitore khule na?</b> Website ar phone app diye onno site app-er bhitore dhukiye alada login rakha jay na — site gulo nijei block kore dey. Tai app broken/fake page dekhay na, shoja shotti bole dey.</li>
+   <li>Ekadhik account-er jonno alada browser profile use korle subidha hobe. <b>PC app-e ei problem nai.</b></li></ol></div>
+  <div class="panel"><h3>4️⃣ Proxy — PC app-e shotti kaj kore</h3><ol class="steps">
+   <li>Account add/edit-e proxy likhun ei format-e: <b>socks5://host:port</b> ba <b>http://host:port</b> ba <b>https://host:port</b>.</li>
+   <li>Proxy-te username/password thakle: <b>socks5://username:password@host:port</b></li>
+   <li>PC app-e oi account-er workspace oi proxy diyei cholbe. Onno account-e effect porbe na.</li>
+   <li>Website/APK-te proxy shudhu note — traffic route hobe na. Proxy password dile seta ei device-ei save thake, backup-e jay na.</li></ol></div>
+  <div class="panel"><h3>5️⃣ Broadcast — ek prompt shob AI-te</h3><ol class="steps">
    <li><b>Broadcast</b> page-e prompt likhun, account tick din.</li>
-   <li><b>Copy Prompt</b> chapu n, tarpor prottek <b>Open</b> ekta ekta kore chapu n (browser ekshathe onek tab khulte dey na).</li>
-   <li>Prottek site-e paste kore answer nin, Compare Board-e paste korun, <b>Winner</b> mark kore <b>Notebook-e Save</b> korun.</li></ol></div>
-  <div class="panel"><h3>4️⃣ API key diye chat (BYOK)</h3><ol class="steps">
+   <li><b>🚀 Open Selected Accounts</b> chapu n — prompt copy hobe, PC app-e account gulo ekta ekta kore bhitore khulbe. Sidebar theke account bodle paste korun.</li>
+   <li>Website/APK-te prottek <b>Open</b> alada kore chapte hobe (browser popup blocker).</li>
+   <li>Answer gulo Compare Board-e paste korun, <b>🏆 Winner</b> mark kore <b>Notebook-e Save</b> korun.</li></ol></div>
+  <div class="panel"><h3>6️⃣ API key diye chat (BYOK)</h3><ol class="steps">
    <li><b>API Studio</b>-te provider preset select korun (OpenRouter, Groq, DeepSeek, OpenAI, Gemini, Ollama local, Custom).</li>
    <li>Provider-er website theke nijer API key baniye bosan. Model chaile bodlate paren.</li>
-   <li><b>Remember</b> tick na dile key page bondho korlei chole jabe (nirapod).</li>
+   <li><b>Remember</b> tick na dile key page bondho korlei chole jabe (nirapod, default off).</li>
    <li>Message likhe <b>Send</b> chapu n. Key shudhu select kora provider-er kachei jabe.</li></ol></div>
-  <div class="panel"><h3>5️⃣ PIN lock ar backup</h3><ol class="steps">
-   <li><b>Privacy</b> page-e PIN set korun — porer bar app khulle PIN chaibe.</li>
-   <li><b>Export Backup</b> diye majhe majhe JSON save rekhe din.</li>
-   <li>Notun phone/PC-te <b>Import Backup</b> diye shob ferot anu n.</li></ol></div>
+  <div class="panel"><h3>7️⃣ PIN, backup ar WebDAV</h3><ol class="steps">
+   <li><b>Privacy</b> page-e PIN set korun — porer bar app khulle PIN chaibe. Upor-er <b>🔒 Lock</b> diye ekhoni lock hobe.</li>
+   <li><b>Export Backup</b> diye JSON save rakhun; notun phone/PC-te <b>Import Backup</b> diye ferot anu n.</li>
+   <li>Nijer WebDAV server thakle <b>Privacy → WebDAV Backup</b> diye shoja server-e upload/download korun. Password save hoy na.</li>
+   <li>Login session muche felte <b>Privacy → Login Session</b> theke ekta ba shob clear korun (PC app).</li></ol></div>
+  <div class="panel"><h3>📊 Platform onujayi ki ki shotti kaj kore</h3>
+   <table class="limits"><tr><th>Feature</th><th>🖥️ PC App (EXE)</th><th>🌐 Website</th><th>📱 Android APK</th></tr>
+   <tr><td>App-er bhitore login</td><td>✅ Ha — prottek account alada login save thake</td><td>❌ Na — notun tab-e official site</td><td>❌ Na — phone-er browser-e official site</td></tr>
+   <tr><td>Ek-i provider-er onek account ekshathe login</td><td>✅ Ha — unlimited, alada alada session</td><td>⚠️ Alada browser profile lagbe</td><td>⚠️ Ekta kore login thakbe</td></tr>
+   <tr><td>Per-account proxy</td><td>✅ Ha — shotti proxy diye chole</td><td>❌ Shudhu note</td><td>❌ Shudhu note</td></tr>
+   <tr><td>Broadcast, API Studio, Templates, Notebook, PIN, Backup, WebDAV</td><td>✅ Shob</td><td>✅ Shob</td><td>✅ Shob</td></tr></table></div>
   <h3 style="margin:22px 0 6px">❓ FAQ — Shadharon Proshno</h3>
-  <details><summary>Ei app ki amar password rakhe?</summary><p>Na, kokhonoi na. App-e password deowar kono box-e nai. Login shudhu official site-e.</p></details>
-  <details><summary>Proxy note dile ki IP bodle jabe?</summary><p>Na. Proxy/timezone field shudhu note — traffic route kore na, IP/timezone bodlay na. App eta shoja bole dey, fake kore na.</p></details>
-  <details><summary>Data kothay thake? Internet lage?</summary><p>Data ei device-ei (localStorage) thake. Website version ekbar load hole offline-o khulbe. Kintu AI site khulte ar API chat-e internet lagbe.</p></details>
-  <details><summary>Ekshathe shob account khule na keno?</summary><p>Browser-er popup blocker ekshathe onek tab khulte dey na. Prottek Open alada kore chapte hoy.</p></details>
-  <details><summary>API key ki nirapod?</summary><p>Key shudhu select kora provider-er kache jay. Remember tick na dile save-e hoy na, backup-eo jay na. Shared computer-e key bosaben na.</p></details>
+  <details><summary>Ei app ki amar password rakhe?</summary><p>Na, kokhonoi na. Account add-e password deowar kono box-e nai. Login official site-er page-ei hoy — PC app-e shei page app-er bhitore khule, kintu password app dekheo na, rakheo na. Login cookie PC app-e prottek account-er alada jaygay save thake, jate abar login na lage.</p></details>
+  <details><summary>PC app-e ek-i Muse-er onek account login thakbe?</summary><p>Ha. Prottek account-er alada session — 5 ta Muse account add korle 5 tai alada login thakbe. Sidebar theke click kore bodle bodle use korun.</p></details>
+  <details><summary>Website/APK-te bhitore login khule na keno?</summary><p>Browser ar phone app diye onno site bhitore dhukiye alada login rakha jay na, site gulo block kore. Tai website/APK-te official site tab/browser-e khule. Bhitore login chaile PC app use korun.</p></details>
+  <details><summary>Proxy dile ki shotti IP bodle jabe?</summary><p>PC app-e ha — oi account-er workspace proxy diye cholbe. Website/APK-te na, shekhane proxy shudhu note. Timezone shob jaygay shudhu note.</p></details>
+  <details><summary>Logout kivabe korbo?</summary><p>Workspace-er upor-e 🚪 Logout / Session clear chapu n, ba Privacy page theke ekta/shob session clear korun (PC app). Website/APK-te official site thekei logout korte hobe.</p></details>
+  <details><summary>Data kothay thake? Internet lage?</summary><p>Account/template/note/chat ei device-ei (localStorage) thake. Login session PC app-e ei PC-tei thake. AI site khulte ar API chat-e internet lagbe.</p></details>
+  <details><summary>API key / WebDAV password ki nirapod?</summary><p>API key shudhu select kora provider-er kache jay; Remember tick na dile save hoy na. WebDAV password kokhonoi save hoy na, shudhu ekhonkar upload/download-e use hoy. Dutoi backup file-e jay na.</p></details>
   <details><summary>PIN vule gele ki hobe?</summary><p>PIN hash hoye thake, ferot paowa jay na. Browser/app data clear korle reset hobe — tai backup rekhe din.</p></details>
   <div class="panel" style="margin-top:20px"><h3>ℹ️ About / Porichiti</h3>
    <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.0<br>
@@ -289,18 +400,19 @@ ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:va
 <nav class="bottomnav" id="bottomNav" aria-label="Mobile menu"></nav>
 
 <div class="modalbg" id="accountModal" role="dialog" aria-modal="true">
- <div class="modal"><h3 id="accModalTitle">Account Add Korun</h3>
+ <div class="modal"><h3 id="accModalTitle">＋ Add Account — Account Add Korun</h3>
+  <div class="field"><label>Provider select korun *</label><div class="providergrid" id="providerGrid"></div></div>
   <div class="field"><label for="fAccName">Account naam *</label><input id="fAccName" placeholder="Jemon: Amar Muse 1"></div>
   <div class="field"><label for="fAccLabel">Email / label (shudhu mone rakhar jonno, password na)</label><input id="fAccLabel" placeholder="Jemon: amarname@gmail.com"></div>
-  <div class="two">
-   <div class="field"><label for="fAccProvider">Provider</label><select id="fAccProvider"></select></div>
-   <div class="field"><label for="fAccColor">Color</label><input type="color" id="fAccColor" value="#14b8a6" style="height:46px;padding:5px"></div></div>
+  <div class="field"><label for="fAccProvider">Provider (upor-er tile thekeo select hobe)</label><select id="fAccProvider"></select></div>
+  <div class="field"><label for="fAccColor">Account color</label><input type="color" id="fAccColor" value="#14b8a6" style="height:46px;padding:5px"></div>
   <div class="field" id="fAccUrlWrap"><label for="fAccUrl">Custom URL *</label><input id="fAccUrl" placeholder="https://example.com"></div>
   <div class="two">
-   <div class="field"><label for="fAccProxy">Proxy note (shudhu note)</label><input id="fAccProxy" placeholder="Jemon: office proxy"></div>
+   <div class="field"><label for="fAccProxy">Proxy (PC app-e shotti kaj korbe)</label><input id="fAccProxy" placeholder="socks5://host:port ba http://user:pass@host:port"></div>
    <div class="field"><label for="fAccTz">Timezone note (shudhu note)</label><input id="fAccTz" placeholder="Jemon: Asia/Dhaka"></div></div>
-  <p class="note">Proxy/timezone shudhu note — traffic route kore na.</p>
+  <p class="note">🖥️ PC app-e proxy shotti kaj korbe (oi account-er workspace proxy diye cholbe). 🌐📱 Website/APK-te proxy shudhu note. Proxy password dile ei device-ei save thakbe, backup-e jabe na. Timezone shudhu note. <b>Account-er password ekhane kokhonoi diben na — login official page-ei hobe.</b></p>
   <div class="actions"><button class="btn gold" id="accSaveBtn">💾 Save Korun</button>
+  <button class="btn danger" id="accDeleteBtn" type="button" style="display:none">🗑 Delete Account</button>
   <button class="btn ghost" data-close="accountModal">Cancel / Batil</button></div>
  </div>
 </div>
@@ -332,15 +444,15 @@ ol.steps li{margin:9px 0;line-height:1.75;color:var(--muted)}ol.steps b{color:va
 "use strict";
 /* JisAn Prime Hub v1.0.0 — Developed by Jisan Khan. Original code, written from scratch. */
 var PROVIDERS=[
- {id:"muse",name:"Muse",url:"https://muse.ai"},
- {id:"chatgpt",name:"ChatGPT",url:"https://chatgpt.com"},
- {id:"gemini",name:"Gemini",url:"https://gemini.google.com"},
- {id:"claude",name:"Claude",url:"https://claude.ai"},
- {id:"deepseek",name:"DeepSeek",url:"https://chat.deepseek.com"},
- {id:"grok",name:"Grok",url:"https://grok.com"},
- {id:"perplexity",name:"Perplexity",url:"https://www.perplexity.ai"},
- {id:"manus",name:"Manus",url:"https://manus.im"},
- {id:"custom",name:"Custom URL",url:""}
+ {id:"muse",name:"Muse",url:"https://muse.ai",color:"#7c3aed",initial:"M"},
+ {id:"chatgpt",name:"ChatGPT",url:"https://chatgpt.com",color:"#059669",initial:"C"},
+ {id:"gemini",name:"Gemini",url:"https://gemini.google.com",color:"#2563eb",initial:"G"},
+ {id:"claude",name:"Claude",url:"https://claude.ai",color:"#ea580c",initial:"C"},
+ {id:"deepseek",name:"DeepSeek",url:"https://chat.deepseek.com",color:"#0891b2",initial:"D"},
+ {id:"grok",name:"Grok",url:"https://grok.com",color:"#111827",initial:"G"},
+ {id:"perplexity",name:"Perplexity",url:"https://www.perplexity.ai",color:"#0d9488",initial:"P"},
+ {id:"manus",name:"Manus",url:"https://manus.im",color:"#db2777",initial:"M"},
+ {id:"custom",name:"Custom URL",url:"",color:"#b45309",initial:"✦"}
 ];
 var API_PRESETS=[
  {id:"openrouter",name:"OpenRouter",base:"https://openrouter.ai/api/v1",model:"openai/gpt-4o-mini"},
@@ -378,6 +490,8 @@ if(!state.accounts)state=seedData();
 if(!state.activeChatId&&state.chats.length)state.activeChatId=state.chats[0].id;
 var memoryKey=state.api&&state.api.remember?(state.api.savedKey||""):"";
 var editingAccountId="",editingTplId="",editingNoteId="",confirmCb=null;
+var IS_ELECTRON=!!(window.jisanPrime&&window.jisanPrime.isElectron);
+var currentView="hub",currentWsId="",wsOpened={};
 var bcSelected={},cmpWinner=-1,cmpData=[{t:"",b:""},{t:"",b:""},{t:"",b:""},{t:"",b:""}];
 function save(){
  var copy=JSON.parse(JSON.stringify(state));
@@ -403,8 +517,11 @@ function askConfirm(title,msg,cb){
  $("confirmTitle").textContent=title;$("confirmMsg").textContent=msg;confirmCb=cb;
  $("confirmModal").classList.add("open");
 }
-function closeModal(id){$(id).classList.remove("open");}
-function openModal(id){$(id).classList.add("open");}
+function anyModalOpen(){return !!document.querySelector(".modalbg.open");}
+function closeModal(id){$(id).classList.remove("open");
+ if(currentView==="workspace"&&!anyModalOpen())sendWsBounds();}
+function openModal(id){$(id).classList.add("open");
+ if(IS_ELECTRON&&currentView==="workspace")window.jisanPrime.hideWorkspace();}
 
 /* ---------- Navigation ---------- */
 function buildNav(){
@@ -415,12 +532,16 @@ function buildNav(){
  });
 }
 function showView(id){
+ currentView=id;
  NAV.forEach(function(n){$("view-"+n.id).classList.toggle("active",n.id===id);});
+ $("view-workspace").classList.toggle("active",id==="workspace");
  document.querySelectorAll("[data-nav]").forEach(function(b){
   b.classList.toggle("active",b.getAttribute("data-nav")===id);});
- window.scrollTo({top:0,behavior:"smooth"});
+ if(IS_ELECTRON&&id!=="workspace")window.jisanPrime.hideWorkspace();
+ if(id!=="workspace")window.scrollTo({top:0,behavior:"smooth"});
  if(id==="broadcast")renderBroadcast();
- if(id==="privacy")renderPinState();
+ if(id==="privacy"){renderPinState();renderSessionPanel();}
+ renderSideAccounts();
 }
 
 /* ---------- Hub / Accounts ---------- */
@@ -433,8 +554,40 @@ function renderStats(){
  document.querySelectorAll("[data-goto]").forEach(function(b){
   b.addEventListener("click",function(){showView(b.getAttribute("data-goto"));});});
 }
+function accountProxy(a){return (a.proxy||a.proxyNote||"").trim();}
+function avatarHtml(a,big){
+ var p=providerById(a.provider);
+ return '<div class="avatar'+(big?" big":"")+'" style="background:'+esc(p.color)+
+  ';box-shadow:0 0 0 3px '+esc(a.color||"#14b8a6")+'" aria-hidden="true">'+esc(p.initial)+
+  '<span class="sdot'+(wsOpened[a.id]?" on":"")+'"></span></div>';
+}
+function renderSideAccounts(){
+ var box=$("sideAccounts");if(!box)return;
+ box.innerHTML=state.accounts.length===0?
+  '<div class="sideempty">Ekhono account nai 🌱<br>Upor-er <b>＋ Add Account</b> chapu n.</div>':
+  state.accounts.map(function(a){
+   var p=providerById(a.provider);
+   return '<button type="button" class="sideacc'+(currentView==="workspace"&&currentWsId===a.id?" active":"")+
+    '" data-sideacc="'+a.id+'">'+avatarHtml(a)+
+    '<span><span class="nm">'+esc(a.name)+'</span><br><span class="pv">'+esc(p.name)+
+    (accountProxy(a)?" · 🌐 proxy":"")+(wsOpened[a.id]?" · 🟢 session open":"")+"</span></span></button>";}).join("");
+ box.querySelectorAll("[data-sideacc]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-sideacc");});
+   if(a)openAccount(a);});});
+ var mob=$("mobileAccounts");
+ if(mob){
+  mob.innerHTML=state.accounts.map(function(a){
+   return '<button type="button" class="macc" data-mobacc="'+a.id+'">'+avatarHtml(a)+
+    "<span>"+esc(a.name)+"</span></button>";}).join("");
+  mob.querySelectorAll("[data-mobacc]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-mobacc");});
+    if(a)openAccount(a);});});
+ }
+}
 function renderAccounts(){
- renderStats();
+ renderStats();renderSideAccounts();
  var q=($("accSearch").value||"").toLowerCase(),f=$("accFilter").value;
  var list=state.accounts.filter(function(a){
   if(f!=="all"&&a.provider!==f)return false;
@@ -445,12 +598,16 @@ function renderAccounts(){
   var meta=[];
   if(a.label)meta.push("✉️ "+esc(a.label));
   meta.push("🔗 "+esc(url));
-  if(a.proxyNote)meta.push("🌐 Proxy note: "+esc(a.proxyNote)+" (shudhu note)");
-  if(a.tzNote)meta.push("🕐 Timezone note: "+esc(a.tzNote)+" (shudhu note)");
-  return '<article class="card"><span class="pill"><span class="dot" style="background:'+esc(a.color||"#14b8a6")+'"></span>'+esc(p.name)+'</span>'+
-   "<h3 style='margin-top:10px'>"+esc(a.name)+'</h3><div class="meta">'+meta.join("<br>")+"</div>"+
+  if(a.tzNote)meta.push("🕐 Timezone note: "+esc(a.tzNote));
+  var badges='<span class="pill">'+esc(p.name)+"</span>"+
+   (accountProxy(a)?'<span class="badge">🌐 Proxy'+(IS_ELECTRON?" on":" note")+"</span>":"")+
+   (wsOpened[a.id]?'<span class="badge teal">🟢 Session open</span>':"");
+  return '<article class="card"><div class="cardhead">'+avatarHtml(a,true)+
+   "<div><h3>"+esc(a.name)+"</h3>"+badges+"</div></div>"+
+   '<div class="meta">'+meta.join("<br>")+"</div>"+
    '<div class="actions">'+
-   '<button type="button" class="btn gold small" data-act="open" data-id="'+a.id+'">🚀 Open</button>'+
+   '<button type="button" class="btn gold small" data-act="open" data-id="'+a.id+'">'+
+   (IS_ELECTRON?"🔐 Login / Open":"🚀 Open & Login")+"</button>"+
    '<button type="button" class="btn ghost small" data-act="copy" data-id="'+a.id+'">📋 Copy link</button>'+
    '<button type="button" class="btn ghost small" data-act="edit" data-id="'+a.id+'">✏️ Edit</button>'+
    '<button type="button" class="btn danger small" data-act="del" data-id="'+a.id+'">🗑 Delete</button>'+
@@ -467,17 +624,76 @@ function renderAccounts(){
    else if(act==="edit")openAccountForm(a);
    else if(act==="del")askConfirm("Account delete korben?",'"'+a.name+'" muche jabe. Official site-er account muche jabe na, shudhu ei app theke shorbe.',function(){
      state.accounts=state.accounts.filter(function(x){return x.id!==a.id;});
-     delete bcSelected[a.id];save();renderAccounts();toast("Account delete hoyeche.");});
+     delete bcSelected[a.id];delete wsOpened[a.id];
+     if(IS_ELECTRON)window.jisanPrime.clearSession(a.id);
+     if(currentWsId===a.id){currentWsId="";showView("hub");}
+     save();renderAccounts();toast("Account delete hoyeche.");});
   });});
+}
+function currentWsAccount(){
+ return state.accounts.find(function(x){return x.id===currentWsId;})||null;
+}
+function sendWsBounds(){
+ if(!IS_ELECTRON||currentView!=="workspace"||!currentWsId||anyModalOpen())return;
+ var r=$("wsStage").getBoundingClientRect();
+ window.jisanPrime.setBounds(currentWsId,{
+  x:Math.round(r.left),y:Math.round(r.top),
+  width:Math.round(r.width),height:Math.round(r.height)});
 }
 function openAccount(a){
  var url=accountUrl(a);
  if(!url){toast("Ei account-er URL nai — Edit kore URL din.","err");return;}
+ currentWsId=a.id;
+ var p=providerById(a.provider);
+ $("wsAddr").innerHTML="<b>"+esc(a.name)+"</b> · "+esc(p.name)+" · "+esc(url);
+ $("wsBackBtn").disabled=true;$("wsFwdBtn").disabled=true;
+ showView("workspace");
+ if(IS_ELECTRON){
+  $("wsFallback").innerHTML='<div class="empty"><b>'+esc(a.name)+' khulche… ⏳</b><br>Login page load hocche app-er bhitore.</div>';
+  $("wsSpinner").classList.add("on");
+  window.jisanPrime.openAccount({id:a.id,url:url,proxy:accountProxy(a)}).then(function(){
+   wsOpened[a.id]=true;renderSideAccounts();sendWsBounds();
+   setTimeout(sendWsBounds,60);setTimeout(sendWsBounds,300);
+  }).catch(function(e){
+   $("wsSpinner").classList.remove("on");
+   toast("Workspace khola gelo na: "+(e&&e.message?e.message:e),"err");});
+ }else{
+  $("wsSpinner").classList.remove("on");
+  $("wsFallback").innerHTML=avatarHtml(a,true)+
+   "<h3 style='font-size:23px;margin:0 0 6px'>"+esc(a.name)+"</h3>"+
+   '<p class="note"><b>'+esc(p.name)+"</b>"+(a.label?" · "+esc(a.label):"")+"<br>"+esc(url)+"</p>"+
+   '<div class="warn" style="text-align:left"><b>Website/APK-te login tab/browser-e hobe.</b><br>'+
+   "Browser ar phone app diye onno site app-er bhitore dhukiye alada alada login rakha jay na — site gulo block kore dey. "+
+   "Tai ekhane fake/broken page dekhano hocche na.<br><br>"+
+   "🖥️ <b>PC app-e</b> ei account app-er bhitorei khulbe, login alada save thakbe — ek-i provider-er onek account ekshathe login thakbe.</div>"+
+   '<div class="actions" style="justify-content:center;margin-top:18px">'+
+   '<button type="button" class="btn gold" id="wsFallbackOpenBtn" style="font-size:16px;padding:14px 22px">🚀 Open & Login — Official Site</button>'+
+   '<button type="button" class="btn ghost" id="wsFallbackCopyBtn">📋 Link copy</button></div>'+
+   '<ol class="steps" style="text-align:left;max-width:480px;margin:18px auto 0">'+
+   "<li><b>Open & Login</b> chapu n — official site khulbe.</li>"+
+   "<li>Shekhanei login korun. Ei app password chay na.</li>"+
+   "<li>Fire eshe sidebar/card theke onno account khulun.</li></ol>";
+  $("wsFallbackOpenBtn").addEventListener("click",function(){openExternal(url,a.name);});
+  $("wsFallbackCopyBtn").addEventListener("click",function(){copyText(url,"Link copy hoyeche 📋");});
+ }
+}
+function openExternal(url,name){
+ if(IS_ELECTRON){window.jisanPrime.openExternal(url);toast((name||"Site")+" — browser-e khulche 🌐");return;}
  var w=window.open(url,"_blank","noopener");
  if(!w)toast("Browser tab khulte dilo na (popup blocker). Link copy kore nije khulun: "+url,"err");
- else toast(a.name+" — official site khulche. Login shekhanei korun.");
+ else toast((name||"Site")+" — official site khulche. Login shekhanei korun.");
 }
 function toggleCustomUrl(){$("fAccUrlWrap").style.display=$("fAccProvider").value==="custom"?"block":"none";}
+function renderProviderGrid(){
+ var sel=$("fAccProvider").value;
+ $("providerGrid").innerHTML=PROVIDERS.map(function(p){
+  return '<button type="button" class="provtile'+(p.id===sel?" sel":"")+'" data-prov="'+p.id+'">'+
+   '<span class="avatar" style="background:'+esc(p.color)+'">'+esc(p.initial)+"</span>"+esc(p.name)+"</button>";}).join("");
+ document.querySelectorAll("[data-prov]").forEach(function(b){
+  b.addEventListener("click",function(){
+   $("fAccProvider").value=b.getAttribute("data-prov");
+   toggleCustomUrl();renderProviderGrid();});});
+}
 function openAccountForm(a){
  editingAccountId=a?a.id:"";
  $("accModalTitle").textContent=a?"Account Edit Korun":"Account Add Korun";
@@ -485,8 +701,9 @@ function openAccountForm(a){
  $("fAccProvider").value=a?a.provider:"muse";
  $("fAccColor").value=a&&a.color?a.color:"#14b8a6";
  $("fAccUrl").value=a?a.customUrl||"":"";
- $("fAccProxy").value=a?a.proxyNote||"":"";$("fAccTz").value=a?a.tzNote||"":"";
- toggleCustomUrl();openModal("accountModal");$("fAccName").focus();
+ $("fAccProxy").value=a?accountProxy(a):"";$("fAccTz").value=a?a.tzNote||"":"";
+ $("accDeleteBtn").style.display=a?"":"none";
+ toggleCustomUrl();renderProviderGrid();openModal("accountModal");$("fAccName").focus();
 }
 function saveAccount(){
  var name=$("fAccName").value.trim();
@@ -494,14 +711,19 @@ function saveAccount(){
  var provider=$("fAccProvider").value,customUrl=$("fAccUrl").value.trim();
  if(provider==="custom"){
   if(!/^https?:\/\//i.test(customUrl)){toast("Custom URL https:// diye shuru hote hobe.","err");return;}}
+ var proxyVal=$("fAccProxy").value.trim();
+ if(proxyVal&&!/^(https?|socks5):\/\//i.test(proxyVal)&&!/^[^\s:@]+:\d+$/.test(proxyVal)){
+  toast("Proxy format thik nai. Jemon: socks5://host:port ba http://user:pass@host:port","err");return;}
  var data={name:name,label:$("fAccLabel").value.trim(),provider:provider,
   color:$("fAccColor").value,customUrl:customUrl,
-  proxyNote:$("fAccProxy").value.trim(),tzNote:$("fAccTz").value.trim()};
+  proxy:proxyVal,proxyNote:proxyVal,tzNote:$("fAccTz").value.trim()};
  if(editingAccountId){
   var a=state.accounts.find(function(x){return x.id===editingAccountId;});
   if(a)Object.assign(a,data);toast("Account update hoyeche ✅");
  }else{data.id=uid();state.accounts.push(data);toast("Account add hoyeche ✅");}
  save();closeModal("accountModal");renderAccounts();
+ if(IS_ELECTRON&&editingAccountId&&currentWsId===editingAccountId){
+  var upd=currentWsAccount();if(upd)openAccount(upd);}
 }
 
 /* ---------- Broadcast & Compare ---------- */
@@ -531,6 +753,23 @@ function renderBcOpenBtns(){
   b.addEventListener("click",function(){
    var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-bcopen");});
    if(a)openAccount(a);});});
+}
+async function openSelectedAccounts(){
+ var sel=state.accounts.filter(function(a){return bcSelected[a.id];});
+ if(sel.length===0){toast("Age account tick din.","err");return;}
+ var prompt=$("bcPrompt").value.trim();
+ if(prompt)copyText(prompt,"Prompt copy hoyeche — prottek account-e paste korun 📋");
+ if(IS_ELECTRON){
+  for(var i=0;i<sel.length;i++){
+   openAccount(sel[i]);
+   toast("Khulche ("+(i+1)+"/"+sel.length+"): "+sel[i].name+" — paste kore sidebar theke porer-ta nin.");
+   await new Promise(function(r){setTimeout(r,950);});
+  }
+  toast("Shob selected account khola hoyeche ✅ Sidebar theke bodle bodle paste korun.");
+ }else{
+  toast("Website/APK-te browser ekshathe onek tab khulte dey na — niche prottek Open alada kore chapu n.","err");
+  renderBcOpenBtns();
+ }
 }
 function renderCompare(){
  var count=parseInt($("cmpCount").value,10)||2;
@@ -745,42 +984,110 @@ async function verifyCurrentPin(){
 function lockNow(){
  if(!state.pinHash){toast("Age PIN set korun, tarpor lock hobe.","err");return;}
  $("lockPin").value="";$("lockMsg").textContent="";
+ if(IS_ELECTRON)window.jisanPrime.hideWorkspace();
  $("lockScreen").classList.add("open");$("lockPin").focus();
 }
 async function unlock(){
  var pin=$("lockPin").value.trim();
  if(await hashPin(pin)===state.pinHash){
   $("lockScreen").classList.remove("open");toast("Unlock hoyeche 🔓 Welcome back!");
+  if(currentView==="workspace")sendWsBounds();
  }else{$("lockMsg").textContent="❌ PIN vul. Abar try korun.";}
 }
 
 /* ---------- Backup / Reset ---------- */
-function exportBackup(){
- var data={app:"JisAn Prime Hub",version:"1.0.0",developer:"Jisan Khan",
+function stripProxyCreds(proxy){
+ return String(proxy||"").replace(/^(\w+:\/\/)[^/@\s]+@/,"$1");
+}
+function exportData(){
+ return {app:"JisAn Prime Hub",version:"1.0.0",developer:"Jisan Khan",
   exportedAt:new Date().toISOString(),
-  accounts:state.accounts,templates:state.templates,notes:state.notes,chats:state.chats};
+  accounts:state.accounts.map(function(a){
+   var c=Object.assign({},a);
+   c.proxy=stripProxyCreds(accountProxy(a));c.proxyNote=c.proxy;return c;}),
+  templates:state.templates,notes:state.notes,chats:state.chats};
+}
+function exportBackup(){
+ var data=exportData();
  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="jisan-prime-hub-backup.json";a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
- toast("Backup download hoyeche 💾 (API key backup-e nai)");
+ toast("Backup download hoyeche 💾 (API key / proxy password backup-e nai)");
+}
+function applyImportedData(d){
+ if(!d||!Array.isArray(d.accounts))throw new Error("bad");
+ askConfirm("Backup import korben?","Ekhonkar account/template/note/chat backup-er data diye bodle jabe.",function(){
+  state.accounts=d.accounts||[];
+  state.templates=Array.isArray(d.templates)?d.templates:[];
+  state.notes=Array.isArray(d.notes)?d.notes:[];
+  state.chats=Array.isArray(d.chats)&&d.chats.length?d.chats:[{id:uid(),title:"Prothom chat",messages:[]}];
+  state.activeChatId=state.chats[0].id;
+  save();renderAll();toast("Backup import hoyeche ✅");});
 }
 function importBackup(file){
  var reader=new FileReader();
  reader.onload=function(){
-  try{
-   var d=JSON.parse(reader.result);
-   if(!d||!Array.isArray(d.accounts))throw new Error("bad");
-   askConfirm("Backup import korben?","Ekhonkar account/template/note/chat backup-er data diye bodle jabe.",function(){
-    state.accounts=d.accounts||[];
-    state.templates=Array.isArray(d.templates)?d.templates:[];
-    state.notes=Array.isArray(d.notes)?d.notes:[];
-    state.chats=Array.isArray(d.chats)&&d.chats.length?d.chats:[{id:uid(),title:"Prothom chat",messages:[]}];
-    state.activeChatId=state.chats[0].id;
-    save();renderAll();toast("Backup import hoyeche ✅");});
-  }catch(e){toast("File ta thik backup file na.","err");}
+  try{applyImportedData(JSON.parse(reader.result));}
+  catch(e){toast("File ta thik backup file na.","err");}
  };
  reader.readAsText(file);
+}
+/* ---------- WebDAV backup (password session-only, never stored) ---------- */
+function davTargetUrl(){
+ var u=$("davUrl").value.trim();
+ if(!u)return "";
+ if(/\/$/.test(u))u+="jisan-prime-hub-backup.json";
+ return u;
+}
+function davHeaders(){
+ var h={"Content-Type":"application/json"};
+ var user=$("davUser").value.trim(),pass=$("davPass").value;
+ if(user)h["Authorization"]="Basic "+btoa(unescape(encodeURIComponent(user+":"+pass)));
+ return h;
+}
+async function davUpload(){
+ var url=davTargetUrl();
+ if(!/^https?:\/\//i.test(url)){toast("WebDAV URL https:// diye likhun.","err");return;}
+ $("davStatus").textContent="⏳ Upload hocche…";
+ try{
+  var res=await fetch(url,{method:"PUT",headers:davHeaders(),
+   body:JSON.stringify(exportData(),null,2)});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  $("davPass").value="";
+  $("davStatus").textContent="✅ Upload hoyeche: "+url;
+  toast("WebDAV backup upload hoyeche ☁️");
+ }catch(e){
+  $("davStatus").textContent="❌ Upload holo na: "+e.message+
+   " — URL/username/password check korun. Server CORS block korle PC app theke try korun.";
+ }
+}
+async function davDownload(){
+ var url=davTargetUrl();
+ if(!/^https?:\/\//i.test(url)){toast("WebDAV URL https:// diye likhun.","err");return;}
+ $("davStatus").textContent="⏳ Download hocche…";
+ try{
+  var res=await fetch(url,{method:"GET",headers:davHeaders()});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  var d=await res.json();
+  $("davPass").value="";
+  $("davStatus").textContent="✅ Download hoyeche — import confirm korun.";
+  applyImportedData(d);
+ }catch(e){
+  $("davStatus").textContent="❌ Download holo na: "+e.message+
+   " — URL/username/password check korun. Server CORS block korle PC app theke try korun.";
+ }
+}
+/* ---------- Login sessions (Electron) ---------- */
+function renderSessionPanel(){
+ var sel=$("sessionAccount");if(!sel)return;
+ $("sessionNote").textContent=IS_ELECTRON?
+  "🖥️ PC app: prottek account-er login alada session-e save thake. Ekhane theke ekta ba shob session clear (logout) korte paren.":
+  "🌐📱 Website/APK: login browser-er tab-e thake, ei app session clear korte pare na. Official site thekei logout korun. PC app-e ekhan theke session clear hobe.";
+ sel.innerHTML=state.accounts.length===0?
+  '<option value="">Kono account nai</option>':
+  state.accounts.map(function(a){
+   return '<option value="'+a.id+'">'+esc(a.name)+" — "+esc(providerById(a.provider).name)+"</option>";}).join("");
 }
 function renderAll(){renderAccounts();renderTemplates();renderNotes();renderApi();renderBroadcast();renderPinState();}
 
@@ -895,6 +1202,9 @@ function init(){
   e.target.value="";});
  $("resetBtn").addEventListener("click",function(){
   askConfirm("Shob data muche felben?","Account, template, note, chat, PIN — shob muche jabe. Ferot asbe na. Age backup niyechen to?",function(){
+   if(IS_ELECTRON)window.jisanPrime.clearAllSessions(
+    state.accounts.map(function(a){return a.id;}));
+   wsOpened={};currentWsId="";
    state=seedData();state.templates=[];state.notes=[];
    state.chats=[{id:uid(),title:"Prothom chat",messages:[]}];
    state.activeChatId=state.chats[0].id;memoryKey="";bcSelected={};
@@ -909,6 +1219,91 @@ function init(){
   closeModal("confirmModal");if(confirmCb)confirmCb();confirmCb=null;});
  $("confirmNoBtn").addEventListener("click",function(){
   closeModal("confirmModal");confirmCb=null;});
+
+ /* Prime interior bindings */
+ $("platformBadge").textContent=IS_ELECTRON?"🖥️ PC App":"🌐 Website / APK";
+ $("sideAddBtn").addEventListener("click",function(){openAccountForm(null);});
+ $("topBroadcastBtn").addEventListener("click",function(){showView("broadcast");});
+ $("topLockBtn").addEventListener("click",function(){
+  if(state.pinHash)lockNow();
+  else{showView("privacy");toast("Age PIN set korun, tarpor lock hobe 🔒");}});
+ $("topSearch").addEventListener("input",function(){
+  $("accSearch").value=$("topSearch").value;
+  if(currentView!=="hub")showView("hub");
+  renderAccounts();});
+ $("accSearch").addEventListener("input",function(){
+  $("topSearch").value=$("accSearch").value;});
+ $("fAccProvider").addEventListener("change",renderProviderGrid);
+ $("accDeleteBtn").addEventListener("click",function(){
+  var a=state.accounts.find(function(x){return x.id===editingAccountId;});
+  if(!a)return;
+  askConfirm("Account delete korben?",'"'+a.name+'" muche jabe. Official site-er account muche jabe na.',function(){
+   state.accounts=state.accounts.filter(function(x){return x.id!==a.id;});
+   delete bcSelected[a.id];delete wsOpened[a.id];
+   if(IS_ELECTRON)window.jisanPrime.clearSession(a.id);
+   closeModal("accountModal");
+   if(currentWsId===a.id){currentWsId="";showView("hub");}
+   save();renderAccounts();toast("Account delete hoyeche.");});});
+ $("bcOpenSelectedBtn").addEventListener("click",openSelectedAccounts);
+ $("wsBackBtn").addEventListener("click",function(){
+  if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,"back");});
+ $("wsFwdBtn").addEventListener("click",function(){
+  if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,"forward");});
+ $("wsReloadBtn").addEventListener("click",function(){
+  var a=currentWsAccount();if(!a)return;
+  if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,"reload");
+  else openAccount(a);});
+ $("wsHomeBtn").addEventListener("click",function(){
+  var a=currentWsAccount();if(!a)return;
+  if(IS_ELECTRON)window.jisanPrime.nav(currentWsId,"home",accountUrl(a));
+  else openAccount(a);});
+ $("wsBrowserBtn").addEventListener("click",function(){
+  var a=currentWsAccount();if(a)openExternal(accountUrl(a),a.name);});
+ $("wsEditBtn").addEventListener("click",function(){
+  var a=currentWsAccount();if(a)openAccountForm(a);});
+ $("wsLogoutBtn").addEventListener("click",function(){
+  var a=currentWsAccount();if(!a)return;
+  if(!IS_ELECTRON){
+   toast("Website/APK-te official site thekei logout korte hobe. PC app-e ekhan thekei session clear hobe.","err");
+   return;}
+  askConfirm("Logout / session clear korben?",
+   '"'+a.name+'" account-er login session muche jabe, abar login chaibe. Onno account-e effect porbe na.',
+   async function(){
+    await window.jisanPrime.clearSession(a.id);
+    delete wsOpened[a.id];renderSideAccounts();
+    toast("Session clear hoyeche — abar login korun 🚪");
+    openAccount(a);});});
+ $("davUploadBtn").addEventListener("click",davUpload);
+ $("davDownloadBtn").addEventListener("click",davDownload);
+ $("clearOneSessionBtn").addEventListener("click",function(){
+  if(!IS_ELECTRON){toast("Website/APK-te session clear hobe na — official site theke logout korun.","err");return;}
+  var id=$("sessionAccount").value;
+  var a=state.accounts.find(function(x){return x.id===id;});
+  if(!a){toast("Age account select korun.","err");return;}
+  askConfirm("Session clear korben?",'"'+a.name+'" abar login chaibe.',async function(){
+   await window.jisanPrime.clearSession(a.id);
+   delete wsOpened[a.id];renderAccounts();
+   toast("Session clear hoyeche: "+a.name);});});
+ $("clearAllSessionsBtn").addEventListener("click",function(){
+  if(!IS_ELECTRON){toast("Website/APK-te session clear hobe na — official site theke logout korun.","err");return;}
+  askConfirm("Shob session clear korben?","Shob account abar login chaibe. Account list thakbe.",async function(){
+   await window.jisanPrime.clearAllSessions(state.accounts.map(function(a){return a.id;}));
+   wsOpened={};renderAccounts();toast("Shob session clear hoyeche 🚪");});});
+ if(IS_ELECTRON){
+  window.jisanPrime.onWorkspaceEvent(function(ev){
+   if(!ev||ev.id!==currentWsId)return;
+   var a=currentWsAccount();
+   $("wsSpinner").classList.toggle("on",!!ev.loading);
+   $("wsBackBtn").disabled=!ev.canGoBack;
+   $("wsFwdBtn").disabled=!ev.canGoForward;
+   if(a)$("wsAddr").innerHTML="<b>"+esc(a.name)+"</b> · "+
+    esc(ev.title||providerById(a.provider).name)+" · "+esc(ev.url||accountUrl(a));
+   if(ev.error)toast("Page load problem: "+ev.error,"err");
+  });
+  window.addEventListener("resize",sendWsBounds);
+  window.addEventListener("scroll",sendWsBounds,true);
+  if(window.ResizeObserver)new ResizeObserver(sendWsBounds).observe($("wsStage"));
+ }
 
  renderAll();showView("hub");
  if(state.pinHash)lockNow();

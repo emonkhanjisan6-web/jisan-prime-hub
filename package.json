@@ -1,1 +1,65 @@
-{"author":"Jisan Khan","build":{"appId":"com.jisankhan.jisanprimehub","copyright":"Copyright © 2026 Jisan Khan","directories":{"buildResources":"build","output":"dist"},"files":["index.html","icon.svg","icon-192.png","icon-512.png","manifest.webmanifest","sw.js","electron/**/*","build/icon.png","package.json"],"nsis":{"allowToChangeInstallationDirectory":true,"artifactName":"JisAn-Prime-Hub-Setup-${version}.${ext}","createDesktopShortcut":true,"oneClick":false,"shortcutName":"JisAn Prime Hub"},"portable":{"artifactName":"JisAn-Prime-Hub-Portable-${version}.${ext}"},"productName":"JisAn Prime Hub","win":{"artifactName":"JisAn-Prime-Hub-${target}-${version}.${ext}","icon":"build/icon.png","target":["nsis","portable"]}},"dependencies":{"@capacitor/core":"^7.0.0"},"description":"JisAn Prime Hub by Jisan Khan — One app. Every AI account. Zero tab chaos.","devDependencies":{"@capacitor/android":"^7.0.0","@capacitor/cli":"^7.0.0","electron":"^33.0.0","electron-builder":"^25.1.8"},"homepage":"https://emonkhanjisan6-web.github.io/jisan-prime-hub/","license":"MIT","main":"electron/main.js","name":"jisan-prime-hub","repository":{"type":"git","url":"https://github.com/emonkhanjisan6-web/jisan-prime-hub.git"},"scripts":{"cap:sync":"cap sync android","dist:win":"electron-builder --win","start":"electron ."},"version":"1.0.0"}
+{
+  "author": "Jisan Khan",
+  "build": {
+    "appId": "com.jisankhan.jisanprimehub",
+    "copyright": "Copyright © 2026 Jisan Khan",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "icon.svg",
+      "icon-192.png",
+      "icon-512.png",
+      "manifest.webmanifest",
+      "sw.js",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "JisAn-Prime-Hub-Setup-${version}.${ext}",
+      "createDesktopShortcut": true,
+      "oneClick": false,
+      "shortcutName": "JisAn Prime Hub"
+    },
+    "portable": {
+      "artifactName": "JisAn-Prime-Hub-Portable-${version}.${ext}"
+    },
+    "productName": "JisAn Prime Hub",
+    "win": {
+      "artifactName": "JisAn-Prime-Hub-${target}-${version}.${ext}",
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "description": "JisAn Prime Hub by Jisan Khan — One app. Every AI account. Zero tab chaos.",
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "homepage": "https://emonkhanjisan6-web.github.io/jisan-prime-hub/",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "name": "jisan-prime-hub",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emonkhanjisan6-web/jisan-prime-hub.git"
+  },
+  "scripts": {
+    "cap:sync": "cap sync android",
+    "dist:win": "electron-builder --win --publish never",
+    "start": "electron ."
+  },
+  "version": "1.0.0"
+}

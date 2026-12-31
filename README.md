@@ -12,7 +12,7 @@
 - Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/
 - Downloads (PC EXE + Android APK): https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0
 
-> **Disclaimer / Shabdhan bani:** JisAn Prime Hub ekta **independent app**. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Account khulle **official site** khulbe, login shekhanei korben. Ei app **kokhono apnar password chay na, store-o kore na** — app-e password deowar kono box-e nai.
+> **Disclaimer / Shabdhan bani:** JisAn Prime Hub ekta **independent app**. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Login **official site-er page-ei** hoy — PC app-e shei page app-er bhitore khule, website/APK-te notun tab/browser-e khule. Ei app **kokhono apnar account password chay na, dekheo na, store-o kore na** — account add-e password deowar kono box-e nai.
 
 ---
 
@@ -20,12 +20,12 @@
 
 | Version | Kar jonno | Kothay paben |
 |---|---|---|
+| 🖥️ **Windows Setup EXE** | PC-te install kore use (`JisAn-Prime-Hub-Setup-1.0.0.exe`) — **app-er bhitore alada alada login, per-account proxy** | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
+| 🖥️ **Windows Portable EXE** | Install chara PC-te double-click-e cholbe (`JisAn-Prime-Hub-Portable-1.0.0.exe`) — PC app-er shob feature | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
 | 🌐 **Website** | Browser-e shoja use, install charai. Phone-e "Add to Home Screen" korle app-er moto cholbe, offline-o khulbe | https://emonkhanjisan6-web.github.io/jisan-prime-hub/ |
-| 🖥️ **Windows Setup EXE** | PC-te install kore use (`JisAn-Prime-Hub-Setup-1.0.0.exe`) | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
-| 🖥️ **Windows Portable EXE** | Install chara PC-te double-click-e cholbe (`JisAn-Prime-Hub-Portable-1.0.0.exe`) | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
 | 📱 **Android APK** | Phone-e install kore use (`JisAn-Prime-Hub-v1.0.0.apk`) | https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0 |
 
-Tin jaygatei **ek-i app, ek-i feature**. Data prottek device-e alada thake — ek device theke arek device-e nite **Privacy → Export/Import Backup** use korun.
+Data prottek device-e alada thake — ek device theke arek device-e nite **Privacy → Export/Import Backup** ba **WebDAV Backup** use korun. Login session device theke device-e jay na.
 
 ### 🖥️ PC-te install (Windows)
 
@@ -52,72 +52,103 @@ Tin jaygatei **ek-i app, ek-i feature**. Data prottek device-e alada thake — e
 
 ## 🚀 Kivabe use korben — Step by Step (Easy Bangla)
 
-### 1) Account add kora
-1. **Hub** page-e jan, **＋ Account Add Korun** chapu n.
-2. Naam din (jemon: *Amar Muse 1*), email/label likhun — eta shudhu mone rakhar jonno, **password kokhonoi na**.
-3. Provider select korun: **Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Perplexity, Manus** ba **Custom URL**.
-4. Chaile color, proxy note, timezone note din. **Save** chapu n. Unlimited account add kora jabe.
+### 1) Account add kora (Add Account)
+1. Left sidebar-er (phone-e Hub page-er) **＋ Add Account** button chapu n.
+2. Provider-er tile select korun: **Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Perplexity, Manus** ba **Custom**.
+3. Naam din (jemon: *Amar Muse 1*), email/label likhun — shudhu mone rakhar jonno, **password kokhonoi na**.
+4. Custom hole URL din. Chaile color, proxy, timezone note din. **Save** chapu n.
+5. **Unlimited account** hobe — ek-i provider-er onek account-o add kora jabe. Sidebar-e prottek account avatar + status dot shoho dekhabe.
 
-### 2) Account khola / login
-1. Account card-e **🚀 Open** chapu n — official site khulbe (PC app-e apnar nijer browser-e khulbe).
-2. **Login shei official site-ei korun.** Ei app-e kono login/password box nai.
-3. Ekadhik account thakle alada browser profile use korle subidha hobe.
-4. **Copy link** diye link copy, **Edit/Delete** diye bodlano/mucha jabe. Upor-e search ar provider filter ache.
+### 2) PC app-e app-er bhitore login 🖥️ (asol moja)
+1. Left sidebar-e account-er naam-e click korun — **login workspace app-er bhitorei khulbe**.
+2. Official site-er login page asbe, shekhanei login korun. Google login popup-o bhitorei khulbe.
+3. Prottek account-er login **alada alada save** thake — ek-i Muse-er 5 ta account thakleo 5 tai login thakbe, ekta arekta-ke logout korbe na. App bondho kore abar khulleo login thakbe.
+4. Upor-er toolbar-e **← Back, → Forward, ↻ Reload, ⌂ Home**, page-er title/URL ar loading spinner ache.
+5. **🌐 Browser-e khulun** dile baire browser-e khulbe. **✏️ Edit** diye account bodlano jabe.
+6. Logout korte **🚪 Logout / Session clear** chapu n — shudhu oi account-tai logout hobe. **Privacy** page theke ekta ba shob session-o clear kora jabe.
 
-### 3) Broadcast & Compare — ek prompt shob AI-te
+### 3) Website / Android APK-te login 🌐📱
+1. Account-e click korun — workspace panel khulbe.
+2. **🚀 Open & Login** chapu n — official site notun tab-e (APK-te phone-er browser-e) khulbe, shekhane login korun.
+3. **Keno bhitore khule na?** Website ar phone app diye onno site app-er bhitore dhukiye alada alada login rakha jay na — site gulo nijei block kore dey. Tai app fake/broken page dekhay na, shoja shotti bole dey.
+4. Ekadhik account-er jonno alada browser profile use korle subidha hobe. **PC app-e ei problem nai.**
+
+### 4) Proxy — PC app-e shotti kaj kore
+1. Account add/edit-e proxy likhun: `socks5://host:port` ba `http://host:port` ba `https://host:port`
+2. Username/password thakle: `socks5://username:password@host:port`
+3. PC app-e oi account-er workspace **shotti oi proxy diye cholbe** — onno account-e effect porbe na.
+4. Website/APK-te proxy shudhu note, traffic route hobe na. Proxy password dile ei device-ei save thake, **backup-e jay na**. Timezone shob jaygay shudhu note.
+
+### 5) Broadcast & Compare — ek prompt shob AI-te
 1. **Broadcast** page-e prompt likhun, account gulo tick din.
-2. **📋 Copy Prompt** chapu n.
-3. Prottek account-er **Open** button **ekta ekta kore** chapu n (browser ekshathe onek tab khulte dey na — popup blocker).
-4. Prottek site-e prompt paste kore answer nin.
-5. Answer gulo **Compare Board**-e (2–4 column) paste korun, shera-tay **🏆 Winner** mark korun, **Notebook-e Save** korun.
+2. **🚀 Open Selected Accounts** chapu n — prompt copy hobe, PC app-e selected account gulo ekta ekta kore bhitore khulbe. Sidebar theke bodle bodle paste korun.
+3. Website/APK-te prottek **Open** alada kore chapte hobe (browser popup blocker).
+4. Answer gulo **Compare Board**-e (2–4 column) paste korun, shera-tay **🏆 Winner** mark korun, **Notebook-e Save** korun.
 
-### 4) API Studio — nijer API key diye chat (BYOK)
+### 6) API Studio — nijer API key diye chat (BYOK)
 1. **API Studio** page-e provider preset select korun: **OpenRouter, Groq, DeepSeek, OpenAI, Gemini, Ollama (local), Custom**.
 2. Provider-er website theke nijer API key baniye bosan. Base URL ar model naam chaile edit korte paren.
-3. **Remember on this device only** tick na dile key page bondho korlei chole jabe (nirapod, default off). Nijer device hole tick dite paren.
+3. **Remember on this device only** tick na dile key page bondho korlei chole jabe (nirapod, default off).
 4. Message likhe **Send** chapu n (Ctrl+Enter-o cholbe). Ekadhik chat thread banano, rename, delete kora jabe.
 5. Key **shudhu apnar select kora provider-er kachei** jay. Ollama local-e key lage na.
 
-### 5) Templates ar Notebook
+### 7) Templates ar Notebook
 - **Templates:** bar bar use kora prompt save rakhun — Copy korun ba shoja Broadcast-e pathan.
 - **Notebook:** valo answer, comparison, idea save rakhun. Duto tei search, edit, delete ache.
 
-### 6) PIN lock ar Backup
-1. **Privacy** page-e PIN set korun (kompokkhe 4 digit) — porer bar app khulle PIN chaibe. **Lock Now** diye ekhoni lock kora jabe.
+### 8) PIN, Backup ar WebDAV
+1. **Privacy** page-e PIN set korun (kompokkhe 4 digit) — porer bar app khulle PIN chaibe. Upor-er **🔒 Lock** diye ekhoni lock hobe.
 2. PIN plain text-e save hoy na, **SHA-256 hash** hoye thake. PIN vule gele ferot paowa jabe na — tai backup rekhe din.
-3. **Export Backup** diye JSON file save rakhun; notun phone/PC-te **Import Backup** diye shob ferot anu n. Nirapottar jonno **API key backup-e jay na**.
-4. **Reset All Data** dile shob muche jabe — age backup nin.
+3. **Export Backup** diye JSON save rakhun; notun phone/PC-te **Import Backup** diye ferot anu n. **API key ar proxy password backup-e jay na.**
+4. Nijer WebDAV server (Nextcloud/ownCloud/Koofr) thakle **Privacy → WebDAV Backup** diye shoja server-e upload/download korun. **WebDAV password save hoy na** — shudhu ekhonkar use-er jonno. Kichu server browser theke CORS block korte pare, tokhon PC app theke try korun.
+5. **Reset All Data** dile shob muche jabe (PC app-e login session-o) — age backup nin.
+
+---
+
+## 📊 Platform onujayi ki ki shotti kaj kore
+
+| Feature | 🖥️ PC App (EXE) | 🌐 Website | 📱 Android APK |
+|---|---|---|---|
+| App-er bhitore login | ✅ Ha — prottek account alada login save thake | ❌ Na — notun tab-e official site | ❌ Na — phone-er browser-e official site |
+| Ek-i provider-er onek account ekshathe login | ✅ Ha — unlimited, alada session | ⚠️ Alada browser profile lagbe | ⚠️ Ekta kore login thakbe |
+| Per-account proxy | ✅ Ha — shotti proxy diye chole | ❌ Shudhu note | ❌ Shudhu note |
+| Session clear / logout ek click-e | ✅ Ha — ekta ba shob | ❌ Official site theke | ❌ Official site theke |
+| Broadcast, API Studio, Templates, Notebook, PIN, Backup, WebDAV | ✅ Shob | ✅ Shob | ✅ Shob |
 
 ---
 
 ## ✨ Features / Ki ki ache
 
-- 🏠 **Hub:** unlimited account, 9 provider (Muse https://muse.ai shoho), search + filter, Open / Copy link / Edit / Delete, stats dashboard
-- 📣 **Broadcast & Compare:** ek prompt, tick kora account, copy + per-account Open, 2–4 column compare board, winner mark, Notebook-e save
+- 🖥️ **Prime interior:** dark premium sidebar (logo, nav, ACCOUNTS list avatar + status dot shoho, ＋ Add Account, Jisan Khan profile footer), top bar (account search, Broadcast, Lock), phone-e bottom nav + account strip
+- 🔐 **In-app login workspace (PC):** prottek account-er alada embedded view + alada persistent session, back/forward/reload/home toolbar, URL/title, loading spinner, Google OAuth popup bhitorei, per-account logout/session clear, browser-e khola
+- 🌐 **Website/APK workspace:** honest panel — keno bhitore login hobe na shoja bola, boro **Open & Login** button, step-by-step nirdeshona. Fake iframe nai
+- 🏠 **Hub:** unlimited account, 9 provider tile (Muse https://muse.ai shoho), stats, search + filter, account card (avatar, proxy badge, session badge), Login/Open, Copy link, Edit, Delete
+- 📣 **Broadcast & Compare:** ek prompt, tick kora account, Open Selected (PC-te bhitore khule), 2–4 column compare board, winner mark, Notebook-e save
 - 🔑 **BYOK API Studio:** 7 provider preset, editable base URL + model, show/hide key, remember-off default, multi-thread chat, clear error message
-- 🧩 **Prompt Templates:** add/edit/delete/search/copy/use-in-broadcast
-- 📓 **Notebook:** add/edit/delete/search
-- 🛡️ **Privacy:** PIN lock (SHA-256), Lock Now, JSON export/import backup, reset
-- 📖 **Guide:** sohoj Bangla step-by-step + FAQ, app-er bhitorei
+- 🧩 **Prompt Templates** + 📓 **Notebook:** add/edit/delete/search/copy
+- 🛡️ **Privacy:** PIN lock (SHA-256), Lock Now, login session clear (ekta/shob, PC), JSON export/import, **WebDAV backup upload/download** (password save hoy na), reset
+- 📖 **Guide:** sohoj Bangla A-to-Z step-by-step, platform limits table, FAQ — app-er bhitorei
 - 🌐 **Website (PWA)** offline support, 🖥️ **Windows EXE** (Setup + Portable), 📱 **Android APK** — ek-i v1.0.0
-- 📱 Phone + PC responsive, dark premium teal/gold design, sidebar (PC) + bottom nav (phone)
 
 ## 🛡️ Privacy — Shotti kotha
 
-- Shob data **ei device-ei** thake (browser/app localStorage). Kono server-e pathano hoy na.
-- App **password chay na, rakheo na**. Login shudhu official site-e.
-- API key shudhu select kora provider-er kache jay; remember tick na dile save-e hoy na, backup-eo jay na.
-- **Proxy note / timezone note shudhu mone rakhar note.** Egulo internet traffic route kore na, IP ba timezone bodlay na. App eta fake kore bole na.
+- Account/template/note/chat data **ei device-ei** thake (localStorage). Kono server-e pathano hoy na.
+- App **account password chay na, dekheo na, rakheo na**. Login official page-ei hoy. PC app-e login cookie prottek account-er alada session-e ei PC-tei save thake.
+- API key shudhu select kora provider-er kache jay; remember tick na dile save-e hoy na. WebDAV password kokhonoi save hoy na. Dutoi backup-e jay na.
+- Proxy password (jodi den) ei device-ei save thake jate PC app proxy-te login korte pare; backup export-e proxy password bad diye deowa hoy.
+- **Proxy PC app-e shotti kaj kore; website/APK-te shudhu note.** Timezone shudhu note. App eta fake kore bole na.
 
 ---
 
 ## 👨‍💻 Developer / Publish notes (Jisan Khan-er jonno)
 
-Project-ta ek push-e upload-ready: `node_modules/`, `dist/`, `android/` repo-te nai (`.gitignore`-e ache) — egulo GitHub Actions-e toiri hoy.
+Project-ta ek push-e upload-ready: `node_modules/`, `dist/`, `android/` repo-te nai (`.gitignore`-e ache) — egulo GitHub Actions-e toiri hoy. PNG icon `icon.svg` theke CI-te generate hoy (`scripts/generate-icons.mjs`).
 
 - **Website:** `main` branch-e push korlei `.github/workflows/pages.yml` GitHub Pages-e deploy kore → https://emonkhanjisan6-web.github.io/jisan-prime-hub/ (repo Settings → Pages → Source: **GitHub Actions** select thakte hobe)
 - **PC EXE + APK:** `v1.0.0` tag push korle (ba Actions theke **Build & Release** workflow manually run korle) `.github/workflows/build-release.yml` Windows-e Setup + Portable EXE ar Ubuntu-te Android APK baniye **GitHub Release**-e attach kore dey → https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.0
-- Android native project (`android/`) CI-te `npx cap add android` diye toiri hoy — local-e Java/Android SDK lage na.
+- Windows build-e electron-builder `--publish never` diye chole (release attach `gh` CLI step kore) — tai GitHub token publish error asbe na.
+- Android build-e **Java 21 (Temurin)** lage (Capacitor generated project-er jonno) — workflow-te set kora ache. Android native project (`android/`) CI-te `npx cap add android` diye toiri hoy — local-e Java/Android SDK lage na.
+- PC app-er code: `electron/main.js` (per-account `WebContentsView` + `persist:jisan-<accountId>` session partition + proxy) ar `electron/preload.js` (renderer bridge). Dutoi `package.json`-er `build.files`-e `electron/**/*` diye included.
 - APK v1.0.0 **debug-signed**; pore nijer release keystore add korle signed APK banano jabe.
 
 Local-e chalate chaile:
