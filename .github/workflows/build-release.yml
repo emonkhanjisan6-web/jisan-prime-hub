@@ -1,0 +1,103 @@
+# JisAn Prime Hub v1.0.0 — Developed by Jisan Khan
+# Builds Windows EXE (Setup + Portable) and Android APK, attaches them to the GitHub Release.
+name: Build & Release (PC EXE + Android APK)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+
+jobs:
+  windows:
+    name: Windows EXE (Setup + Portable)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Generate PNG icons from icon.svg
+        run: |
+          npm install --no-save sharp
+          node scripts/generate-icons.mjs
+      - name: Build Windows EXE
+        run: npm run dist:win
+      - name: Upload EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: JisAn-Prime-Hub-Windows
+          path: |
+            dist/JisAn-Prime-Hub-Setup-*.exe
+            dist/JisAn-Prime-Hub-Portable-*.exe
+          if-no-files-found: error
+      - name: Attach EXEs to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
+              --title "JisAn Prime Hub $RELEASE_TAG" \
+              --notes "JisAn Prime Hub $RELEASE_TAG by Jisan Khan. One app. Every AI account. Zero tab chaos. Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/"
+          gh release upload "$RELEASE_TAG" dist/JisAn-Prime-Hub-Setup-*.exe dist/JisAn-Prime-Hub-Portable-*.exe --clobber
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install dependencies
+        run: npm install
+      - name: Generate PNG icons from icon.svg
+        run: |
+          npm install --no-save sharp
+          node scripts/generate-icons.mjs
+      - name: Stage clean web bundle for Capacitor
+        run: |
+          mkdir -p www
+          cp index.html icon.svg icon-192.png icon-512.png manifest.webmanifest sw.js www/
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));c.webDir='www';fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
+      - name: Add Android project (generated in CI)
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+      - name: Build debug APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk JisAn-Prime-Hub-v1.0.0.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JisAn-Prime-Hub-Android
+          path: JisAn-Prime-Hub-v1.0.0.apk
+          if-no-files-found: error
+      - name: Attach APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
+              --title "JisAn Prime Hub $RELEASE_TAG" \
+              --notes "JisAn Prime Hub $RELEASE_TAG by Jisan Khan. One app. Every AI account. Zero tab chaos. Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/"
+          gh release upload "$RELEASE_TAG" JisAn-Prime-Hub-v1.0.0.apk --clobber
