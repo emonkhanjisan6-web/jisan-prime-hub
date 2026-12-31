@@ -7,12 +7,21 @@ package com.jisankhan.jisanprimehub;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.CookieManager;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -21,11 +30,18 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.Profile;
 import androidx.webkit.ProfileStore;
 import androidx.webkit.ProxyConfig;
@@ -43,7 +59,14 @@ public class JisAnWebViewActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 4711;
 
     private WebView webView;
-    private TextView titleView;
+    private EditText addressBar;
+    private TextView lockView;
+    private Button backBtn;
+    private Button forwardBtn;
+    private Button reloadBtn;
+    private ProgressBar progressBar;
+    private String homeUrl;
+    private boolean loading;
     private ValueCallback<Uri[]> filePathCallback;
     private boolean proxyApplied;
 
@@ -59,44 +82,154 @@ public class JisAnWebViewActivity extends Activity {
         if (name == null || name.isEmpty()) name = "Account";
         if (url == null || url.isEmpty()) url = "about:blank";
 
+        // Edge-to-edge (enforced on Android 15 / targetSdk 35): draw
+        // behind the system bars, then keep toolbar + WebView inside
+        // the real WindowInsets so nothing sits under the status bar,
+        // display cutout or navigation bar on any phone. Bar colours
+        // match the app background; icons stay light (white).
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.parseColor("#050914"));
+        getWindow().setNavigationBarColor(Color.parseColor("#050914"));
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(
+                getWindow(), getWindow().getDecorView());
+        bars.setAppearanceLightStatusBars(false);
+        bars.setAppearanceLightNavigationBars(false);
+
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#050914"));
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
+        homeUrl = url;
+
+        // ---- Functional browser toolbar + Address Bar ----
+        // Row: back, forward, [lock | editable full URL | copy],
+        // reload/stop, home, close. Thin progress bar under it.
+        // Sits inside the WindowInsets padding above, so it never
+        // overlaps the status bar or navigation bar.
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(16, 14, 16, 14);
+        bar.setPadding(10, 10, 10, 10);
         bar.setBackgroundColor(Color.parseColor("#0B1626"));
 
-        Button backBtn = barButton("←");
-        Button reloadBtn = barButton("↻");
+        backBtn = barButton("←");
+        forwardBtn = barButton("→");
+        reloadBtn = barButton("↻");
+        Button homeBtn = barButton("⌂");
         Button closeBtn = barButton("✕");
-        titleView = new TextView(this);
-        titleView.setText("🔐 " + name + " · Isolated session");
-        titleView.setTextColor(Color.WHITE);
-        titleView.setTextSize(16);
-        titleView.setSingleLine(true);
-        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        titleParams.setMargins(14, 0, 14, 0);
+
+        LinearLayout addressBox = new LinearLayout(this);
+        addressBox.setOrientation(LinearLayout.HORIZONTAL);
+        addressBox.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable addressBg = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.parseColor("#0A1B33"), Color.parseColor("#171233")});
+        addressBg.setCornerRadius(999f);
+        addressBg.setStroke(2, Color.parseColor("#3B5BDB"));
+        addressBox.setBackground(addressBg);
+        addressBox.setPadding(18, 0, 6, 0);
+
+        lockView = new TextView(this);
+        lockView.setText("🔒");
+        lockView.setTextSize(13);
+        addressBox.addView(lockView);
+
+        addressBar = new EditText(this);
+        addressBar.setSingleLine(true);
+        addressBar.setHorizontallyScrolling(true);
+        addressBar.setSelectAllOnFocus(true);
+        addressBar.setTextIsSelectable(true);
+        addressBar.setInputType(InputType.TYPE_CLASS_TEXT
+                | InputType.TYPE_TEXT_VARIATION_URI
+                | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        addressBar.setImeOptions(EditorInfo.IME_ACTION_GO);
+        addressBar.setHint("URL likhun…");
+        addressBar.setHintTextColor(Color.parseColor("#7C8DB0"));
+        addressBar.setTextColor(Color.WHITE);
+        addressBar.setTextSize(14);
+        addressBar.setBackgroundColor(Color.TRANSPARENT);
+        addressBar.setPadding(10, 14, 6, 14);
+        addressBar.setText(url);
+        addressBox.addView(addressBar, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        Button copyBtn = barButton("📋");
+        copyBtn.setTextSize(14);
+        addressBox.addView(copyBtn);
 
         backBtn.setOnClickListener(v -> {
             if (webView != null && webView.canGoBack()) webView.goBack();
             else finish();
         });
+        forwardBtn.setOnClickListener(v -> {
+            if (webView != null && webView.canGoForward()) webView.goForward();
+        });
         reloadBtn.setOnClickListener(v -> {
-            if (webView != null) webView.reload();
+            if (webView == null) return;
+            if (loading) webView.stopLoading();
+            else webView.reload();
+        });
+        homeBtn.setOnClickListener(v -> {
+            if (webView != null && homeUrl != null) webView.loadUrl(homeUrl);
         });
         closeBtn.setOnClickListener(v -> finish());
+        copyBtn.setOnClickListener(v -> {
+            String current = webView != null && webView.getUrl() != null
+                    ? webView.getUrl() : addressBar.getText().toString();
+            ClipboardManager cm = (ClipboardManager)
+                    getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) {
+                cm.setPrimaryClip(ClipData.newPlainText("URL", current));
+                Toast.makeText(this, "URL copy hoyeche 📋",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+        addressBar.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_GO
+                    || actionId == EditorInfo.IME_ACTION_DONE
+                    || actionId == EditorInfo.IME_ACTION_SEARCH) {
+                goToAddress();
+                return true;
+            }
+            return false;
+        });
+        addressBar.setOnKeyListener((v, keyCode, event) -> {
+            if (keyCode == android.view.KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
+                goToAddress();
+                return true;
+            }
+            return false;
+        });
 
         bar.addView(backBtn);
-        bar.addView(titleView, titleParams);
+        bar.addView(forwardBtn);
+        LinearLayout.LayoutParams addressParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        addressParams.setMargins(6, 0, 6, 0);
+        bar.addView(addressBox, addressParams);
         bar.addView(reloadBtn);
+        bar.addView(homeBtn);
         bar.addView(closeBtn);
         root.addView(bar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        progressBar = new ProgressBar(this, null,
+                android.R.attr.progressBarStyleHorizontal);
+        progressBar.setMax(100);
+        progressBar.setProgress(0);
+        progressBar.setVisibility(View.GONE);
+        progressBar.getProgressDrawable().setTint(Color.parseColor("#7C5CFF"));
+        root.addView(progressBar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 6));
 
         webView = new WebView(this);
 
@@ -131,6 +264,29 @@ public class JisAnWebViewActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageStarted(WebView view, String pageUrl, Bitmap favicon) {
+                loading = true;
+                updateToolbar(pageUrl);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String pageUrl) {
+                loading = false;
+                updateToolbar(pageUrl);
+            }
+
+            @Override
+            public void onPageCommitVisible(WebView view, String pageUrl) {
+                updateToolbar(pageUrl);
+            }
+
+            @Override
+            public void doUpdateVisitedHistory(WebView view, String pageUrl,
+                                               boolean isReload) {
+                updateToolbar(pageUrl);
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view,
                                                     WebResourceRequest request) {
                 String target = request.getUrl().toString();
@@ -149,8 +305,20 @@ public class JisAnWebViewActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onReceivedTitle(WebView view, String title) {
-                if (title != null && !title.isEmpty()) {
-                    titleView.setText("🔐 " + title);
+                if (title != null && !title.isEmpty()) setTitle(title);
+            }
+
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                if (progressBar != null) {
+                    progressBar.setProgress(newProgress);
+                    progressBar.setVisibility(
+                            newProgress >= 100 ? View.GONE : View.VISIBLE);
+                }
+                loading = newProgress < 100;
+                updateNavButtons();
+                if (!addressBar.hasFocus() && view.getUrl() != null) {
+                    setAddressText(view.getUrl());
                 }
             }
 
@@ -219,13 +387,60 @@ public class JisAnWebViewActivity extends Activity {
         webView.loadUrl(url);
     }
 
+
+    // Address Bar: never overwrite while the user is editing.
+    private void setAddressText(String pageUrl) {
+        if (pageUrl == null || addressBar == null) return;
+        if (!addressBar.getText().toString().equals(pageUrl)) {
+            addressBar.setText(pageUrl);
+            addressBar.setSelection(0);
+        }
+        lockView.setText(pageUrl.startsWith("https://") ? "🔒" : "⚠️");
+    }
+
+    private void updateToolbar(String pageUrl) {
+        if (!addressBar.hasFocus()) setAddressText(pageUrl);
+        updateNavButtons();
+    }
+
+    private void updateNavButtons() {
+        if (webView == null) return;
+        backBtn.setAlpha(webView.canGoBack() ? 1f : 0.45f);
+        forwardBtn.setAlpha(webView.canGoForward() ? 1f : 0.45f);
+        reloadBtn.setText(loading ? "✕" : "↻");
+    }
+
+    private void goToAddress() {
+        String target = normalizeUrl(addressBar.getText().toString());
+        if (target == null || webView == null) return;
+        addressBar.clearFocus();
+        InputMethodManager imm = (InputMethodManager)
+                getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) imm.hideSoftInputFromWindow(
+                addressBar.getWindowToken(), 0);
+        setAddressText(target);
+        webView.loadUrl(target);
+    }
+
+    // Bare domain -> https://, plain words -> Google search.
+    static String normalizeUrl(String raw) {
+        if (raw == null) return null;
+        String text = raw.trim();
+        if (text.isEmpty()) return null;
+        if (text.matches("(?i)^[a-z][a-z0-9+.-]*://.*")) return text;
+        if (text.contains(" ") || !text.contains(".")) {
+            return "https://www.google.com/search?q=" + Uri.encode(text);
+        }
+        return "https://" + text;
+    }
+
     private Button barButton(String text) {
         Button b = new Button(this);
         b.setText(text);
         b.setTextColor(Color.WHITE);
         b.setTextSize(18);
         b.setBackgroundColor(Color.parseColor("#12233D"));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(110, 110);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(96, 96);
         p.setMargins(4, 0, 4, 0);
         b.setLayoutParams(p);
         return b;
