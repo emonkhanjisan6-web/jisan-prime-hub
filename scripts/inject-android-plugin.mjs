@@ -147,6 +147,7 @@ const filePaths =
   '<?xml version="1.0" encoding="utf-8"?>\n' +
   "<paths>\n" +
   '    <cache-path name="updates" path="updates/" />\n' +
+  '    <files-path name="updates_files" path="updates/" />\n' +
   "</paths>\n";
 if (!existsSync(filePathsPath) || readFileSync(filePathsPath, "utf8") !== filePaths) {
   writeFileSync(filePathsPath, filePaths);
