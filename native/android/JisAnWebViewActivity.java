@@ -458,10 +458,24 @@ public class JisAnWebViewActivity extends Activity {
                         ContextCompat.getMainExecutor(this), () -> { });
                 return;
             }
+            String raw = proxy.trim();
+            if (!raw.matches("(?i)^(https?|socks5)://.*")
+                    && !raw.matches("^[^\\s:@]+:\\d+$")) {
+                // vmess/vless/trojan nodes are NOT WebView proxies.
+                android.widget.Toast.makeText(this,
+                        "Ei proxy type Android WebView-te cholbe na (shudhu HTTP/HTTPS/SOCKS5). Proxy charai khulche.",
+                        android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            boolean hasAuth = raw.matches("(?i)^\\w+://[^/@\\s]+@.*");
             // AndroidX proxy rules cannot carry credentials; strip user:pass@.
-            String rule = proxy.trim()
-                    .replaceFirst("^(\\w+://)[^/@\\s]+@", "$1");
+            String rule = raw.replaceFirst("^(\\w+://)[^/@\\s]+@", "$1");
             if (!rule.contains("://")) rule = "socks5://" + rule;
+            if (hasAuth) {
+                android.widget.Toast.makeText(this,
+                        "Android WebView proxy password support kore na — password chara try hocche, auth lagle proxy kaj korbe na. PC app-e password shoho cholbe.",
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
             ProxyConfig config = new ProxyConfig.Builder()
                     .addProxyRule(rule)
                     .build();
