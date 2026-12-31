@@ -29,6 +29,7 @@ import androidx.core.content.ContextCompat;
 import androidx.webkit.Profile;
 import androidx.webkit.ProfileStore;
 import androidx.webkit.ProxyConfig;
+import androidx.webkit.ProxyController;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
@@ -44,6 +45,7 @@ public class JisAnWebViewActivity extends Activity {
     private WebView webView;
     private TextView titleView;
     private ValueCallback<Uri[]> filePathCallback;
+    private boolean proxyApplied;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -125,7 +127,7 @@ public class JisAnWebViewActivity extends Activity {
         cookies.setAcceptCookie(true);
         cookies.setAcceptThirdPartyCookies(webView, true);
 
-        applyProxy(profile, proxy);
+        applyProxy(proxy);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -229,12 +231,15 @@ public class JisAnWebViewActivity extends Activity {
         return b;
     }
 
-    private void applyProxy(Profile profile, String proxy) {
-        if (profile == null) return;
+    // AndroidX WebKit 1.12.1 has no per-Profile proxy API, so use the
+    // global ProxyController override: apply this account's proxy while
+    // the account workspace is open, clear it on close (onDestroy) so
+    // the hub and other accounts are unaffected.
+    private void applyProxy(String proxy) {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) return;
         try {
             if (proxy == null || proxy.trim().isEmpty()) {
-                profile.clearProxyOverride(
+                ProxyController.getInstance().clearProxyOverride(
                         ContextCompat.getMainExecutor(this), () -> { });
                 return;
             }
@@ -245,10 +250,23 @@ public class JisAnWebViewActivity extends Activity {
             ProxyConfig config = new ProxyConfig.Builder()
                     .addProxyRule(rule)
                     .build();
-            profile.setProxyOverride(config,
+            ProxyController.getInstance().setProxyOverride(config,
                     ContextCompat.getMainExecutor(this), () -> { });
+            proxyApplied = true;
         } catch (Exception ignored) {
             // Proxy is best-effort on Android; the account still opens.
+        }
+    }
+
+    private void clearProxy() {
+        if (!proxyApplied) return;
+        proxyApplied = false;
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) return;
+        try {
+            ProxyController.getInstance().clearProxyOverride(
+                    ContextCompat.getMainExecutor(this), () -> { });
+        } catch (Exception ignored) {
+            // Best-effort; nothing else to do on close.
         }
     }
 
@@ -274,6 +292,7 @@ public class JisAnWebViewActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        clearProxy();
         if (webView != null) {
             ViewGroup parent = (ViewGroup) webView.getParent();
             if (parent != null) parent.removeView(webView);
