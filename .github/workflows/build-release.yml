@@ -1,4 +1,4 @@
-# JisAn Prime Hub v1.1.0 — Developed by Jisan Khan
+# JisAn Prime Hub v1.1.1 — Developed by Jisan Khan
 # Builds Windows EXE (Setup + Portable) and Android APK, attaches them to the GitHub Release.
 name: Build & Release (PC EXE + Android APK)
 
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 env:
-  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.1.0' }}
+  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.1.1' }}
 
 jobs:
   windows:
@@ -191,13 +191,13 @@ jobs:
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk JisAn-Prime-Hub-v1.1.0.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk JisAn-Prime-Hub-v1.1.1.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: JisAn-Prime-Hub-Android
-          path: JisAn-Prime-Hub-v1.1.0.apk
+          path: JisAn-Prime-Hub-v1.1.1.apk
           if-no-files-found: error
 
       - name: Attach APK to GitHub Release
@@ -208,4 +208,4 @@ jobs:
             gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
               --title "JisAn Prime Hub $RELEASE_TAG" \
               --notes "JisAn Prime Hub $RELEASE_TAG by Jisan Khan. One app. Every AI account. Zero tab chaos. Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/"
-          gh release upload "$RELEASE_TAG" JisAn-Prime-Hub-v1.1.0.apk --clobber
+          gh release upload "$RELEASE_TAG" JisAn-Prime-Hub-v1.1.1.apk --clobber
