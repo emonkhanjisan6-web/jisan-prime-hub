@@ -33,7 +33,6 @@ import io.nekohasekai.libbox.ConnectionOwner;
 import io.nekohasekai.libbox.InterfaceUpdateListener;
 import io.nekohasekai.libbox.Libbox;
 import io.nekohasekai.libbox.LocalDNSTransport;
-import io.nekohasekai.libbox.NeighborUpdateListener;
 import io.nekohasekai.libbox.NetworkInterfaceIterator;
 import io.nekohasekai.libbox.Notification;
 import io.nekohasekai.libbox.OverrideOptions;
@@ -632,6 +631,10 @@ public class JisAnVpnService extends VpnService
         return new NetworkInterfaceIterator() {
             private int position = 0;
 
+            public int len() {
+                return result.size();
+            }
+
             public boolean hasNext() {
                 return position < result.size();
             }
@@ -662,12 +665,8 @@ public class JisAnVpnService extends VpnService
         return stringIterator(new ArrayList<String>());
     }
 
-    public void startNeighborMonitor(NeighborUpdateListener listener) throws Exception {
-        // Not supported on Android; sing-box tolerates a no-op monitor.
-    }
-
-    public void closeNeighborMonitor(NeighborUpdateListener listener) throws Exception {
-    }
+    // libbox v1.13 PlatformInterface has no neighbor monitor
+    // (NeighborUpdateListener was removed); nothing to implement.
 
     public void registerMyInterface(String name) {
         myInterfaceName = name != null ? name : "";
@@ -686,6 +685,11 @@ public class JisAnVpnService extends VpnService
     private static StringIterator stringIterator(final List<String> values) {
         return new StringIterator() {
             private int position = 0;
+
+            // libbox v1.13 StringIterator: len() + hasNext() + next()
+            public int len() {
+                return values.size();
+            }
 
             public boolean hasNext() {
                 return position < values.size();
