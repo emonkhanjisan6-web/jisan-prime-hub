@@ -52,6 +52,7 @@ public class VpnManager {
     private volatile long latencyMs = -1L;
     private volatile long sinceEpoch = 0L;
     private volatile boolean operationRunning = false;
+    private volatile String lastError = "";
     private volatile long lastReconnectCheck = 0L;
     private ConnectivityManager.NetworkCallback reconnectCallback;
 
@@ -191,9 +192,20 @@ public class VpnManager {
             }
 
             if (candidates.isEmpty()) {
+                // No config at all is NOT "unavailable": guide the user
+                // to import first (v1.1.0 showed bare UNAVAILABLE/-1ms).
+                if (store.profiles().isEmpty()) {
+                    lastError = "";
+                    setState(State.OFF,
+                            "Config add koro — age Proton ba Jantit config import korun, tarpor CONNECT chapu n.");
+                    service.stopEngine();
+                    stopServiceQuietly(service);
+                    return;
+                }
                 String msg = skippedExpiredJantit
                         ? "VPN Jantit account expire হয়ে গেছে — নতুন account তৈরি করে config আবার import করুন"
-                        : "কোনো সার্ভার config নেই — আগে provider config import করুন";
+                        : "Kono enabled Singapore profile nai — profile ON korun ba notun config import korun";
+                lastError = msg;
                 if (settings.sgOnly) {
                     setState(State.UNAVAILABLE,
                             "Singapore Server বর্তমানে Unavailable");
@@ -244,6 +256,7 @@ public class VpnManager {
             String failMessage = settings.sgOnly
                     ? "Singapore Server বর্তমানে Unavailable"
                     : "সব সার্ভার fail করেছে — config/network check করুন";
+            if (!lastError.isEmpty()) failMessage += " (" + lastError + ")";
             if (skippedExpiredJantit) {
                 failMessage += " (Jantit account expire — নতুন করে তৈরি করুন)";
             }
@@ -278,13 +291,14 @@ public class VpnManager {
         } catch (Exception e) {
             profile.failCount++;
             profile.lastLatency = -1L;
+            lastError = profile.name + ": " + safeMessage(e);
             store.save();
             return false;
         }
         sleepQuietly(1500L);
         JSONObject exit = null;
         long exitDuration = -1L;
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 5; i++) {
             long start = System.currentTimeMillis();
             exit = HealthChecker.exitIp();
             exitDuration = System.currentTimeMillis() - start;
@@ -295,12 +309,14 @@ public class VpnManager {
         if (exit == null) {
             profile.failCount++;
             profile.lastLatency = -1L;
+            lastError = profile.name + ": tunnel exit IP verify holo na (server response nai)";
             store.save();
             return false;
         }
         String countryCode = exit.optString("countryCode", "");
         if (settings.sgOnly && !"SG".equalsIgnoreCase(countryCode)) {
             // Wrong country: never silently accept in SG-only mode.
+            lastError = profile.name + ": exit country " + countryCode + " (Singapore na)";
             profile.failCount++;
             if (!countryCode.isEmpty()) profile.country = countryCode;
             store.save();
@@ -529,7 +545,10 @@ public class VpnManager {
             ConfigStore store = store();
             ConfigStore.Profile current = store != null
                     ? store.profileById(currentProfileId) : null;
-            status.put("state", state.name());
+            // JS contract is lowercase (off/connecting/connected/...).
+            // v1.1.0 sent UPPERCASE, so UI never matched a state and
+            // showed bare UNAVAILABLE with -1 ms. Never regress this.
+            status.put("state", state.name().toLowerCase(java.util.Locale.US));
             status.put("connected", state == State.CONNECTED);
             status.put("providerId", current != null ? current.providerId : "");
             status.put("providerName", current != null
@@ -539,7 +558,10 @@ public class VpnManager {
             status.put("ip", exitIp);
             status.put("country", exitCountry);
             status.put("countryCode", exitCountryCode);
-            status.put("latencyMs", latencyMs);
+            if (latencyMs > 0) status.put("latencyMs", latencyMs);
+            else status.put("latencyMs", JSONObject.NULL);
+            status.put("lastError", lastError);
+            status.put("hasConfig", store != null && !store.profiles().isEmpty());
             status.put("sinceEpoch", sinceEpoch);
             status.put("message", message);
             if (store != null) {

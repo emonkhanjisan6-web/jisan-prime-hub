@@ -181,7 +181,20 @@ public class JisAnVpnPlugin extends Plugin {
             return;
         }
         if (text == null || text.trim().isEmpty()) {
-            call.reject("config text is required");
+            call.reject("Config khali — .conf lekha / node link paste korun ba file select korun");
+            return;
+        }
+        String trimmed = text.trim();
+        if ("proton".equals(providerId)
+                && !trimmed.contains("[Interface]")
+                && !trimmed.startsWith("http")) {
+            call.reject("Eta Proton WireGuard .conf mone hocche na — file-e [Interface] ar PrivateKey thakte hobe. Proton Downloads page theke Singapore WireGuard config download kore sei file/lekha din");
+            return;
+        }
+        if ("manual".equals(providerId)
+                && !trimmed.contains("[Interface]")
+                && !trimmed.matches("(?s)^(vless|vmess|trojan|ss|hysteria2|tuic|socks5?)://.*")) {
+            call.reject("Node link bujha gelo na — vless:// / vmess:// / trojan:// / ss:// link ba WireGuard .conf din");
             return;
         }
         final Context context = getContext();
@@ -206,7 +219,8 @@ public class JisAnVpnPlugin extends Plugin {
                     List<ConfigStore.Profile> parsed =
                             Parsers.parseAny(body, providerId);
                     if (parsed.isEmpty()) {
-                        call.reject("Config parse হয়নি — সঠিক WireGuard/VLESS/VMess/Trojan/SS/Hysteria2 link বা subscription দিন");
+                        call.reject("Config parse হয়নি — " + providerId
+                                + " er jonno sothik format din (Proton: WireGuard .conf; Jantit: VLESS link/.conf; Subscription: https link; Manual: node share link). Lekha copy korar somoy line bad porse kina check korun");
                         return;
                     }
                     long now = System.currentTimeMillis();
@@ -321,8 +335,12 @@ public class JisAnVpnPlugin extends Plugin {
                 store.save();
                 JSObject ret = new JSObject();
                 ret.put("id", id);
-                ret.put("latencyMs", latency);
+                if (latency > 0) ret.put("latencyMs", latency);
+                else ret.put("latencyMs", JSONObject.NULL);
                 ret.put("reachable", latency > 0);
+                ret.put("message", latency > 0
+                        ? "Server reachable"
+                        : "Server unreachable — config expire / network / server bondho hote pare");
                 call.resolve(ret);
             }
         }).start();

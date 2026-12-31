@@ -129,7 +129,8 @@ public class ConfigStore {
                 o.put("expiresAt", expiresAt);
                 o.put("expired", isExpired());
                 o.put("lastOk", lastOk);
-                o.put("lastLatency", lastLatency);
+                if (lastLatency > 0) o.put("lastLatency", lastLatency);
+                else o.put("lastLatency", JSONObject.NULL);
                 o.put("failCount", failCount);
                 o.put("createdAt", createdAt);
             } catch (JSONException ignored) {
