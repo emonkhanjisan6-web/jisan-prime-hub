@@ -1,4 +1,4 @@
-/* JisAn Prime Hub v1.0.3 — Developed by Jisan Khan.
+/* JisAn Prime Hub v1.1.0 — Developed by Jisan Khan.
    Windows PC app: prime-style multi-account client.
    Every account gets its OWN embedded WebContentsView with its OWN persistent
    session partition (persist:jisan-<accountId>), so unlimited accounts of the
@@ -242,6 +242,8 @@ function registerIpc() {
     else if (action === "forward" && wc.canGoForward()) wc.goForward();
     else if (action === "reload") wc.reload();
     else if (action === "home" && isHttp(url)) wc.loadURL(url);
+    else if (action === "goto" && isHttp(url)) { entry.url = url; wc.loadURL(url); }
+    else if (action === "stop") wc.stop();
   });
   ipcMain.handle("ws:clear-session", async (_e, id) => {
     await clearSessionFor(id);
