@@ -1,4 +1,4 @@
-/* JisAn Prime Hub v1.0.2 — Developed by Jisan Khan.
+/* JisAn Prime Hub v1.0.3 — Developed by Jisan Khan.
    Windows PC app: prime-style multi-account client.
    Every account gets its OWN embedded WebContentsView with its OWN persistent
    session partition (persist:jisan-<accountId>), so unlimited accounts of the
