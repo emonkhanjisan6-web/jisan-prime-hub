@@ -897,9 +897,9 @@ var NAV=[
  {id:"guide",label:"📖 Guide"}
 ];
 var LS_KEY="jisanPrimeHub.v1";
-const APP_VERSION="1.1.0";
+const APP_VERSION="1.1.1";
 /* BUILD_TIME: prottek re-publish-e ei time bump korte hobe (README dekho), na hole same-tag update dhora porbe na. */
-const BUILD_TIME="2026-12-31T16:18:24Z";
+const BUILD_TIME="2026-12-31T19:32:41Z";
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 function seedData(){return{
  accounts:[],pinHash:"",
@@ -1441,7 +1441,7 @@ function stripProxyCreds(proxy){
  return String(proxy||"").replace(/^(\w+:\/\/)[^/@\s]+@/,"$1");
 }
 function exportData(){
- return {app:"JisAn Prime Hub",version:"1.1.0",developer:"Jisan Khan",
+ return {app:"JisAn Prime Hub",version:"1.1.1",developer:"Jisan Khan",
   exportedAt:new Date().toISOString(),
   accounts:state.accounts.map(function(a){
    var c=Object.assign({},a);
@@ -1780,6 +1780,7 @@ EXTRA.forEach(function(p){if(!PROVIDERS.some(function(x){return x.id===p.id;}))P
 state.groups=Array.isArray(state.groups)&&state.groups.length?state.groups:["Work","Personal","Research","Creator"];
 state.customSites=Array.isArray(state.customSites)?state.customSites:[];
 state.proxyPools=Array.isArray(state.proxyPools)?state.proxyPools:[];
+state.defaultProxyId=state.defaultProxyId||"";
 state.appearance=state.appearance||"dark";
 state.shortcuts=Array.isArray(state.shortcuts)&&state.shortcuts.length?state.shortcuts:[
  {id:uid(),cmd:"/sum",title:"Summarize",body:"Ei lekha ta sohoj Banglay short summary kore daw, main point gula bullet e:"},
@@ -1819,10 +1820,21 @@ accountUrl=function(a){
  return providerById(a.provider).url||a.customUrl||"";
 };
 function poolById(id){return state.proxyPools.find(function(p){return p.id===id;});}
+function usableProxyNode(nodes){
+ var list=nodes||[];
+ for(var i=0;i<list.length;i++){
+  if(/^(https?|socks5):\/\//i.test(list[i]))return list[i];}
+ return "";
+}
 accountProxy=function(a){
  var pool=a.proxyPoolId?poolById(a.proxyPoolId):null;
- if(pool&&pool.nodes&&pool.nodes.length)return pool.nodes[0];
- return (a.proxy||a.proxyNote||"").trim();
+ if(pool){var n=usableProxyNode(pool.nodes);if(n)return n;}
+ var own=(a.proxy||a.proxyNote||"").trim();
+ if(own)return own;
+ if(state.defaultProxyId){
+  var dp=poolById(state.defaultProxyId);
+  if(dp)return usableProxyNode(dp.nodes);}
+ return "";
 };
 function androidPlugin(){
  try{
@@ -2604,37 +2616,103 @@ function openQuotaDashboard(){
 }
 
 
-/* --- VPN / Proxy simple flow --- */
-var vpnAssignId="";
+/* --- Proxy Manager (v1.1.1): proper Add Proxy form + real test ---
+   v1.1.0 root cause: only a link-paste box existed — IP/port/user/pass
+   entered separately never matched the link regex, so nothing saved.
+   Now: name/type/host/port/auth fields, exact validation, immediate
+   list, edit/delete/duplicate check, native TEST CONNECTION. */
+var vpnAssignId="",proxyEditId="";
 function vpnPoolLabel(p){
  var n=(p.nodes||[]).length;
  var used=state.accounts.filter(function(a){return a.proxyPoolId===p.id;}).length;
  return n+" node"+(n===1?"":"s")+" · "+used+" account-e use hocche";
 }
+function proxyUrlOf(px){
+ var auth=px.username?encodeURIComponent(px.username)+
+  (px.password?":"+encodeURIComponent(px.password):"")+"@":"";
+ return px.type+"://"+auth+px.host+":"+px.port;
+}
+function parseProxyNode(node){
+ var m=String(node||"").match(/^(https?|socks5):\/\/(?:([^:@\/]+)(?::([^@\/]*))?@)?([^:\/]+):(\d+)$/i);
+ if(!m)return null;
+ return {type:m[1].toLowerCase(),username:decodeURIComponent(m[2]||""),
+  password:decodeURIComponent(m[3]||""),host:m[4],port:+m[5]};
+}
 function openVpnSheet(){
- openPrimeModal("🌐 VPN / Proxy (account)",
-  '<p class="note">Subscription link ba ekta proxy bosan, account-e assign korun. PC-te per-account real proxy, Android-e account khola thakle apply hoy, website-e hobe na.</p>'+
-  '<div class="field"><label for="vpnLink">VPN / Proxy link</label>'+
-  '<input id="vpnLink" placeholder="https://… subscription  ba  socks5://user:pass@host:port"></div>'+
+ proxyEditId="";
+ openPrimeModal("🌐 Proxy Manager (account)",
+  '<p class="note">Proxy add kore <b>Test</b> korun, tarpor account-e <b>Use</b> korun. '+
+  'PC-te per-account real proxy (password shoho), Android-e account khola thakle apply hoy '+
+  '(WebView password support kore na — auth proxy Android-e kaj nao korte pare), website-e hobe na.</p>'+
+  '<p class="note">🔀 <b>VPN + Proxy:</b> Smart VPN on thakle puro phone VPN diye jabe; account proxy thakle '+
+  'oi account-er traffic VPN-er pore proxy diye jabe (IP proxy-r hobe). Ek-i proxy dubar apply hoy na.</p>'+
+  '<h3 style="margin:12px 0 6px" id="pxFormTitle">➕ Add Proxy</h3>'+
+  '<div class="field"><label for="pxName">Proxy Name (optional)</label>'+
+  '<input id="pxName" placeholder="Jemon: Singapore proxy"></div>'+
+  '<div class="two"><div class="field"><label for="pxType">Proxy Type</label>'+
+  '<select id="pxType"><option value="http">HTTP</option><option value="https">HTTPS (CONNECT)</option>'+
+  '<option value="socks5">SOCKS5</option><option value="socks4">SOCKS4</option>'+
+  '<option value="socks4a">SOCKS4a</option></select></div>'+
+  '<div class="field"><label for="pxPort">Port *</label>'+
+  '<input id="pxPort" inputmode="numeric" placeholder="Jemon: 8080"></div></div>'+
+  '<div class="field"><label for="pxHost">Proxy IP / Hostname *</label>'+
+  '<input id="pxHost" placeholder="Jemon: 103.10.20.30 ba proxy.example.com"></div>'+
+  '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="pxAuth">'+
+  '<span>Username / Password ache (authentication)</span></label>'+
+  '<div id="pxAuthWrap" style="display:none">'+
+  '<div class="field"><label for="pxUser">Username *</label><input id="pxUser" autocomplete="off"></div>'+
+  '<div class="field"><label for="pxPass">Password *</label>'+
+  '<input id="pxPass" type="password" autocomplete="off"></div></div>'+
+  '<p class="note" id="pxStatus" aria-live="polite"></p>'+
+  '<div class="actions"><button type="button" class="btn gold" id="pxSaveBtn" style="flex:1">💾 Save Proxy</button>'+
+  '<button type="button" class="btn ghost" id="pxTestFormBtn">⚡ Test Connection</button></div>'+
+  '<h3 style="margin:16px 0 6px">Saved Proxy</h3><div id="vpnList"></div>'+
+  '<details style="margin-top:12px"><summary>⚙️ Advanced (optional) — subscription link / pools</summary>'+
+  '<div class="field"><label for="vpnLink">Subscription link</label>'+
+  '<input id="vpnLink" placeholder="https://… subscription"></div>'+
   '<div class="field"><label for="vpnName">Name (optional)</label>'+
   '<input id="vpnName" placeholder="Jemon: Singapore"></div>'+
-  '<button type="button" class="btn gold" id="vpnAddBtn" style="width:100%">＋ Add VPN</button>'+
+  '<button type="button" class="btn ghost small" id="vpnAddBtn">＋ Add subscription</button>'+
   '<p class="note" id="vpnStatus"></p>'+
-  '<h3 style="margin:14px 0 6px">Saved VPN</h3><div id="vpnList"></div>'+
-  '<details style="margin-top:12px"><summary>⚙️ Advanced (optional)</summary>'+
-  '<p class="note">Timezone, rotating, manual nodes — lagle khulun.</p>'+
   '<button type="button" class="btn ghost small" id="vpnAdvancedBtn">Proxy pools advanced khulun</button></details>',true);
+ function readForm(){
+  return {name:$("pxName").value.trim(),type:$("pxType").value,
+   host:$("pxHost").value.trim(),port:$("pxPort").value.trim(),
+   auth:$("pxAuth").checked,username:$("pxUser").value.trim(),
+   password:$("pxPass").value};
+ }
+ function validateForm(px){
+  if(!px.host)return "Proxy IP / Hostname din — khali rakha jabe na.";
+  if(/\s/.test(px.host)||px.host.indexOf("/")>-1||px.host.indexOf("@")>-1)
+   return "Host thik nai — shudhu IP ba hostname din (http:// ba @ chara). Jemon: 103.10.20.30";
+  if(!/^\d+$/.test(px.port))return "Port number din — shudhu digit. Jemon: 8080";
+  var port=+px.port;
+  if(port<1||port>65535)return "Port 1 theke 65535-er moddhe hote hobe.";
+  if(px.auth&&!px.username)return "Username din, ba authentication checkbox off korun.";
+  if(px.auth&&!px.password)return "Password din, ba authentication checkbox off korun.";
+  return "";
+ }
  function renderList(){
   var box=$("vpnList");if(!box)return;
   box.innerHTML=state.proxyPools.length===0?
-   '<p class="note">Ekhono VPN nai. Upor-e link bosiye Add korun.</p>':
+   '<p class="note">Ekhono proxy nai. Uporer form-e IP, port bosiye Save Proxy chapu n.</p>':
    state.proxyPools.map(function(p){
     var open=vpnAssignId===p.id;
-    return '<div class="vpnrow"><span style="flex:1;min-width:0"><b>🌐 '+esc(p.name)+'</b><small>'+esc(vpnPoolLabel(p))+'</small></span>'+
+    var px=p.proxy||parseProxyNode((p.nodes||[])[0]);
+    var sub=px?(px.type.toUpperCase()+" · "+px.host+":"+px.port+
+      (px.username?" · 🔐 auth":"")):vpnPoolLabel(p);
+    var isDef=state.defaultProxyId===p.id;
+    return '<div class="vpnrow"><span style="flex:1;min-width:0"><b>🌐 '+esc(p.name)+
+     (isDef?' <span class="svpn-tag">Default</span>':"")+'</b><small>'+esc(sub)+
+     " · "+esc(vpnPoolLabel(p))+'</small><small data-pxtestresult="'+p.id+'"></small></span>'+
+     '<button type="button" class="btn ghost small" data-pxtest="'+p.id+'">⚡ Test</button>'+
      '<button type="button" class="btn ghost small" data-vpnuse="'+p.id+'">'+(open?"Bondho":"Use")+'</button>'+
+     '<button type="button" class="btn ghost small" data-pxedit="'+p.id+'">✏️</button>'+
      '<button type="button" class="btn danger small" data-vpndel="'+p.id+'">🗑</button></div>'+
      (open?'<div style="margin:2px 0 10px 8px">'+
-      '<button type="button" class="btn gold small" data-vpnall="'+p.id+'" style="margin-bottom:7px">Use for all accounts</button>'+
+      '<button type="button" class="btn gold small" data-vpnall="'+p.id+'" style="margin-bottom:7px">Use for all accounts</button> '+
+      '<button type="button" class="btn ghost small" data-pxdefault="'+p.id+'" style="margin-bottom:7px">'+
+      (isDef?"Default off korun":"⭐ Default proxy korun")+'</button>'+
       state.accounts.map(function(a){
        return '<label class="checkrow" style="cursor:pointer"><input type="checkbox" data-vpnacc="'+a.id+'"'+
         (a.proxyPoolId===p.id?" checked":"")+'><span><b>'+esc(a.name)+'</b> — '+esc(providerById(a.provider).name)+'</span></label>';}).join("")+
@@ -2647,52 +2725,144 @@ function openVpnSheet(){
     var id=b.getAttribute("data-vpndel");
     state.proxyPools=state.proxyPools.filter(function(p){return p.id!==id;});
     state.accounts.forEach(function(a){if(a.proxyPoolId===id)a.proxyPoolId="";});
-    save();renderAll();renderList();toast("VPN delete hoyeche.");});});
+    if(state.defaultProxyId===id)state.defaultProxyId="";
+    save();renderAll();renderList();toast("Proxy delete hoyeche.");});});
   box.querySelectorAll("[data-vpnall]").forEach(function(b){
    b.addEventListener("click",function(){
     var id=b.getAttribute("data-vpnall");
     state.accounts.forEach(function(a){a.proxyPoolId=id;});
-    save();renderAll();renderList();toast("Sob account-e VPN assign hoyeche 🌐");});});
+    save();renderAll();renderList();toast("Sob account-e proxy assign hoyeche 🌐");});});
+  box.querySelectorAll("[data-pxdefault]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var id=b.getAttribute("data-pxdefault");
+    state.defaultProxyId=state.defaultProxyId===id?"":id;
+    save();renderAll();renderList();
+    toast(state.defaultProxyId?"Default proxy set hoyeche ⭐":"Default proxy off hoyeche");});});
   box.querySelectorAll("[data-vpnacc]").forEach(function(c){
    c.addEventListener("change",function(){
     var a=state.accounts.find(function(x){return x.id===c.getAttribute("data-vpnacc");});
     if(!a)return;
     a.proxyPoolId=c.checked?vpnAssignId:(a.proxyPoolId===vpnAssignId?"":a.proxyPoolId);
     save();renderAll();renderList();
-    toast(c.checked?"VPN assign: "+a.name:"VPN shorano: "+a.name);});});
+    toast(c.checked?"Proxy assign: "+a.name:"Proxy shorano: "+a.name);});});
+  box.querySelectorAll("[data-pxedit]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var p=poolById(b.getAttribute("data-pxedit"));if(!p)return;
+    var px=p.proxy||parseProxyNode((p.nodes||[])[0]);
+    if(!px){toast("Ei pool advanced theke edit korun.","err");openProxyPools(p);return;}
+    proxyEditId=p.id;
+    $("pxFormTitle").textContent="✏️ Edit Proxy";
+    $("pxName").value=p.name||"";$("pxType").value=px.type;
+    $("pxHost").value=px.host;$("pxPort").value=px.port;
+    $("pxAuth").checked=!!px.username;
+    $("pxAuthWrap").style.display=px.username?"":"none";
+    $("pxUser").value=px.username||"";$("pxPass").value=px.password||"";
+    $("pxSaveBtn").textContent="💾 Save change";
+    $("pxName").scrollIntoView({behavior:"smooth",block:"center"});
+   });});
+  box.querySelectorAll("[data-pxtest]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var p=poolById(b.getAttribute("data-pxtest"));if(!p)return;
+    var px=p.proxy||parseProxyNode((p.nodes||[])[0]);
+    var out=box.querySelector('[data-pxtestresult="'+p.id+'"]');
+    if(!px){if(out)out.textContent="❌ Test hobe na — eta subscription pool, single proxy na.";return;}
+    testProxyNative(px,out,b);
+   });});
+ }
+ function testProxyNative(px,outEl,btn){
+  var plugin=androidPlugin();
+  function show(t){if(outEl)outEl.textContent=t;$("pxStatus").textContent=t;}
+  if(!plugin||!plugin.testProxy){
+   show("ℹ️ Real proxy test Android app-e hobe (website/PC theke proxy connect kora jay na). Account khule IP check koreo test korte paren.");
+   return;
+  }
+  if(btn)btn.disabled=true;
+  show("⏳ Testing… proxy-te connect hocche");
+  plugin.testProxy({type:px.type,host:px.host,port:+px.port,
+   username:px.auth===false?"":(px.username||""),
+   password:px.auth===false?"":(px.password||"")}).then(function(r){
+   if(btn)btn.disabled=false;
+   var label={working:"✅ Working", "auth-failed":"❌ Authentication Failed",
+    timeout:"❌ Connection Timeout",unreachable:"❌ Unreachable",
+    invalid:"❌ Invalid Configuration",unknown:"❌ Unknown"}[r.status]||r.status;
+   show(label+(r.latencyMs?" · "+r.latencyMs+" ms":"")+
+    (r.exitIp?" · Exit IP: "+r.exitIp:"")+
+    (r.message?" — "+r.message:""));
+  }).catch(function(e){
+   if(btn)btn.disabled=false;
+   show("❌ Test fail: "+(e&&e.message?e.message:e));
+  });
  }
  renderList();
+ $("pxAuth").addEventListener("change",function(){
+  $("pxAuthWrap").style.display=this.checked?"":"none";});
+ $("pxTestFormBtn").addEventListener("click",function(){
+  var px=readForm(),err=validateForm(px);
+  if(err){$("pxStatus").textContent="❌ "+err;toast(err,"err");return;}
+  testProxyNative(px,null,this);
+ });
+ $("pxSaveBtn").addEventListener("click",function(){
+  var px=readForm(),err=validateForm(px);
+  if(err){$("pxStatus").textContent="❌ "+err;toast(err,"err");return;}
+  var clean={type:px.type,host:px.host,port:+px.port,
+   username:px.auth?px.username:"",password:px.auth?px.password:""};
+  var dup=state.proxyPools.find(function(p){
+   if(p.id===proxyEditId)return false;
+   var q=p.proxy||parseProxyNode((p.nodes||[])[0]);
+   return q&&q.type===clean.type&&q.host.toLowerCase()===clean.host.toLowerCase()&&
+    +q.port===clean.port&&(q.username||"")===clean.username;});
+  if(dup){
+   $("pxStatus").textContent="⚠️ Ei proxy agei save ache: "+dup.name+" — duplicate add holo na. Oita edit/test korun.";
+   toast("Duplicate proxy — agei save ache","err");return;
+  }
+  var name=px.name||(clean.host+":"+clean.port);
+  var pool;
+  if(proxyEditId){
+   pool=poolById(proxyEditId);
+   if(pool){pool.name=name;pool.proxy=clean;pool.nodes=[proxyUrlOf(clean)];}
+  }
+  if(!pool){
+   pool={id:uid(),name:name,subscriptionUrl:"",nodes:[proxyUrlOf(clean)],
+    proxy:clean,timezone:"System",ipv6:false,rotating:false};
+   state.proxyPools.push(pool);
+  }
+  vpnAssignId=pool.id;proxyEditId="";
+  save();renderAll();renderList();
+  $("pxFormTitle").textContent="➕ Add Proxy";
+  $("pxSaveBtn").textContent="💾 Save Proxy";
+  $("pxName").value="";$("pxHost").value="";$("pxPort").value="";
+  $("pxUser").value="";$("pxPass").value="";
+  $("pxAuth").checked=false;$("pxAuthWrap").style.display="none";
+  $("pxStatus").textContent="✅ Proxy save hoyeche: "+name+" — ekhon ⚡ Test kore, Use diye account select korun.";
+  toast("Proxy save hoyeche 🌐 "+name);
+ });
  $("vpnAdvancedBtn").addEventListener("click",function(){openProxyPools(null);});
  $("vpnAddBtn").addEventListener("click",async function(){
   var link=$("vpnLink").value.trim(),name=$("vpnName").value.trim();
   var status=$("vpnStatus");
-  if(!link){toast("Age VPN / proxy link bosan.","err");return;}
-  var single=/^(socks5|https?):\/\/[^\s]+$/i.test(link)&&
-   (/^socks5:\/\//i.test(link)||/@/.test(link)||/:\d+(\/|$)/.test(link.replace(/^https?:\/\//i,"")));
-  var nodes=[],subUrl="";
-  if(single){nodes=[link];}
-  else if(/^https?:\/\//i.test(link)){
-   subUrl=link;status.textContent="⏳ Subscription theke node ana hocche…";
-   try{
-    var res=await fetch(link);if(!res.ok)throw new Error("HTTP "+res.status);
-    var text=await res.text(),decoded=text;
-    try{var d=atob(text.replace(/\s/g,""));if(/:\/\//.test(d))decoded=d;}catch(e){}
-    nodes=parseNodes(decoded);
-    status.textContent=nodes.length?"✅ "+nodes.length+" ta node paowa geche.":
-     "⚠️ Node paowa jay nai — link save holo, pore Advanced-e manual node bosan.";
-   }catch(e){
-    status.textContent="⚠️ Fetch holo na ("+e.message+") — link save holo, CORS block hote pare.";
-   }
-  }else{toast("Link bujha gelo na — https:// subscription ba socks5://host:port din.","err");return;}
-  if(!name){
-   var host=link.replace(/^[a-z0-9]+:\/\//i,"").split(/[\/@:]/).filter(Boolean)[0]||"VPN";
-   name=host;
+  if(!link){toast("Age subscription link bosan.","err");return;}
+  if(!/^https?:\/\//i.test(link)){
+   toast("Subscription link https:// diye shuru hote hobe. Single proxy hole uporer form use korun.","err");return;}
+  var nodes=[];
+  status.textContent="⏳ Subscription theke node ana hocche…";
+  try{
+   var res=await fetch(link);if(!res.ok)throw new Error("HTTP "+res.status);
+   var text=await res.text(),decoded=text;
+   try{var d=atob(text.replace(/\s/g,""));if(/:\/\//.test(d))decoded=d;}catch(e){}
+   nodes=parseNodes(decoded);
+   status.textContent=nodes.length?"✅ "+nodes.length+" ta node paowa geche.":
+    "⚠️ Node paowa jay nai — link save holo, pore Advanced-e manual node bosan.";
+  }catch(e){
+   status.textContent="⚠️ Fetch holo na ("+e.message+") — link save holo, CORS block hote pare.";
   }
-  var pool={id:uid(),name:name,subscriptionUrl:subUrl,nodes:nodes,timezone:"System",ipv6:false,rotating:false};
+  if(!name){
+   name=link.replace(/^[a-z0-9]+:\/\//i,"").split(/[\/@:]/).filter(Boolean)[0]||"Subscription";
+  }
+  var pool={id:uid(),name:name,subscriptionUrl:link,nodes:nodes,timezone:"System",ipv6:false,rotating:false};
   state.proxyPools.push(pool);vpnAssignId=pool.id;
   save();renderAll();renderList();
   $("vpnLink").value="";$("vpnName").value="";
-  toast("VPN add hoyeche 🌐 "+name+" — ekhon account select korun.");
+  toast("Subscription add hoyeche 🌐 "+name);
  });
 }
 
@@ -3104,7 +3274,7 @@ function renderMore(){
    openGroupChat),
   moreRow("🛡️","Smart Singapore Auto VPN","Ek chap-e Singapore — Auto / failover","›",
    function(){openSmartVpn();}),
-  moreRow("🌐","VPN / Proxy (account)","Link add kore account-e use korun",state.proxyPools.length+" saved",
+  moreRow("🌐","Proxy Manager","IP/port/user/pass diye proxy add + test korun",state.proxyPools.length+" saved",
    function(){openVpnSheet();}),
   moreRow("🛡️","Privacy & Security Trust Center","Local-first, isolated containers","›",
    openTrustCenter),
@@ -3138,7 +3308,9 @@ exportData=function(){
  d.groups=state.groups;d.customSites=state.customSites;
  d.proxyPools=state.proxyPools.map(function(p){
   var c=Object.assign({},p);
-  c.nodes=(p.nodes||[]).map(stripProxyCreds);return c;});
+  c.nodes=(p.nodes||[]).map(stripProxyCreds);
+  if(c.proxy)c.proxy=Object.assign({},c.proxy,{password:""});
+  return c;});
  d.shortcuts=state.shortcuts;d.groupChats=state.groupChats;
  d.appearance=state.appearance;d.accent=state.accent;d.settings=state.settings;
  return d;
@@ -3494,15 +3666,17 @@ async function doInAppUpdate(data){
  try{
   var plugin=androidPlugin();
   if(platformName()==="Android App"&&plugin&&plugin.updateApp&&asset){
-   status("⏳ Update download hocche…"+fmtMB(asset.size)+" Internet on rakho.");
+   status("⏳ Update download hocche…"+fmtMB(asset.size)+" Internet on rakho, app bondho koro na.");
    if(plugin.addListener){try{plugin.addListener("updateProgress",function(p){
-    if(p&&p.percent!=null)status("⏳ Update download hocche… "+p.percent+"%");});}catch(e){}}
-   var r=await plugin.updateApp({url:asset.browser_download_url});
+    if(p&&p.percent!=null)status("⏳ Update download hocche… "+p.percent+"%"+
+     (p.total?" ("+(p.bytes/1048576).toFixed(1)+"/"+(p.total/1048576).toFixed(1)+" MB)":""));});}catch(e){}}
+   var r=await plugin.updateApp({url:asset.browser_download_url,
+    expectedSize:asset.size||0,version:String(data.tag_name||"")});
    if(r&&r.status==="needs-permission"){
     status("⚠️ Prothome ekbar permission dao: khula Settings page-e 'Allow install' / 'Install unknown apps' on kore app-e fire eshe abar ⬇ Update Now chap dao.");
     toast("Install permission dao, tarpor abar Update Now chap dao ⚙️");
    }else{
-    status("✅ Download shesh — install screen khulse. Install chap dao, app update hoye jabe.");
+    status("✅ Download + verify shesh — install screen khulse. Install chap dao. Data/account/login sob thakbe (uninstall lagbe na).");
     toast("Update install screen khulse ✅");
    }
    return;
@@ -3524,7 +3698,7 @@ async function doInAppUpdate(data){
   }
   throw new Error("ei platform-e direct update nai");
  }catch(e){
-  status("❌ Direct update holo na: "+(e&&e.message?e.message:e)+" — niche theke download kore nin.");
+  status("❌ "+(e&&e.message?e.message:e)+"\nAbar ⬇ Update Now chap dile download resume hobe, prothom theke na.");
   if(el)el.innerHTML+=' <a href="'+esc(releaseUrl)+'" target="_blank" rel="noopener">⬇️ Download page</a>';
  }
 }
@@ -3597,7 +3771,7 @@ window.__jphUpdate={APP_VERSION:APP_VERSION,BUILD_TIME:BUILD_TIME,
 window.__jphModal={openGuideModal:openGuideModal,openBackupModal:openBackupModal,
  openSettings:openSettings,openAppearance:openAppearance,openUpdates:openUpdates,
  openReportBug:openReportBug,openVaultModal:openVaultModal,openApiModal:openApiModal,
- openNotebookModal:openNotebookModal,openPinModal:openPinModal,
+ openNotebookModal:openNotebookModal,openPinModal:openPinModal,openVpnSheet:openVpnSheet,
  applyAppearance:applyAppearance,armAutoLock:armAutoLock,bugReportText:bugReportText};
 
 
@@ -3726,6 +3900,7 @@ function openSmartVpn(){
   '<div class="svpn-hero"><h4>🇸🇬 Smart Singapore Auto VPN</h4>'+
   '<p class="svpn-sub">Ek chap-e Singapore — Auto provider, failover, kill switch shoho</p>'+
   '<button type="button" class="svpn-power" id="svpnPower" aria-label="VPN on/off">⏻</button>'+
+  '<div style="margin-top:10px"><button type="button" class="btn gold" id="svpnConnectBtn" style="min-width:220px">▶ CONNECT</button></div>'+
   '<div class="svpn-state" id="svpnState">⏳ Status dekhchi…</div>'+
   '<div class="svpn-meta" id="svpnMeta"></div>'+
   '<div id="svpnUnavail"></div></div>'+
@@ -3733,11 +3908,11 @@ function openSmartVpn(){
   '<div id="svpnProxyWarn"></div>'+
   '<h4 class="svpn-sect">⚙️ Smart settings</h4><div class="svpn-card" id="svpnToggles"></div>'+
   '<h4 class="svpn-sect">🌐 Provider — config import korun</h4><div id="svpnProviders"></div>'+
-  '<div class="svpn-card"><h4>📱 BBVPN <span class="svpn-tag grey">Info only</span></h4>'+
+  '<div class="svpn-card"><h4>📱 BBVPN <span class="svpn-tag grey">External App Only</span></h4>'+
   '<p>BBVPN ekta <b>alada app</b> — ekhane connect hobe na, Auto-teo ashbe na. '+
   'BBVPN use korte chaile oder nijer app khule connect korun. '+
   'Mone rakhben: phone-e ek shomoy <b>ekta VPN-ei</b> cholbe — BBVPN on thakle ei VPN bondho hoye jabe, ulta-tao shotti.</p></div>'+
-  '<div class="svpn-card"><h4>🍿 PopVPN <span class="svpn-tag grey">Info only</span></h4>'+
+  '<div class="svpn-card"><h4>🍿 PopVPN <span class="svpn-tag grey">External App Only</span></h4>'+
   '<p>PopVPN-o ekta <b>alada app</b> — oder official FAQ onujayi WireGuard/OpenVPN config ba SDK dey na, '+
   'tai ekhane connect hobe na, Auto-teo ashbe na. PopVPN use korte chaile oder nijer app khule connect korun: '+
   '<a href="https://popvpn.app/download" target="_blank" rel="noopener">popvpn.app/download</a>. '+
@@ -3812,7 +3987,8 @@ function svpnRenderStatus(){
  var power=$("svpnPower"),stateEl=$("svpnState"),meta=$("svpnMeta"),
   unavail=$("svpnUnavail"),unsup=$("svpnUnsupported"),warn=$("svpnProxyWarn");
  if(!power)return;
- var st=svpnStatus||{},vstate=st.state||"off";
+ var st=svpnStatus||{},vstate=String(st.state||"off").toLowerCase();
+ var noConfig=svpnSupported&&svpnProfiles().length===0&&!svpnIsActive(vstate);
  power.className="svpn-power"+(vstate==="connected"?" on":
   (svpnIsActive(vstate)?" busy":""));
  power.disabled=!svpnSupported||svpnBusy;
@@ -3833,7 +4009,14 @@ function svpnRenderStatus(){
   return;
  }
  unsup.innerHTML="";
- stateEl.textContent=svpnStateLabel(vstate);
+ var cbtn=$("svpnConnectBtn");
+ if(cbtn){
+  cbtn.disabled=!svpnSupported||svpnBusy;
+  cbtn.textContent=svpnBusy?"⏳ Wait korun…":
+   svpnIsActive(vstate)?"⏹ DISCONNECT":
+   noConfig?"📥 Age config add koro":"▶ CONNECT";
+ }
+ stateEl.textContent=noConfig?"⚪ Config add koro":svpnStateLabel(vstate);
  stateEl.className="svpn-state"+(vstate==="connected"?" ok":
   (vstate==="error"||vstate==="unavailable")?" bad":
   svpnIsActive(vstate)?" wait":"");
@@ -3843,24 +4026,26 @@ function svpnRenderStatus(){
  if(st.ip)bits.push("IP: <b>"+esc(st.ip)+"</b>");
  if(st.country||st.countryCode)bits.push(esc(st.country||st.countryCode)+
   (st.country&&st.countryCode?" ("+esc(st.countryCode)+")":""));
- if(st.latencyMs!=null&&st.latencyMs!=="")bits.push(esc(st.latencyMs)+" ms");
+ if(st.latencyMs!=null&&+st.latencyMs>0)bits.push("Ping: "+esc(st.latencyMs)+" ms");
+ else if(vstate==="connected")bits.push("Ping: UNKNOWN");
  if(vstate==="connected"&&svpnEpoch(st.sinceEpoch))
   bits.push("⏱ <span id=\"svpnDuration\">"+esc(svpnDurationText())+"</span>");
- if(vstate==="off"&&!svpnProfiles().length)
-  bits.push("Age niche Proton ba Jantit config import korun, tarpor power chapu n.");
+ if(noConfig)
+  bits.push("👇 Niche <b>Proton VPN</b> (Primary) ba <b>VPN Jantit</b> (Backup) card theke config import korun. Import na korle VPN connect hobe na — eta normal, server unavailable na.");
  meta.innerHTML=bits.join(" · ")+
   (st.message?'<div style="margin-top:4px">'+esc(st.message)+"</div>":"");
  unavail.innerHTML=vstate==="unavailable"?
   '<div class="svpn-unavail">Singapore Server বর্তমানে Unavailable</div>'+
   '<div class="svpn-meta" style="margin-top:6px">Kono Singapore server ekhon kaj korche na. '+
   'Onno desh-e connect kora hobe na (Singapore Only). Ektu pore abar try korun, '+
-  'ba notun Proton/Jantit config import korun.</div>':"";
+  'ba notun Proton/Jantit config import korun.'+
+  (st.lastError?'<br>❌ Karon: '+esc(st.lastError):"")+'</div>':"";
  var proxyAccounts=(state.accounts||[]).filter(function(a){return a.proxyPoolId;});
  warn.innerHTML=(svpnIsActive(vstate)&&proxyAccounts.length)?
   '<div class="svpn-warn">⚠️ <b>Proxy-over-VPN:</b> '+proxyAccounts.length+
   ' ta account-e alada proxy set ache. VPN on thakle oi account-er traffic age VPN, '+
   'tarpor proxy diye jabe — slow hote pare, IP proxy-r desher dekhate pare. '+
-  'Singapore IP chaile oi account-er proxy bondho kore din (More → VPN / Proxy (account)).</div>':"";
+  'Singapore IP chaile oi account-er proxy bondho kore din (More → Proxy Manager).</div>':"";
  var sysBtns=[$("svpnOpenVpnSettings"),$("svpnOpenBattery")];
  sysBtns.forEach(function(b){if(b)b.disabled=!svpnSupported;});
 }
@@ -3947,7 +4132,8 @@ function svpnRenderProfiles(force){
    if(pr.country)meta.push(esc(pr.country));
    if(pr.protocol)meta.push(esc(pr.protocol));
    if(pr.server)meta.push(esc(pr.server));
-   if(pr.lastLatency!=null&&pr.lastLatency!=="")meta.push(esc(pr.lastLatency)+" ms");
+   if(pr.lastLatency!=null&&+pr.lastLatency>0)meta.push(esc(pr.lastLatency)+" ms");
+   else meta.push("ping UNKNOWN");
    if(pr.failCount)meta.push("fail: "+esc(pr.failCount));
    var lastOk=svpnEpoch(pr.lastOk);
    if(lastOk)meta.push("last ok: "+esc(new Date(lastOk).toLocaleString()));
@@ -3978,7 +4164,8 @@ function svpnRenderProfiles(force){
    var plugin=svpnPlugin();if(!plugin)return;
    b.disabled=true;b.textContent="…";
    plugin.testProfile({id:b.getAttribute("data-svpn-test")}).then(function(r){
-    toast(r&&r.latencyMs!=null?("Latency: "+r.latencyMs+" ms ⚡"):"Test shesh — latency paowa gelo na");
+    toast(r&&r.latencyMs!=null&&+r.latencyMs>0?("Latency: "+r.latencyMs+" ms ⚡"):
+     ("❌ "+((r&&r.message)||"Server unreachable — ping UNKNOWN")),"err");
     svpnProfilesSig="";svpnRefresh();
    }).catch(function(e){
     toast("Test fail: "+(e&&e.message?e.message:e),"err");svpnProfilesSig="";svpnRefresh();
@@ -4001,11 +4188,21 @@ function svpnRenderProfiles(force){
  });
 }
 function svpnBindStatic(){
+ function svpnToggle(){
+  var state=svpnStatus?String(svpnStatus.state||"off").toLowerCase():"off";
+  if(svpnIsActive(state)){svpnStop();return;}
+  if(svpnSupported&&svpnProfiles().length===0){
+   toast("Age config add koro — niche Proton ba Jantit card theke import korun 📥","err");
+   var prov=$("svpnProviders");
+   if(prov)prov.scrollIntoView({behavior:"smooth",block:"start"});
+   return;
+  }
+  svpnStart("");
+ }
  var power=$("svpnPower");
- if(power)power.addEventListener("click",function(){
-  var state=svpnStatus?svpnStatus.state:"off";
-  if(svpnIsActive(state))svpnStop();else svpnStart("");
- });
+ if(power)power.addEventListener("click",svpnToggle);
+ var cbtn=$("svpnConnectBtn");
+ if(cbtn)cbtn.addEventListener("click",svpnToggle);
  var vs=$("svpnOpenVpnSettings"),bs=$("svpnOpenBattery");
  if(vs){vs.disabled=!svpnSupported;vs.addEventListener("click",function(){
   var plugin=svpnPlugin();if(!plugin)return;
@@ -4093,6 +4290,18 @@ function openSmartVpnImport(providerId){
   var name=$("svpnImportName").value.trim();
   if(!plugin){toast("Smart VPN shudhu Android app-e cholbe.","err");return;}
   if(!text){toast("Age config / link paste korun, ba file select korun.","err");return;}
+  var statusEl=$("svpnImportStatus");
+  if(p.id==="proton"&&text.indexOf("[Interface]")<0&&!/^https?:\/\//i.test(text)){
+   statusEl.textContent="❌ Eta Proton WireGuard .conf na — file-e [Interface] ar PrivateKey thakte hobe. Proton Downloads page theke Singapore WireGuard config download kore sei file select korun.";
+   toast("Sothik .conf file din","err");return;}
+  if(p.id==="manual"&&text.indexOf("[Interface]")<0&&
+     !/^(vless|vmess|trojan|ss|hysteria2|tuic|socks5?):\/\//i.test(text)){
+   statusEl.textContent="❌ Node link bujha gelo na — vless:// / vmess:// / trojan:// / ss:// link ba WireGuard .conf din.";
+   toast("Sothik node link din","err");return;}
+  if(p.id==="jantit"&&text.indexOf("[Interface]")<0&&
+     !/^(vless|vmess|trojan|ss|hysteria2):\/\//i.test(text)){
+   statusEl.textContent="❌ Jantit VLESS link ba WireGuard .conf din — account page theke copy korun.";
+   toast("Sothik Jantit config din","err");return;}
   var btn=$("svpnImportBtn");btn.disabled=true;btn.textContent="⏳ Import hocche…";
   var payload={providerId:p.id,text:text};
   if(name)payload.name=name;
