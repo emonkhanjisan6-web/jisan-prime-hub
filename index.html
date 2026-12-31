@@ -355,6 +355,112 @@ body[data-theme="light"] .sheet .modal{background:#fff}
 .simplehead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .simplehead h3{margin:0}
 body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
+
+/* ===== Density v2: reference-video neat (smaller) ===== */
+@media(max-width:640px){
+ html,body{font-size:13px}
+ .main{padding:4px 12px calc(72px + env(safe-area-inset-bottom))}
+ .view{margin-top:6px}.view>h2{font-size:16px;margin:0 0 2px}
+ .sub{font-size:11.5px;margin:0 0 8px}
+ .appheader{gap:6px;padding:6px 0 4px;min-height:48px}
+ .appheader .logo{width:36px;height:36px;border-radius:11px;font-size:19px}
+ .appheader h1{font-size:15.5px}.appheader p{font-size:10.5px}
+ .unlimited{font-size:10px;padding:1px 6px}
+ .iconbtn2{width:32px;height:32px;font-size:14px}
+ .ws-card{position:relative;padding:11px 12px 9px;border-radius:16px 16px 0 0;margin:6px 0 0}
+ .ws-card h2{font-size:16px;margin:0 0 2px}
+ .ws-card p{font-size:11.5px;line-height:1.4;margin:0;max-width:74%}
+ .ws-card .btn{position:absolute;top:10px;right:10px;min-height:30px;padding:5px 11px;font-size:12px;border-radius:999px}
+ .statrow{gap:0;margin:0 0 4px;background:linear-gradient(135deg,rgba(47,123,255,.20),#0a1526);border:1px solid #2b4a7d;border-top:none;border-radius:0 0 16px 16px;padding:7px 6px}
+ .statrow .stat{padding:2px;background:transparent;border:none;border-radius:0}
+ .statrow .stat b{font-size:15px}.statrow .stat span{font-size:10px}
+ .secthead{margin:12px 0 6px}.secthead h3{font-size:14.5px}
+ .secthead .btn.small{min-height:30px;padding:5px 10px;font-size:12px;border-radius:999px}
+ .linkbtn{font-size:12px}
+ .quickgrid{gap:8px;margin:6px 0}
+ .quick{padding:9px 4px;border-radius:14px;font-size:11.5px;min-height:64px}
+ .quick .qi{font-size:19px;margin-bottom:3px}
+ .chiprow{gap:6px;padding:2px 2px 6px}
+ .chip{height:34px;padding:4px 9px;font-size:12px;gap:5px}
+ .chip .avatar{width:22px;height:22px;border-radius:7px;font-size:11px}
+ #homeGroupChips .chip,#accGroupChips .chip,#vaultCats .chip{height:28px;padding:3px 9px;font-size:11.5px}
+ .grid{gap:8px}
+ .card{padding:10px 11px;border-radius:15px}
+ .card h3{font-size:14px;margin:0 0 3px}
+ .meta{font-size:11.5px;line-height:1.45}
+ .cardhead{gap:9px;margin-bottom:4px}
+ .avatar{width:38px;height:38px;border-radius:11px;font-size:16px}
+ .avatar.big{width:42px;height:42px;border-radius:12px;font-size:18px}
+ .pill,.badge{font-size:10px;padding:1px 6px}
+ .conn,.notconn{font-size:11.5px}
+ .qbar{height:5px;margin:5px 0 1px}
+ .acccard .iconbtn2{width:28px;height:28px;font-size:13px}
+ .acccard .chev{font-size:17px}
+ .acccard .actions,#accPageList .actions{display:none}
+ .btn{min-height:38px;padding:7px 12px;font-size:13px}
+ .btn.small{min-height:32px;padding:5px 10px;font-size:12.5px}
+ .empty{padding:14px;font-size:12.5px}
+ footer.appfoot{margin-top:16px;font-size:11px}
+ .profilecard{padding:13px 12px;border-radius:16px;margin:8px 0 10px}
+ .profilecard .logo{width:42px;height:42px;font-size:22px;margin:0 auto 5px}
+ .profilecard h2{font-size:16.5px}
+ .profilecard .note{font-size:11.5px;margin:4px 0 0}
+ .morerow{gap:10px;padding:9px 11px;border-radius:0;margin:0;border-bottom:none;min-height:56px}
+ .morerow:first-of-type{border-radius:15px 15px 0 0}
+ .morerow:last-child{border-radius:0 0 15px 15px;border-bottom:1px solid var(--line)}
+ .morerow .mi{width:34px;height:34px;border-radius:10px;font-size:17px;background:transparent}
+ .morerow b{font-size:13.5px}
+ .morerow small{font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+ .morerow .mv{font-size:12px;flex:0 0 auto;max-width:none}
+ .panel{padding:11px 12px;border-radius:15px;margin:8px 0}
+ .panel h3{font-size:14.5px;margin:0 0 6px}
+ .note{font-size:12px;line-height:1.55}
+ .checkrow{gap:8px;padding:8px 10px;margin:5px 0;font-size:12.5px;border-radius:11px}
+ .checkrow .avatar{width:32px;height:32px;font-size:14px}
+ input,select{min-height:42px;padding:8px 10px;font-size:13.5px}
+ textarea{font-size:13.5px;padding:8px 10px}
+ label{font-size:12px}
+ .field{margin:8px 0}
+ .toolbar{gap:7px;margin:8px 0}
+ .toolbar .btn{min-height:38px}
+ .modal{padding:18px 14px 14px}
+ .sheet .modal{padding-top:24px;border-radius:20px 20px 0 0}
+ .modal h3{font-size:16px;margin:0 0 8px}
+ .provchip{padding:5px 10px 5px 6px;font-size:12.5px}
+ .provchip .avatar{width:24px;height:24px;font-size:12px}
+ #accAdvanced{padding:10px 12px;margin:10px 0}
+ .bottomnav{padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+ .bottomnav button{font-size:10.5px;padding:4px 2px}
+ .bottomnav button .bi{font-size:18px}
+ .vpnrow{display:flex;gap:9px;align-items:center;background:#0b1a30;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin:6px 0}
+ .vpnrow b{font-size:13.5px}.vpnrow small{display:block;color:var(--muted);font-size:11.5px}
+}
+@media(max-width:380px){
+ .appheader h1{font-size:14.5px}.iconbtn2{width:30px;height:30px}
+ .quick{min-height:60px;font-size:11px}
+ .morerow small{max-width:56vw}
+}
+
+/* Density v2 iteration 2 */
+.connrow{display:flex;align-items:center;gap:8px;margin-top:2px}
+.connrow .qbar{flex:1;margin:0}
+.qpct{font-size:11.5px;color:var(--muted)}
+@media(max-width:640px){
+ .quick .qi{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;background:rgba(47,123,255,.16);border-radius:10px;font-size:17px}
+ .quick{min-height:66px}
+ .profilecard{text-align:left;padding:12px}
+ .profilecard .logo{float:left;margin:2px 11px 0 0;width:44px;height:44px}
+ .profilecard h2{font-size:15.5px}
+ .profilecard .note{font-size:11px}
+ .morerow>span:nth-child(2){flex:1;min-width:0}
+ .bottomnav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border:1px solid #1d3355;border-radius:18px;padding:5px}
+ .main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .checkrow .btn.small{min-height:28px;padding:3px 9px;font-size:11.5px;flex:0 0 auto}
+ .checkrow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .simplehead{align-items:center}
+ #bcConnectedOnlyWrap,#view-broadcast .checkrow{font-size:12px}
+ textarea#bcPrompt{min-height:84px}
+}
 </style>
 </head>
 <body>
@@ -593,7 +699,7 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
   <details><summary>API key / WebDAV password ki nirapod?</summary><p>API key shudhu select kora provider-er kache jay; Remember tick na dile save hoy na. WebDAV password kokhonoi save hoy na, shudhu ekhonkar upload/download-e use hoy. Dutoi backup file-e jay na.</p></details>
   <details><summary>PIN vule gele ki hobe?</summary><p>PIN hash hoye thake, ferot paowa jay na. Browser/app data clear korle reset hobe — tai backup rekhe din.</p></details>
   <div class="panel" style="margin-top:20px"><h3>ℹ️ About / Porichiti</h3>
-   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.1<br>
+   <p class="note"><b style="color:var(--text);font-size:17px">JisAn Prime Hub</b> v1.0.2<br>
    One app. Every AI account. Zero tab chaos.<br>Ek app-e shob AI account — tab-er jhamela shesh!<br><br>
    <b style="color:var(--text)">Developed by Jisan Khan</b><br>
    Facebook: <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a> — https://www.facebook.com/emonkhanjisan6<br>
@@ -602,12 +708,12 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
    <b style="color:var(--text)">Official links (public):</b><br>
    Website: <a href="https://emonkhanjisan6-web.github.io/jisan-prime-hub/" target="_blank" rel="noopener">https://emonkhanjisan6-web.github.io/jisan-prime-hub/</a><br>
    Repo: <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub</a><br>
-   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.1</a></p>
+   Downloads (PC EXE + Android APK): <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.2" target="_blank" rel="noopener">https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases/tag/v1.0.2</a></p>
    <div class="warn"><b>Disclaimer:</b> JisAn Prime Hub ekta independent app. Eta Meta, OpenAI, Google, Anthropic, DeepSeek ba xAI-er shathe affiliated na, tader official app-o na. Account khulle official site khulbe, login shekhanei korben. Ei app kokhono apnar password chay na ba store kore na.</div></div>
  </section>
 
  <footer class="appfoot">
-  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.1 — Developed by <b style="color:var(--gold2)">Jisan Khan</b> · @emonkhanjisan6<br>
+  <b style="color:var(--text)">JisAn Prime Hub</b> v1.0.2 — Developed by <b style="color:var(--gold2)">Jisan Khan</b> · @emonkhanjisan6<br>
   Independent app. Login official page-ei hobe — app password chay na.
  </footer>
 </main>
@@ -625,7 +731,7 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
   <details id="accAdvanced"><summary>⚙️ Advanced options (optional)</summary>
    <div class="two">
     <div class="field"><label for="fAccGroup">Group</label><select id="fAccGroup"></select></div>
-    <div class="field"><label for="fAccPool">Proxy pool (optional)</label><select id="fAccPool"></select></div>
+    <div class="field"><label for="fAccPool">VPN / Proxy (optional)</label><select id="fAccPool"></select></div>
    </div>
    <div class="field"><label for="fAccProxy">Proxy (optional)</label><input id="fAccProxy" placeholder="socks5://host:port"></div>
    <div class="field"><label for="fAccTz">Time zone (optional)</label><input id="fAccTz" placeholder="Jemon: Asia/Dhaka"></div>
@@ -670,7 +776,7 @@ body[data-theme="light"] .provchip{background:#fff;color:#0b1a30}
 <div id="toasts" aria-live="polite"></div>
 <script>
 "use strict";
-/* JisAn Prime Hub v1.0.1 — Developed by Jisan Khan. Original code, written from scratch. */
+/* JisAn Prime Hub v1.0.2 — Developed by Jisan Khan. Original code, written from scratch. */
 var PROVIDERS=[
  {id:"muse",name:"Muse",url:"https://muse.ai",color:"#7c3aed",initial:"M"},
  {id:"chatgpt",name:"ChatGPT",url:"https://chatgpt.com",color:"#059669",initial:"C"},
@@ -698,9 +804,9 @@ var NAV=[
  {id:"guide",label:"📖 Guide"}
 ];
 var LS_KEY="jisanPrimeHub.v1";
-const APP_VERSION="1.0.1";
+const APP_VERSION="1.0.2";
 /* BUILD_TIME: prottek re-publish-e ei time bump korte hobe (README dekho), na hole same-tag update dhora porbe na. */
-const BUILD_TIME="2026-12-31T13:07:41Z";
+const BUILD_TIME="2026-12-31T13:41:15Z";
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 function seedData(){return{
  accounts:[],pinHash:"",
@@ -1232,7 +1338,7 @@ function stripProxyCreds(proxy){
  return String(proxy||"").replace(/^(\w+:\/\/)[^/@\s]+@/,"$1");
 }
 function exportData(){
- return {app:"JisAn Prime Hub",version:"1.0.1",developer:"Jisan Khan",
+ return {app:"JisAn Prime Hub",version:"1.0.2",developer:"Jisan Khan",
   exportedAt:new Date().toISOString(),
   accounts:state.accounts.map(function(a){
    var c=Object.assign({},a);
@@ -1694,8 +1800,7 @@ function injectShell(){
  var home=document.createElement("div");home.id="homePrime";
  home.innerHTML=
   '<div class="ws-card"><h2>Your AI Workspace</h2>'+
-  '<p>Tap an account to jump into its isolated session — prottek account-er login alada save thake. '+
-  'PC ar Android app-e login app-er bhitorei khulbe.</p>'+
+  '<p>Tap an account — isolated session, login alada save thake.</p>'+
   '<button type="button" class="btn gold" id="homeAddAiBtn">＋ Add AI</button></div>'+
   '<div class="statrow" id="homeStats"></div>'+
   '<div class="secthead"><h3>Quick Actions</h3>'+
@@ -1772,7 +1877,7 @@ var QUICK=[
  {icon:"🔑",label:"API Studio",fn:function(){openApiModal();}},
  {icon:"💾",label:"Backup",fn:function(){openBackupModal();}},
  {icon:"🛡️",label:"Security",fn:function(){openTrustCenter();}},
- {icon:"📖",label:"Guide",fn:function(){openGuideModal();}},
+ {icon:"🌐",label:"VPN / Proxy",fn:function(){openVpnSheet();}},
  {icon:"🐞",label:"Report & Fix",fn:function(){openReportBug();}}
 ];
 function renderQuick(){
@@ -1835,14 +1940,14 @@ function accountCardHtml(a){
   '<span class="badge">Isolated</span>'+
   (accountProxy(a)?'<span class="badge">🌐 Proxy</span>':"")+"</div>"+
   '<button type="button" class="iconbtn2" data-cardact="reload" data-id="'+a.id+'" title="Open / reload">↻</button>'+
+  '<button type="button" class="iconbtn2" data-cardact="edit" data-id="'+a.id+'" title="Edit">✎</button>'+
   '<button type="button" class="iconbtn2" data-cardact="del" data-id="'+a.id+'" title="Delete">🗑</button>'+
   '<span class="chev">›</span></div>'+
-  (a.connected?'<div class="conn">● Connected · Session saved</div>':
-   '<div class="notconn">○ Not connected — tap kore login korun</div>')+
-  '<div class="meta" style="margin-top:6px">Quota remaining <b style="color:var(--text)">'+rem+'%</b>'+
-  (a.quotaResetDate?" · resets "+esc(a.quotaResetDate):"")+
-  (a.label?"<br>✉️ "+esc(a.label):"")+"</div>"+
-  '<div class="qbar"><i class="'+(rem<=20?"low":"")+'" style="width:'+rem+'%"></i></div>'+
+  '<div class="connrow">'+(a.connected?'<span class="conn">● Connected · Session saved</span>':
+   '<span class="notconn">○ Not connected</span>')+
+  '<span class="qbar"><i class="'+(rem<=20?"low":"")+'" style="width:'+rem+'%"></i></span>'+
+  '<b class="qpct">'+rem+'%</b></div>'+
+  (a.label?'<div class="meta">✉️ '+esc(a.label)+"</div>":"")+
   '<div class="actions">'+
   '<button type="button" class="btn gold small" data-cardact="open" data-id="'+a.id+'">🔐 Open / Login</button>'+
   '<button type="button" class="btn ghost small" data-cardact="edit" data-id="'+a.id+'">✏️ Edit</button>'+
@@ -1924,7 +2029,7 @@ function renderAccountsPage(){
   '<div class="empty"><b>Account nai 🌱</b><br>＋ button chapu n.</div>':
   list.map(function(a){
    var p=providerById(a.provider),used=+a.quotaUsedPercent||0;
-   return '<div class="card" style="margin:10px 0"><div class="cardhead">'+avatarHtml(a,true)+
+   return '<div class="card" data-openacc="'+a.id+'" style="margin:8px 0;cursor:pointer"><div class="cardhead">'+avatarHtml(a,true)+
     '<div style="flex:1;min-width:0"><h3>'+esc(a.name)+'</h3>'+
     '<div class="meta">Open conversation · '+esc(p.name)+' · Web · '+esc(a.group)+'</div>'+
     (a.connected?'<div class="conn">● Connected · Session saved</div>':'<div class="notconn">○ Not connected</div>')+
@@ -1936,7 +2041,8 @@ function renderAccountsPage(){
     '<div class="actions"><button type="button" class="btn gold small" data-openacc="'+a.id+'">🔐 Open conversation</button>'+
     '<button type="button" class="btn ghost small" data-editacc="'+a.id+'">✏️ Edit</button></div></div>';}).join("");
  $("accPageList").querySelectorAll("[data-openacc]").forEach(function(b){
-  b.addEventListener("click",function(){
+  b.addEventListener("click",function(e){
+   if(e.target.closest("button")&&b.tagName==="DIV")return;
    var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-openacc");});
    if(a)openAccount(a);});});
  $("accPageList").querySelectorAll("[data-editacc]").forEach(function(b){
@@ -1985,7 +2091,7 @@ function refreshAccountFormSelects(selectedGroup,selectedPool){
  $("fAccGroup").innerHTML=groups.map(function(g){
   return '<option value="'+esc(g)+'">'+esc(g)+"</option>";}).join("");
  $("fAccGroup").value=selectedGroup||"Personal";
- $("fAccPool").innerHTML='<option value="">No pool — nijer proxy field</option>'+
+ $("fAccPool").innerHTML='<option value="">No VPN — nijer proxy field</option>'+
   state.proxyPools.map(function(p){
    return '<option value="'+p.id+'">'+esc(p.name)+" ("+((p.nodes||[]).length)+" nodes)</option>";}).join("");
  $("fAccPool").value=selectedPool||"";
@@ -2341,7 +2447,7 @@ function openReportBug(){
  $("bugSendBtn").addEventListener("click",function(){
   var title=$("bugTitle").value.trim();
   if(!title){toast("Problem-er title likhun.","err");return;}
-  var report="JisAn Prime Hub v1.0.1 bug report\nPlatform: "+$("bugPlatform").value+
+  var report="JisAn Prime Hub v1.0.2 bug report\nPlatform: "+$("bugPlatform").value+
    "\nTitle: "+title+"\n\n"+$("bugBody").value.trim()+
    "\n\nAccounts: "+state.accounts.length+" · Developer: Jisan Khan @emonkhanjisan6";
   copyText(report,"Report copy hoyeche — GitHub-e paste korun 📋");
@@ -2379,6 +2485,99 @@ function openQuotaDashboard(){
   b.addEventListener("click",function(){
    var a=state.accounts.find(function(x){return x.id===b.getAttribute("data-quotaclear");});
    if(a)clearAccountSession(a);});});
+}
+
+
+/* --- VPN / Proxy simple flow --- */
+var vpnAssignId="";
+function vpnPoolLabel(p){
+ var n=(p.nodes||[]).length;
+ var used=state.accounts.filter(function(a){return a.proxyPoolId===p.id;}).length;
+ return n+" node"+(n===1?"":"s")+" · "+used+" account-e use hocche";
+}
+function openVpnSheet(){
+ openPrimeModal("🌐 VPN / Proxy",
+  '<p class="note">Subscription link ba ekta proxy bosan, account-e assign korun. PC-te per-account real proxy, Android-e account khola thakle apply hoy, website-e hobe na.</p>'+
+  '<div class="field"><label for="vpnLink">VPN / Proxy link</label>'+
+  '<input id="vpnLink" placeholder="https://… subscription  ba  socks5://user:pass@host:port"></div>'+
+  '<div class="field"><label for="vpnName">Name (optional)</label>'+
+  '<input id="vpnName" placeholder="Jemon: Singapore"></div>'+
+  '<button type="button" class="btn gold" id="vpnAddBtn" style="width:100%">＋ Add VPN</button>'+
+  '<p class="note" id="vpnStatus"></p>'+
+  '<h3 style="margin:14px 0 6px">Saved VPN</h3><div id="vpnList"></div>'+
+  '<details style="margin-top:12px"><summary>⚙️ Advanced (optional)</summary>'+
+  '<p class="note">Timezone, rotating, manual nodes — lagle khulun.</p>'+
+  '<button type="button" class="btn ghost small" id="vpnAdvancedBtn">Proxy pools advanced khulun</button></details>',true);
+ function renderList(){
+  var box=$("vpnList");if(!box)return;
+  box.innerHTML=state.proxyPools.length===0?
+   '<p class="note">Ekhono VPN nai. Upor-e link bosiye Add korun.</p>':
+   state.proxyPools.map(function(p){
+    var open=vpnAssignId===p.id;
+    return '<div class="vpnrow"><span style="flex:1;min-width:0"><b>🌐 '+esc(p.name)+'</b><small>'+esc(vpnPoolLabel(p))+'</small></span>'+
+     '<button type="button" class="btn ghost small" data-vpnuse="'+p.id+'">'+(open?"Bondho":"Use")+'</button>'+
+     '<button type="button" class="btn danger small" data-vpndel="'+p.id+'">🗑</button></div>'+
+     (open?'<div style="margin:2px 0 10px 8px">'+
+      '<button type="button" class="btn gold small" data-vpnall="'+p.id+'" style="margin-bottom:7px">Use for all accounts</button>'+
+      state.accounts.map(function(a){
+       return '<label class="checkrow" style="cursor:pointer"><input type="checkbox" data-vpnacc="'+a.id+'"'+
+        (a.proxyPoolId===p.id?" checked":"")+'><span><b>'+esc(a.name)+'</b> — '+esc(providerById(a.provider).name)+'</span></label>';}).join("")+
+      '</div>':"");}).join("");
+  box.querySelectorAll("[data-vpnuse]").forEach(function(b){
+   b.addEventListener("click",function(){
+    vpnAssignId=vpnAssignId===b.getAttribute("data-vpnuse")?"":b.getAttribute("data-vpnuse");renderList();});});
+  box.querySelectorAll("[data-vpndel]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var id=b.getAttribute("data-vpndel");
+    state.proxyPools=state.proxyPools.filter(function(p){return p.id!==id;});
+    state.accounts.forEach(function(a){if(a.proxyPoolId===id)a.proxyPoolId="";});
+    save();renderAll();renderList();toast("VPN delete hoyeche.");});});
+  box.querySelectorAll("[data-vpnall]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var id=b.getAttribute("data-vpnall");
+    state.accounts.forEach(function(a){a.proxyPoolId=id;});
+    save();renderAll();renderList();toast("Sob account-e VPN assign hoyeche 🌐");});});
+  box.querySelectorAll("[data-vpnacc]").forEach(function(c){
+   c.addEventListener("change",function(){
+    var a=state.accounts.find(function(x){return x.id===c.getAttribute("data-vpnacc");});
+    if(!a)return;
+    a.proxyPoolId=c.checked?vpnAssignId:(a.proxyPoolId===vpnAssignId?"":a.proxyPoolId);
+    save();renderAll();renderList();
+    toast(c.checked?"VPN assign: "+a.name:"VPN shorano: "+a.name);});});
+ }
+ renderList();
+ $("vpnAdvancedBtn").addEventListener("click",function(){openProxyPools(null);});
+ $("vpnAddBtn").addEventListener("click",async function(){
+  var link=$("vpnLink").value.trim(),name=$("vpnName").value.trim();
+  var status=$("vpnStatus");
+  if(!link){toast("Age VPN / proxy link bosan.","err");return;}
+  var single=/^(socks5|https?):\/\/[^\s]+$/i.test(link)&&
+   (/^socks5:\/\//i.test(link)||/@/.test(link)||/:\d+(\/|$)/.test(link.replace(/^https?:\/\//i,"")));
+  var nodes=[],subUrl="";
+  if(single){nodes=[link];}
+  else if(/^https?:\/\//i.test(link)){
+   subUrl=link;status.textContent="⏳ Subscription theke node ana hocche…";
+   try{
+    var res=await fetch(link);if(!res.ok)throw new Error("HTTP "+res.status);
+    var text=await res.text(),decoded=text;
+    try{var d=atob(text.replace(/\s/g,""));if(/:\/\//.test(d))decoded=d;}catch(e){}
+    nodes=parseNodes(decoded);
+    status.textContent=nodes.length?"✅ "+nodes.length+" ta node paowa geche.":
+     "⚠️ Node paowa jay nai — link save holo, pore Advanced-e manual node bosan.";
+   }catch(e){
+    status.textContent="⚠️ Fetch holo na ("+e.message+") — link save holo, CORS block hote pare.";
+   }
+  }else{toast("Link bujha gelo na — https:// subscription ba socks5://host:port din.","err");return;}
+  if(!name){
+   var host=link.replace(/^[a-z0-9]+:\/\//i,"").split(/[\/@:]/).filter(Boolean)[0]||"VPN";
+   name=host;
+  }
+  var pool={id:uid(),name:name,subscriptionUrl:subUrl,nodes:nodes,timezone:"System",ipv6:false,rotating:false};
+  state.proxyPools.push(pool);vpnAssignId=pool.id;
+  save();renderAll();renderList();
+  $("vpnLink").value="";$("vpnName").value="";
+  toast("VPN add hoyeche 🌐 "+name+" — ekhon account select korun.");
+ });
 }
 
 /* --- Proxy pools --- */
@@ -2526,7 +2725,7 @@ async function encryptedExport(password){
  var key=await deriveKey(password,salt);
  var plain=new TextEncoder().encode(JSON.stringify(exportData()));
  var cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
- return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.1",
+ return {app:"JisAn Prime Hub",encrypted:true,version:"1.0.2",
   kdf:"PBKDF2-SHA256-150000",salt:b64(salt),iv:b64(iv),data:b64(cipher)};
 }
 async function encryptedImport(obj,password){
@@ -2744,9 +2943,9 @@ async function checkUpdates(){
   if(!res.ok)throw new Error("HTTP "+res.status);
   var data=await res.json();
   var latest=String(data.tag_name||"").replace(/^v/,"");
-  var msg=latest&&latest!=="1.0.1"?
+  var msg=latest&&latest!=="1.0.2"?
    "🆕 Notun version ache: v"+latest+" — "+(data.html_url||""):
-   "✅ Apni latest version-e achen: v1.0.1";
+   "✅ Apni latest version-e achen: v1.0.2";
   if(el)el.innerHTML=esc(msg)+
    ' <a href="https://github.com/emonkhanjisan6-web/jisan-prime-hub/releases" target="_blank" rel="noopener">Releases</a>';
   toast(msg);
@@ -2787,8 +2986,8 @@ function renderMore(){
    openApiModal),
   moreRow("💬","Start a multi-account group chat","Ek message, onek account","›",
    openGroupChat),
-  moreRow("🌐","Proxy pools","Subscription/manual nodes, account link",state.proxyPools.length+" pools",
-   function(){openProxyPools(null);}),
+  moreRow("🌐","VPN / Proxy","Link add kore account-e use korun",state.proxyPools.length+" saved",
+   function(){openVpnSheet();}),
   moreRow("🛡️","Privacy & Security Trust Center","Local-first, isolated containers","›",
    openTrustCenter),
   moreRow("⚙️","App settings","Startup, auto-lock, delete confirm","›",openSettings),
@@ -2910,7 +3109,7 @@ function openGuideModal(){
 
 function bugReportText(){
  var title=($("bugTitle")?$("bugTitle").value:"").trim();
- return "JisAn Prime Hub v1.0.1 bug report\nPlatform: "+
+ return "JisAn Prime Hub v1.0.2 bug report\nPlatform: "+
   ($("bugPlatform")?$("bugPlatform").value:platformName())+
   "\nTitle: "+title+"\n\n"+($("bugBody")?$("bugBody").value.trim():"")+
   "\n\nAccounts: "+state.accounts.length+
@@ -3068,7 +3267,7 @@ openSettings=function(){
   '<label class="checkrow" style="cursor:pointer"><input type="checkbox" id="setIpv6"'+
   (st.ipv6?" checked":"")+'><span>IPv6 prefer korun</span></label>'+
   '<div class="actions"><button type="button" class="btn gold" id="setSaveBtn">💾 Save settings</button></div>'+
-  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.1<br>'+
+  '<div class="panel"><h3>ℹ️ About</h3><p class="note"><b>JisAn Prime Hub</b> v1.0.2<br>'+
   'Developed by <b>Jisan Khan</b> · Facebook @emonkhanjisan6 · GitHub emonkhanjisan6-web<br>'+
   'Website: https://emonkhanjisan6-web.github.io/jisan-prime-hub/</p></div>'+
   '<div class="panel"><h3>🗑️ Reset app data</h3><p class="note">Account, template, note, chat, PIN — shob muche jabe. Age backup nin.</p>'+
