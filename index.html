@@ -209,6 +209,137 @@ body[data-theme="light"] .sidebar{background:#f7faff}
 .swatch.sel{border-color:#fff;box-shadow:0 0 0 3px var(--teal2)}
 .issuelist .checkrow{align-items:center}
 body[data-theme="light"] .sheet .modal{background:#fff}
+
+/* ===== Compact phone density (video-like, neat) ===== */
+.hdrtext{flex:1;min-width:0}
+.hdrline{display:flex;align-items:center;gap:8px;min-width:0}
+@media(max-width:640px){
+ html,body{font-size:14px}
+ img,video{max-width:100%}
+ .main{padding:6px 14px calc(80px + env(safe-area-inset-bottom))}
+ .view{margin-top:10px}
+ .view>h2{font-size:19px;margin:2px 0 4px;line-height:1.25}
+ .sub{font-size:12.5px;line-height:1.5;margin:0 0 10px}
+ /* header: one neat row */
+ .appheader{gap:7px;padding:8px 0 6px;min-height:56px}
+ .appheader .logo{width:40px;height:40px;border-radius:12px;font-size:22px}
+ .logo::after{font-size:12px;top:-6px;right:-4px}
+ .hdrline{gap:6px}
+ .appheader h1{font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .appheader p{font-size:11px;line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .unlimited{font-size:10.5px;padding:2px 7px;flex:0 0 auto}
+ .appheader .unl-text{display:none}
+ .iconbtn2{width:36px;height:36px;font-size:15px}
+ /* workspace + stats */
+ .ws-card{padding:14px;border-radius:18px;margin:8px 0}
+ .ws-card h2{font-size:18px;margin:0 0 4px}
+ .ws-card p{font-size:12.5px;line-height:1.45;margin:0 0 10px}
+ .ws-card .btn{padding:8px 14px;font-size:13px;min-height:38px}
+ .statrow{gap:8px;margin:10px 0}
+ .statrow .stat{padding:8px 4px;border-radius:14px}
+ .statrow .stat b{font-size:16px;line-height:1.2}
+ .statrow .stat span{font-size:10.5px}
+ /* sections, quick actions, chips */
+ .secthead{margin:16px 0 8px;gap:8px}
+ .secthead h3{font-size:16px}
+ .secthead .btn.small{padding:7px 11px;font-size:12.5px;min-height:34px}
+ .linkbtn{font-size:13px;padding:4px 2px}
+ .quickgrid{gap:9px;margin:8px 0}
+ .quick{padding:12px 6px;border-radius:16px;font-size:12px;line-height:1.25;min-height:76px}
+ .quick .qi{font-size:22px;margin-bottom:5px}
+ .chiprow{gap:7px;padding:2px 2px 8px}
+ .chip{height:40px;padding:6px 11px;font-size:13px;gap:6px;max-width:88vw}
+ .chip .avatar{width:26px;height:26px;border-radius:8px;font-size:12px}
+ .chip .cnt{font-size:11px;padding:0 6px}
+ #homeGroupChips .chip,#accGroupChips .chip,#vaultCats .chip{height:32px;padding:4px 10px;font-size:12.5px}
+ /* Home: no search / provider filter / duplicate add button (Accounts page keeps search) */
+ #view-hub>h2,#view-hub>.sub,#view-hub>.toolbar{display:none}
+ /* account cards */
+ .grid{gap:10px}
+ .card{padding:13px;border-radius:16px}
+ .card h3{font-size:15px;margin:0 0 4px;line-height:1.3}
+ .meta{font-size:12px;line-height:1.5}
+ .cardhead{gap:10px;margin-bottom:7px}
+ .avatar.big{width:46px;height:46px;border-radius:13px;font-size:20px}
+ .sdot{width:11px;height:11px}
+ .pill,.badge{font-size:10.5px;padding:2px 7px}
+ .badge{margin-left:4px}
+ .conn,.notconn{font-size:12px}
+ .qbar{height:6px;margin:6px 0 2px}
+ .acccard .iconbtn2{width:32px;height:32px;font-size:14px}
+ .acccard .chev{font-size:19px}
+ .actions{gap:7px;margin-top:10px}
+ .btn{min-height:42px;padding:9px 14px;font-size:14px;border-radius:11px}
+ .btn.small{min-height:36px;padding:7px 11px;font-size:13px;display:inline-flex;align-items:center}
+ .empty{padding:18px 14px;font-size:13px;line-height:1.6;border-radius:16px}
+ .empty b{font-size:16px}
+ /* footer */
+ footer.appfoot{margin-top:20px;padding-top:12px;font-size:11.5px;line-height:1.6}
+ /* More page */
+ .profilecard{padding:16px 14px;border-radius:18px;margin:10px 0}
+ .profilecard .logo{width:48px;height:48px;border-radius:14px;font-size:26px;margin:0 auto 7px}
+ .profilecard h2{font-size:19px;line-height:1.3}
+ .profilecard .unlimited{display:inline-block;margin-top:5px}
+ .profilecard .note{font-size:12px;line-height:1.55;margin:6px 0 0}
+ .morerow{gap:11px;padding:12px;border-radius:16px;margin:7px 0}
+ .morerow .mi{width:38px;height:38px;border-radius:12px;font-size:19px}
+ .morerow b{font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+ .morerow small{display:block;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+ .morerow .mv{font-size:12.5px;max-width:34%;overflow:hidden;text-overflow:ellipsis}
+ /* panels, rows, forms, modals */
+ .panel{padding:14px;border-radius:16px;margin:10px 0}
+ .panel h3{font-size:16px;margin:0 0 8px}
+ .note{font-size:13px;line-height:1.6}
+ .warn{padding:11px 13px;font-size:13px;line-height:1.6}
+ .checkrow{gap:9px;padding:10px 11px;margin:6px 0;font-size:13.5px;border-radius:12px;line-height:1.45}
+ .checkrow input{margin-top:2px;transform:scale(1.1)}
+ input,select{min-height:44px;padding:9px 11px;font-size:14px;border-radius:11px}
+ textarea{padding:9px 11px;font-size:14px;line-height:1.55;border-radius:11px}
+ label{font-size:12.5px;margin:0 0 4px}
+ .field{margin:10px 0}
+ .toolbar{gap:8px;margin:10px 0}
+ .toolbar .grow{min-width:140px}
+ .modal{padding:20px 16px 16px;border-radius:20px}
+ .sheet .modal{padding-top:26px;border-radius:22px 22px 0 0}
+ .modal h3{font-size:17px;margin:0 0 10px;line-height:1.3}
+ .providergrid{gap:8px}
+ .provtile{padding:10px 6px;font-size:12.5px;border-radius:13px;gap:6px}
+ .provtile .avatar{width:38px;height:38px;font-size:17px}
+ .tabs{gap:7px;margin:8px 0}
+ .tabs button{padding:9px;font-size:13.5px;min-height:42px}
+ details{padding:12px 14px;margin:8px 0;border-radius:13px}
+ summary{font-size:14.5px}
+ details p{font-size:13px;line-height:1.6}
+ ol.steps li{font-size:13px;line-height:1.6;margin:7px 0}
+ table.limits{font-size:12.5px}
+ table.limits th,table.limits td{padding:7px 8px;line-height:1.5}
+ .themecards{gap:8px}
+ .themecard{padding:13px 6px;font-size:13px;border-radius:15px}
+ .themecard .tc{font-size:22px;margin-bottom:5px}
+ .swatch{width:46px;height:46px}
+ .helpbox{padding:12px 14px;font-size:13px;line-height:1.6;border-radius:14px}
+ .toast{padding:11px 13px;font-size:13px}
+ .lockbox{padding:24px 18px;border-radius:20px}
+ /* workspace bar */
+ .wsbar{gap:6px;padding:8px}
+ .wsbar .iconbtn{width:36px;height:36px;font-size:15px;border-radius:10px}
+ .wsaddr{min-width:100px;padding:8px 12px;font-size:12px}
+ #wsStage{min-height:340px}
+ .wsfallback{margin:20px auto;padding:18px}
+ /* bottom nav */
+ .bottomnav{padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:3px}
+ .bottomnav button{font-size:11px;padding:5px 2px;border-radius:10px;line-height:1.15}
+ .bottomnav button .bi{font-size:20px;margin-bottom:1px;line-height:1.1}
+ #toasts{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .appheader{gap:6px}
+ .appheader h1{font-size:16px}
+ .iconbtn2{width:34px;height:34px}
+ .quick{font-size:11.5px;min-height:72px}
+ .statrow .stat b{font-size:15px}
+ .secthead h3{font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -1528,9 +1659,9 @@ function injectShell(){
  var main=document.querySelector(".main");
  var header=document.createElement("div");
  header.className="appheader";header.id="appHeader";
- header.innerHTML='<div class="logo">J</div><div style="flex:1;min-width:0"><h1>JisAn Prime Hub</h1>'+
+ header.innerHTML='<div class="logo">J</div><div class="hdrtext"><div class="hdrline"><h1>JisAn Prime Hub</h1>'+
+  '<span class="unlimited">∞<span class="unl-text"> Unlimited</span></span></div>'+
   '<p>All AI accounts, one workspace</p></div>'+
-  '<span class="unlimited">∞ Unlimited</span>'+
   '<button type="button" class="iconbtn2" id="hdrGuideBtn" title="Guide">?</button>'+
   '<button type="button" class="iconbtn2" id="hdrTrustBtn" title="Privacy & Security">🛡️</button>'+
   '<button type="button" class="iconbtn2" id="hdrLockBtn" title="PIN Lock">🔒</button>';
